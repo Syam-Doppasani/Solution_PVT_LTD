@@ -165,17 +165,18 @@ export default function ServicesSection() {
       : services.filter((s) => s.category === selectedCategory);
 
   return (
-    <section id="services" className="py-24 md:py-32 bg-[#FFFFFF] border-b border-[#E5E7EB]">
+    <section id="services" className="py-16 sm:py-24 md:py-28 bg-[#FFFFFF] border-b border-neutral-200/70">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] text-[12px] font-semibold tracking-eyebrow uppercase mb-4">
-            OUR SERVICES
+        <div className="max-w-3xl mb-12 sm:mb-14">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-neutral-200/80 shadow-xs text-neutral-800 text-[11.5px] font-semibold tracking-wider uppercase mb-4">
+            <span className="w-1.5 h-1.5 rounded-full bg-sky-500 animate-pulse" />
+            <span>Our Digital Services</span>
           </div>
-          <h2 className="font-brand text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight-custom text-[#0F2747] leading-tight mb-4">
+          <h2 className="font-brand text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#0A0A0C] leading-tight mb-4">
             Technology built around your business.
           </h2>
-          <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
+          <p className="text-base sm:text-lg text-neutral-600 leading-relaxed">
             From a simple website to a complete business platform, we build
             practical digital solutions around your goals, workflows, and
             customers.
@@ -193,10 +194,10 @@ export default function ServicesSection() {
                 key={cat.id}
                 type="button"
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer ${
                   selectedCategory === cat.id
-                    ? "bg-[#0F2747] text-white shadow-xs"
-                    : "bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0] hover:text-[#0F2747]"
+                    ? "bg-[#0A0A0C] text-white shadow-xs"
+                    : "bg-white/80 border border-neutral-200/80 text-neutral-600 hover:text-black hover:bg-neutral-100/70"
                 }`}
               >
                 {cat.label}
@@ -210,26 +211,26 @@ export default function ServicesSection() {
           {filteredServices.map((service) => (
             <div
               key={service.id}
-              className="bg-white rounded-[12px] border border-[#E5E7EB] p-6 sm:p-7 flex flex-col justify-between hover:border-[#CBD5E1] hover:-translate-y-1 transition-all duration-200 shadow-xs hover:shadow-card group"
+              className="bg-white/90 backdrop-blur-sm rounded-2xl border border-black/5 hover:border-black/10 p-6 sm:p-7 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300 shadow-[0_4px_20px_-4px_rgba(0,0,0,0.04)] hover:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.08)] group"
             >
               <div>
                 {/* Card Top: Number & Icon */}
                 <div className="flex items-center justify-between mb-5">
-                  <div className="w-12 h-12 rounded-[10px] bg-[#EFF6FF] border border-[#DBEAFE] flex items-center justify-center transition-colors group-hover:bg-[#DBEAFE]">
+                  <div className="w-12 h-12 rounded-xl bg-neutral-50 border border-neutral-200/70 flex items-center justify-center transition-colors group-hover:bg-[#0A0A0C] group-hover:text-white">
                     {service.icon}
                   </div>
-                  <span className="font-mono text-xs font-semibold text-[#94A3B8]">
+                  <span className="font-mono text-xs font-semibold text-neutral-400">
                     {service.number}
                   </span>
                 </div>
 
                 {/* Title */}
-                <h3 className="font-brand text-lg font-semibold text-[#0F2747] mb-2.5 group-hover:text-[#2563EB] transition-colors">
+                <h3 className="font-brand text-lg font-bold text-[#0A0A0C] mb-2.5 group-hover:text-sky-600 transition-colors">
                   {service.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-sm text-[#475569] leading-relaxed mb-5">
+                <p className="text-sm text-neutral-600 leading-relaxed mb-5">
                   {service.description}
                 </p>
 
@@ -238,11 +239,11 @@ export default function ServicesSection() {
                   {service.features.map((feature, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2 text-xs text-[#334155] leading-normal"
+                      className="flex items-start gap-2 text-xs text-neutral-700 leading-normal"
                     >
                       <CheckCircleIcon
                         size={14}
-                        className="text-[#2563EB] mt-0.5 shrink-0"
+                        className="text-sky-600 mt-0.5 shrink-0"
                       />
                       <span>{feature}</span>
                     </li>
@@ -251,12 +252,12 @@ export default function ServicesSection() {
               </div>
 
               {/* Bottom: Tags & Action */}
-              <div className="pt-4 border-t border-[#F1F5F9]">
+              <div className="pt-4 border-t border-neutral-100">
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {service.techTags.map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-0.5 bg-[#F8FAFC] border border-[#E2E8F0] text-[#64748B] text-[11px] font-mono rounded"
+                      className="px-2 py-0.5 bg-neutral-50 border border-neutral-200/60 text-neutral-600 text-[11px] font-mono rounded-full"
                     >
                       {tech}
                     </span>
@@ -265,7 +266,7 @@ export default function ServicesSection() {
 
                 <a
                   href="#inquiry"
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#2563EB] hover:text-[#0F2747] transition-colors group-hover:underline"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A0A0C] hover:text-sky-600 transition-colors group-hover:translate-x-0.5"
                 >
                   <span>Discuss this scope</span>
                   <ArrowRightIcon size={13} />

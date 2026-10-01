@@ -20,14 +20,16 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#0F2747",
+  themeColor: "#0A0A0C",
 };
 
 export const metadata: Metadata = {
-  title: "Solution PVT LTD | Custom Software & Digital Product Engineering",
+  title: "MachinaFusion | Intelligence that feels human",
   description:
-    "We build digital solutions for businesses. From websites and mobile apps to AI, automation, browser tools, and custom business software, we engineer technology around your workflows.",
+    "We engineer digital solutions for modern businesses. From custom web and mobile applications to AI systems, workflow automation, and browser tools, we craft technology around your operations.",
   keywords: [
+    "MachinaFusion",
+    "intelligence that feels human",
     "custom software development",
     "web application engineering",
     "business automation",
@@ -37,22 +39,22 @@ export const metadata: Metadata = {
     "API and cloud development",
     "enterprise digital products",
   ],
-  authors: [{ name: "Solution PVT LTD" }],
-  creator: "Solution PVT LTD",
-  publisher: "Solution PVT LTD",
+  authors: [{ name: "MachinaFusion" }],
+  creator: "MachinaFusion",
+  publisher: "MachinaFusion",
   robots: "index, follow",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://solutionpvtltd.com",
-    siteName: "Solution PVT LTD",
-    title: "Solution PVT LTD — We Build Digital Solutions for Businesses",
+    url: "https://machinafusion.com",
+    siteName: "MachinaFusion",
+    title: "MachinaFusion — Intelligence that feels human",
     description:
       "Clear thinking. Precise engineering. Real business outcomes. Custom digital products tailored to business workflows.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Solution PVT LTD | Digital Product Engineering",
+    title: "MachinaFusion | Intelligence that feels human",
     description: "Custom software, AI, automation, web, and mobile solutions for modern business operations.",
   },
 };
@@ -67,7 +69,7 @@ export default function RootLayout({
       lang="en"
       className={`${manrope.variable} ${inter.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-[#FAFAF9] text-[#111827] selection:bg-[#DBEAFE] selection:text-[#0F2747]">
+      <body className="min-h-full flex flex-col bg-[#FAFAF9] text-[#0A0A0C] selection:bg-amber-100 selection:text-[#0A0A0C]">
         {children}
       </body>
     </html>

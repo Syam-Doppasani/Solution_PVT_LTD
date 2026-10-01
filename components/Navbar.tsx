@@ -18,17 +18,18 @@ export default function Navbar() {
 
   const navLinks = [
     { name: "Home", href: "#hero" },
-    { name: "Products", href: "#services" },
-    { name: "Solutions", href: "#why-us" },
-    { name: "Pricing", href: "#inquiry" },
-    { name: "Docs", href: "#process" },
+    { name: "Services", href: "#services" },
+    { name: "Solutions", href: "#problem-solution" },
+    { name: "Why Us", href: "#why-us" },
+    { name: "Process", href: "#process" },
+    { name: "Work", href: "#work" },
   ];
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "bg-[#F8F9FA]/85 backdrop-blur-md border-b border-black/5 py-3 shadow-xs"
+          ? "bg-[#F5F3EF]/90 backdrop-blur-md border-b border-black/5 py-3 shadow-xs"
           : "bg-transparent py-4 sm:py-5"
       }`}
     >
@@ -62,8 +63,8 @@ export default function Navbar() {
             </span>
           </a>
 
-          {/* Desktop Floating Pill Menu (Exact MachinaFusion Design) */}
-          <nav className="hidden md:flex items-center gap-1 bg-white/80 backdrop-blur-md border border-neutral-200/80 rounded-full p-1.5 shadow-[0_2px_12px_rgba(0,0,0,0.04)]">
+          {/* Desktop Floating Pill Menu */}
+          <nav className="hidden md:flex items-center gap-1 bg-white/85 hover:bg-white/95 backdrop-blur-md border border-neutral-200/80 rounded-full p-1.5 shadow-[0_2px_16px_-2px_rgba(0,0,0,0.06)] transition-all">
             {navLinks.map((link) => {
               const isActive = activeTab === link.name;
               return (
@@ -71,10 +72,10 @@ export default function Navbar() {
                   key={link.name}
                   href={link.href}
                   onClick={() => setActiveTab(link.name)}
-                  className={`px-5 py-1.5 rounded-full text-[13.5px] font-medium transition-all duration-200 ${
+                  className={`px-4 lg:px-5 py-1.5 rounded-full text-[13.5px] font-medium transition-all duration-200 ${
                     isActive
                       ? "bg-[#0A0A0C] text-white shadow-xs"
-                      : "text-neutral-700 hover:text-black hover:bg-neutral-100/60"
+                      : "text-neutral-700 hover:text-black hover:bg-neutral-100/70"
                   }`}
                 >
                   {link.name}
@@ -86,21 +87,21 @@ export default function Navbar() {
           {/* Right Action Buttons */}
           <div className="hidden md:flex items-center gap-3">
             {/* Circular Search Button */}
-            <button
-              type="button"
-              aria-label="Search"
-              className="w-10 h-10 rounded-full bg-[#EEEEF0] hover:bg-[#E2E2E6] flex items-center justify-center text-neutral-800 transition-colors cursor-pointer"
+            <a
+              href="#problem-solution"
+              aria-label="Search solutions"
+              className="w-10 h-10 rounded-full bg-white/80 hover:bg-white backdrop-blur-md border border-neutral-200/80 flex items-center justify-center text-neutral-800 shadow-xs hover:shadow-sm transition-all hover:scale-105 cursor-pointer"
             >
               <Search className="w-4 h-4" />
-            </button>
+            </a>
 
             {/* Get Started Pill Button */}
             <a
               href="#inquiry"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-[#EEEEF0] hover:bg-[#E2E2E6] text-neutral-900 font-medium text-[13.5px] tracking-[-0.01em] transition-colors cursor-pointer"
+              className="group inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] border border-white/20 text-white font-medium text-[13.5px] tracking-[-0.01em] shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.35),0_6px_16px_-2px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_10px_20px_-2px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer"
             >
               <span>Get Started</span>
-              <ArrowRight className="w-3.5 h-3.5" />
+              <ArrowRight className="w-3.5 h-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
           </div>
 
@@ -109,7 +110,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2.5 rounded-full bg-white/70 hover:bg-white backdrop-blur-md border border-neutral-200 text-neutral-900 transition-all cursor-pointer"
+              className="p-2.5 rounded-full bg-white/80 hover:bg-white backdrop-blur-md border border-neutral-200 text-neutral-900 shadow-xs transition-all cursor-pointer"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -120,7 +121,7 @@ export default function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-white/95 backdrop-blur-xl border-b border-neutral-200 px-6 pt-4 pb-6 space-y-2 shadow-xl">
+        <div className="md:hidden bg-white/95 backdrop-blur-xl border-b border-neutral-200/80 px-6 pt-4 pb-6 space-y-2 shadow-xl">
           <div className="flex flex-col space-y-1">
             {navLinks.map((link) => (
               <a
@@ -143,7 +144,7 @@ export default function Navbar() {
               <a
                 href="#inquiry"
                 onClick={() => setMobileMenuOpen(false)}
-                className="flex items-center justify-center gap-2 w-full py-2.5 rounded-full bg-[#0A0A0C] text-white text-[14px] font-medium"
+                className="flex items-center justify-center gap-2 w-full py-3 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] text-white text-[14px] font-medium shadow-md"
               >
                 <span>Get Started</span>
                 <ArrowRight className="w-3.5 h-3.5" />

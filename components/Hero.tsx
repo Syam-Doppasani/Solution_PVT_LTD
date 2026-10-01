@@ -83,7 +83,7 @@ export default function Hero() {
             <span className="font-brand font-bold text-[44px] sm:text-[58px] md:text-[70px] lg:text-[78px] xl:text-[84px] leading-[1.04] tracking-[-0.035em] text-[#0A0A0C] pr-2 sm:pr-3">
               for your
             </span>
-            <span className="font-brand font-bold text-[44px] sm:text-[58px] md:text-[70px] lg:text-[78px] xl:text-[84px] leading-[1.04] tracking-[-0.035em] text-transparent bg-clip-text bg-gradient-to-r from-neutral-300 via-neutral-400 to-neutral-700">
+            <span className="font-brand font-bold text-[44px] sm:text-[58px] md:text-[70px] lg:text-[78px] xl:text-[84px] leading-[1.04] tracking-[-0.035em] text-transparent bg-clip-text bg-[length:250%_auto] animate-intelligence-shimmer bg-gradient-to-r from-neutral-400 via-neutral-700 via-neutral-900 to-neutral-400">
               business?
             </span>
           </span>
@@ -235,15 +235,17 @@ export default function Hero() {
             transform: "translateY(-50%)",
           }}
         >
-          <Image
-            src="/businessman-hand.png"
-            alt="Business owner's hand reaching down in giving gesture"
-            width={1376}
-            height={768}
-            priority
-            className="w-full h-auto object-contain object-left pointer-events-none select-none"
-            sizes="(max-width: 768px) 55vw, 50vw"
-          />
+          <div className="w-full h-auto animate-hand-float-left">
+            <Image
+              src="/businessman-hand.png"
+              alt="Business owner's hand reaching down in giving gesture"
+              width={1376}
+              height={768}
+              priority
+              className="w-full h-auto object-contain object-left pointer-events-none select-none"
+              sizes="(max-width: 768px) 55vw, 50vw"
+            />
+          </div>
         </div>
 
         {/* Center: Frame Animation Video (Inside the Bubble) */}
@@ -275,15 +277,17 @@ export default function Hero() {
             transform: "translateY(-50%)",
           }}
         >
-          <Image
-            src="/robot-hand-taking.png"
-            alt="Robotic hand cupped open reaching up in taking gesture"
-            width={667}
-            height={219}
-            priority
-            className="w-full h-auto object-contain object-right pointer-events-none select-none"
-            sizes="(max-width: 768px) 55vw, 50vw"
-          />
+          <div className="w-full h-auto animate-hand-float-right">
+            <Image
+              src="/robot-hand-taking.png"
+              alt="Robotic hand cupped open reaching up in taking gesture"
+              width={667}
+              height={219}
+              priority
+              className="w-full h-auto object-contain object-right pointer-events-none select-none"
+              sizes="(max-width: 768px) 55vw, 50vw"
+            />
+          </div>
         </div>
       </div>
 

@@ -56,17 +56,21 @@ export default function WhoWeServe() {
   ];
 
   return (
-    <section className="py-24 md:py-32 bg-[#FFFFFF] border-b border-[#E5E7EB]">
+    <section className="py-20 sm:py-24 md:py-32 bg-[#FFFFFF] border-b border-black/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-14">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] text-[12px] font-semibold tracking-eyebrow uppercase mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-neutral-200/80 shadow-xs text-neutral-800 text-[11.5px] font-semibold tracking-wider uppercase mb-4">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+            </span>
             WHO WE SERVE
           </div>
-          <h2 className="font-brand text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight-custom text-[#0F2747] leading-tight mb-4">
+          <h2 className="font-brand text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#0A0A0C] leading-tight mb-4">
             Engineered for businesses at every stage.
           </h2>
-          <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
+          <p className="text-base sm:text-lg text-neutral-600 leading-relaxed">
             Whether you are launching your first digital product or automating
             multi-million dollar company operations, we adapt our engineering to your exact phase.
           </p>
@@ -77,29 +81,29 @@ export default function WhoWeServe() {
           {tiers.map((tier, idx) => (
             <div
               key={idx}
-              className="bg-[#FAFAF9] rounded-[12px] border border-[#E5E7EB] p-6 sm:p-7 flex flex-col justify-between hover:bg-white hover:border-[#CBD5E1] transition-all duration-200 shadow-xs hover:shadow-card group"
+              className="bg-[#FAFAF9] rounded-2xl border border-black/5 p-6 sm:p-7 flex flex-col justify-between hover:bg-white hover:border-black/10 transition-all duration-200 shadow-xs hover:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.08)] group"
             >
               <div>
-                <span className="text-[11px] font-mono font-semibold uppercase text-[#2563EB] tracking-wider block mb-1">
+                <span className="text-[11px] font-mono font-semibold uppercase text-amber-600 tracking-wider block mb-1">
                   {tier.stage}
                 </span>
-                <h3 className="font-brand text-xl font-semibold text-[#0F2747] mb-3">
+                <h3 className="font-brand text-xl font-bold text-[#0A0A0C] mb-3">
                   {tier.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-6">
+                <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed mb-6">
                   {tier.description}
                 </p>
 
-                <div className="pt-4 border-t border-[#E5E7EB]">
+                <div className="pt-4 border-t border-neutral-200/70">
                   <ul className="space-y-2.5">
                     {tier.highlights.map((h, hIdx) => (
                       <li
                         key={hIdx}
-                        className="flex items-start gap-2 text-xs text-[#334155]"
+                        className="flex items-start gap-2 text-xs text-neutral-700"
                       >
                         <CheckCircleIcon
                           size={14}
-                          className="text-[#2563EB] mt-0.5 shrink-0"
+                          className="text-emerald-600 mt-0.5 shrink-0"
                         />
                         <span>{h}</span>
                       </li>

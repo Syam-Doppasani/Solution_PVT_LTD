@@ -126,17 +126,21 @@ export default function CaseStudies() {
       : studies.filter((s) => s.category === activeFilter);
 
   return (
-    <section id="work" className="py-24 md:py-32 bg-[#FFFFFF] border-b border-[#E5E7EB]">
+    <section id="work" className="py-20 sm:py-24 md:py-32 bg-[#FFFFFF] border-b border-black/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] text-[12px] font-semibold tracking-eyebrow uppercase mb-4">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-neutral-200/80 shadow-xs text-neutral-800 text-[11.5px] font-semibold tracking-wider uppercase mb-4">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+            </span>
             SELECTED WORK
           </div>
-          <h2 className="font-brand text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight-custom text-[#0F2747] leading-tight mb-4">
+          <h2 className="font-brand text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#0A0A0C] leading-tight mb-4">
             Ideas turned into working products.
           </h2>
-          <p className="text-base sm:text-lg text-[#475569] leading-relaxed">
+          <p className="text-base sm:text-lg text-neutral-600 leading-relaxed">
             Explore some of the digital products, systems, and solutions we have
             designed and engineered. Every project addresses a specific business
             problem with measurable outcomes.
@@ -155,10 +159,10 @@ export default function CaseStudies() {
                 key={f.id}
                 type="button"
                 onClick={() => setActiveFilter(f.id)}
-                className={`px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+                className={`px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all ${
                   activeFilter === f.id
-                    ? "bg-[#0F2747] text-white shadow-xs"
-                    : "bg-[#F1F5F9] text-[#475569] hover:bg-[#E2E8F0] hover:text-[#0F2747]"
+                    ? "bg-[#0A0A0C] text-white shadow-xs"
+                    : "bg-white/80 border border-neutral-200/80 text-neutral-700 hover:bg-neutral-100 hover:text-black"
                 }`}
               >
                 {f.label}
@@ -172,35 +176,35 @@ export default function CaseStudies() {
           {filtered.map((study) => (
             <div
               key={study.id}
-              className="bg-[#FAFAF9] rounded-[12px] border border-[#E5E7EB] p-7 sm:p-8 flex flex-col justify-between hover:border-[#CBD5E1] transition-all duration-200 shadow-xs hover:shadow-card group"
+              className="bg-[#FAFAF9] rounded-2xl border border-black/5 p-7 sm:p-8 flex flex-col justify-between hover:bg-white hover:border-black/10 transition-all duration-200 shadow-xs hover:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.08)] group"
             >
               <div>
                 {/* Meta Header */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-mono font-semibold text-[#2563EB] uppercase tracking-wider">
+                  <span className="text-xs font-mono font-semibold text-amber-600 uppercase tracking-wider">
                     {study.client}
                   </span>
-                  <span className="px-2 py-0.5 rounded bg-white border border-[#E2E8F0] text-[11px] font-medium text-[#64748B]">
+                  <span className="px-2.5 py-0.5 rounded-full bg-white border border-neutral-200/80 text-[11px] font-medium text-neutral-600">
                     {study.category.toUpperCase()}
                   </span>
                 </div>
 
                 {/* Title & Tagline */}
-                <h3 className="font-brand text-xl sm:text-2xl font-semibold text-[#0F2747] mb-2 group-hover:text-[#2563EB] transition-colors">
+                <h3 className="font-brand text-xl sm:text-2xl font-bold text-[#0A0A0C] mb-2 group-hover:text-amber-600 transition-colors">
                   {study.title}
                 </h3>
-                <p className="text-sm font-medium text-[#334155] mb-6">
+                <p className="text-sm font-medium text-neutral-700 mb-6">
                   {study.tagline}
                 </p>
 
                 {/* Metrics Highlight Banner */}
-                <div className="grid grid-cols-3 gap-3 p-4 rounded-lg bg-white border border-[#E5E7EB] mb-6">
+                <div className="grid grid-cols-3 gap-3 p-4 rounded-xl bg-white border border-black/5 mb-6 shadow-2xs">
                   {study.metrics.map((m, mIdx) => (
                     <div key={mIdx} className="text-center sm:text-left">
-                      <span className="font-brand font-bold text-base sm:text-lg text-[#0F2747] block">
+                      <span className="font-brand font-bold text-base sm:text-lg text-[#0A0A0C] block">
                         {m.value}
                       </span>
-                      <span className="text-[11px] text-[#64748B] block mt-0.5 font-medium leading-tight">
+                      <span className="text-[11px] text-neutral-500 block mt-0.5 font-medium leading-tight">
                         {m.label}
                       </span>
                     </div>
@@ -210,18 +214,18 @@ export default function CaseStudies() {
                 {/* Problem -> Approach Summary */}
                 <div className="space-y-3 mb-6">
                   <div className="text-xs">
-                    <span className="font-bold text-[#64748B] uppercase tracking-wider block mb-1">
+                    <span className="font-bold text-neutral-500 uppercase tracking-wider block mb-1">
                       Problem:
                     </span>
-                    <p className="text-[#475569] leading-relaxed line-clamp-2">
+                    <p className="text-neutral-600 leading-relaxed line-clamp-2">
                       {study.problem}
                     </p>
                   </div>
                   <div className="text-xs">
-                    <span className="font-bold text-[#2563EB] uppercase tracking-wider block mb-1">
+                    <span className="font-bold text-amber-600 uppercase tracking-wider block mb-1">
                       Engineered Solution:
                     </span>
-                    <p className="text-[#334155] leading-relaxed line-clamp-2">
+                    <p className="text-neutral-800 leading-relaxed line-clamp-2 font-medium">
                       {study.solution}
                     </p>
                   </div>
@@ -229,18 +233,18 @@ export default function CaseStudies() {
               </div>
 
               {/* Footer: Tech Stack & Modal Trigger */}
-              <div className="pt-4 border-t border-[#E5E7EB] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+              <div className="pt-4 border-t border-neutral-200/70 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
                 <div className="flex flex-wrap gap-1.5">
                   {study.technologies.slice(0, 4).map((tech) => (
                     <span
                       key={tech}
-                      className="px-2 py-0.5 bg-white border border-[#E2E8F0] text-[#64748B] text-[11px] font-mono rounded"
+                      className="px-2.5 py-0.5 bg-white border border-neutral-200/80 text-neutral-700 text-[11px] font-mono rounded-md"
                     >
                       {tech}
                     </span>
                   ))}
                   {study.technologies.length > 4 && (
-                    <span className="px-1.5 py-0.5 text-[11px] font-mono text-[#94A3B8]">
+                    <span className="px-1.5 py-0.5 text-[11px] font-mono text-neutral-400">
                       +{study.technologies.length - 4}
                     </span>
                   )}
@@ -249,7 +253,7 @@ export default function CaseStudies() {
                 <button
                   type="button"
                   onClick={() => setSelectedStudy(study)}
-                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0F2747] hover:text-[#2563EB] transition-colors py-1"
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0A0A0C] hover:text-amber-600 transition-colors py-1 cursor-pointer"
                 >
                   <span>View Case Study</span>
                   <ArrowRightIcon size={14} />
@@ -262,12 +266,12 @@ export default function CaseStudies() {
         {/* Case Study Detail Modal */}
         {selectedStudy && (
           <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-            <div className="bg-white rounded-xl border border-[#E5E7EB] max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+            <div className="bg-white/95 backdrop-blur-xl rounded-2xl border border-black/10 max-w-3xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
               {/* Close Button */}
               <button
                 type="button"
                 onClick={() => setSelectedStudy(null)}
-                className="absolute top-5 right-5 p-2 rounded-lg text-[#64748B] hover:text-[#0F2747] hover:bg-[#F1F5F9]"
+                className="absolute top-5 right-5 p-2 rounded-xl text-neutral-500 hover:text-[#0A0A0C] hover:bg-neutral-100 transition-colors cursor-pointer"
               >
                 <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -275,25 +279,25 @@ export default function CaseStudies() {
               </button>
 
               <div className="mb-6">
-                <span className="text-xs font-mono font-semibold text-[#2563EB] uppercase tracking-wider block">
+                <span className="text-xs font-mono font-semibold text-amber-600 uppercase tracking-wider block">
                   {selectedStudy.client}
                 </span>
-                <h3 className="font-brand text-2xl sm:text-3xl font-semibold text-[#0F2747] mt-1">
+                <h3 className="font-brand text-2xl sm:text-3xl font-bold text-[#0A0A0C] mt-1">
                   {selectedStudy.title}
                 </h3>
-                <p className="text-sm text-[#475569] mt-1 font-medium">
+                <p className="text-sm text-neutral-600 mt-1 font-medium">
                   {selectedStudy.tagline}
                 </p>
               </div>
 
               {/* Metrics */}
-              <div className="grid grid-cols-3 gap-3 p-4 rounded-lg bg-[#FAFAF9] border border-[#E5E7EB] mb-6">
+              <div className="grid grid-cols-3 gap-3 p-4 rounded-xl bg-[#FAFAF9] border border-black/5 mb-6">
                 {selectedStudy.metrics.map((m, idx) => (
                   <div key={idx}>
-                    <span className="font-brand font-bold text-lg text-[#0F2747] block">
+                    <span className="font-brand font-bold text-lg text-[#0A0A0C] block">
                       {m.value}
                     </span>
-                    <span className="text-xs text-[#64748B] block mt-0.5">
+                    <span className="text-xs text-neutral-500 block mt-0.5">
                       {m.label}
                     </span>
                   </div>
@@ -302,41 +306,41 @@ export default function CaseStudies() {
 
               {/* Step-by-Step Breakdown */}
               <div className="space-y-5 text-sm mb-6">
-                <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
-                  <span className="text-xs font-bold text-[#DC2626] uppercase tracking-wider block mb-1">
+                <div className="p-4 rounded-xl bg-rose-50/70 border border-rose-200/70">
+                  <span className="text-xs font-bold text-rose-700 uppercase tracking-wider block mb-1">
                     01 — The Business Problem
                   </span>
-                  <p className="text-[#334155] leading-relaxed">
+                  <p className="text-rose-950 leading-relaxed">
                     {selectedStudy.problem}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
-                  <span className="text-xs font-bold text-[#64748B] uppercase tracking-wider block mb-1">
+                <div className="p-4 rounded-xl bg-neutral-50 border border-neutral-200/80">
+                  <span className="text-xs font-bold text-neutral-600 uppercase tracking-wider block mb-1">
                     02 — Our Engineering Approach
                   </span>
-                  <p className="text-[#334155] leading-relaxed">
+                  <p className="text-neutral-800 leading-relaxed">
                     {selectedStudy.approach}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-lg bg-[#EFF6FF] border border-[#DBEAFE]">
-                  <span className="text-xs font-bold text-[#2563EB] uppercase tracking-wider block mb-1">
+                <div className="p-4 rounded-xl bg-amber-50/70 border border-amber-200/70">
+                  <span className="text-xs font-bold text-amber-800 uppercase tracking-wider block mb-1">
                     03 — The Built Solution
                   </span>
-                  <p className="text-[#1E3A8A] leading-relaxed">
+                  <p className="text-amber-950 leading-relaxed">
                     {selectedStudy.solution}
                   </p>
                 </div>
 
                 <div>
-                  <span className="text-xs font-bold text-[#166534] uppercase tracking-wider block mb-2">
+                  <span className="text-xs font-bold text-emerald-800 uppercase tracking-wider block mb-2">
                     04 — Verified Outcomes
                   </span>
                   <ul className="space-y-2">
                     {selectedStudy.results.map((res, rIdx) => (
-                      <li key={rIdx} className="flex items-start gap-2 text-xs sm:text-sm text-[#334155]">
-                        <CheckCircleIcon size={16} className="text-[#16A34A] shrink-0 mt-0.5" />
+                      <li key={rIdx} className="flex items-start gap-2 text-xs sm:text-sm text-neutral-800">
+                        <CheckCircleIcon size={16} className="text-emerald-600 shrink-0 mt-0.5" />
                         <span>{res}</span>
                       </li>
                     ))}
@@ -345,15 +349,15 @@ export default function CaseStudies() {
               </div>
 
               {/* Technologies */}
-              <div className="pt-4 border-t border-[#E5E7EB]">
-                <span className="text-xs font-bold text-[#64748B] uppercase tracking-wider block mb-2">
+              <div className="pt-4 border-t border-neutral-200">
+                <span className="text-xs font-bold text-neutral-600 uppercase tracking-wider block mb-2">
                   Technologies Deployed:
                 </span>
                 <div className="flex flex-wrap gap-2 mb-6">
                   {selectedStudy.technologies.map((t) => (
                     <span
                       key={t}
-                      className="px-2.5 py-1 bg-[#FAFAF9] border border-[#E5E7EB] text-[#334155] text-xs font-mono rounded"
+                      className="px-2.5 py-1 bg-[#FAFAF9] border border-neutral-200/80 text-neutral-700 text-xs font-mono rounded-md"
                     >
                       {t}
                     </span>
@@ -364,7 +368,7 @@ export default function CaseStudies() {
                   <a
                     href="#inquiry"
                     onClick={() => setSelectedStudy(null)}
-                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[8px] bg-[#0F2747] text-white text-xs font-semibold hover:bg-[#0A1B33] transition-colors"
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] border border-white/20 text-white text-xs font-semibold shadow-md hover:shadow-lg transition-all"
                   >
                     <span>Discuss Similar Project</span>
                     <ArrowRightIcon size={14} />
@@ -372,7 +376,7 @@ export default function CaseStudies() {
                   <button
                     type="button"
                     onClick={() => setSelectedStudy(null)}
-                    className="text-xs text-[#64748B] hover:text-[#0F2747] font-medium"
+                    className="text-xs text-neutral-500 hover:text-black font-medium cursor-pointer"
                   >
                     Close
                   </button>

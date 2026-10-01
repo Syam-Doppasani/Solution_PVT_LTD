@@ -67,43 +67,47 @@ export default function ProjectInquiryForm() {
   };
 
   return (
-    <section id="inquiry" className="py-24 md:py-32 bg-[#FAFAF9] border-b border-[#E5E7EB]">
+    <section id="inquiry" className="py-20 sm:py-24 md:py-32 bg-[#FAFAF9] border-b border-black/5">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
           {/* Left Column: Context & Guarantees */}
           <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] text-[12px] font-semibold tracking-eyebrow uppercase mb-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-neutral-200/80 shadow-xs text-neutral-800 text-[11.5px] font-semibold tracking-wider uppercase mb-4">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
+              </span>
               LET&apos;S BUILD TOGETHER
             </div>
-            <h2 className="font-brand text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight-custom text-[#0F2747] leading-tight mb-4">
+            <h2 className="font-brand text-3xl sm:text-4xl lg:text-[44px] font-bold tracking-tight text-[#0A0A0C] leading-tight mb-4">
               Have a problem worth solving?
             </h2>
-            <p className="text-base sm:text-lg text-[#475569] leading-relaxed mb-8">
+            <p className="text-base sm:text-lg text-neutral-600 leading-relaxed mb-8">
               Tell us what you&apos;re trying to build, improve, or automate. We&apos;ll help
               turn your requirement into a practical, high-impact digital solution.
             </p>
 
             {/* Direct Guarantees */}
             <div className="space-y-4 mb-8">
-              <div className="flex items-start gap-3 p-4 rounded-lg bg-white border border-[#E5E7EB] shadow-xs">
-                <ClockIcon size={20} className="text-[#2563EB] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-4.5 rounded-2xl bg-white/90 backdrop-blur-md border border-black/5 shadow-xs">
+                <ClockIcon size={20} className="text-[#0A0A0C] shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-semibold text-[#0F2747]">
+                  <h4 className="text-sm font-bold text-[#0A0A0C]">
                     24-Hour Technical Assessment
                   </h4>
-                  <p className="text-xs text-[#64748B] mt-0.5">
+                  <p className="text-xs text-neutral-500 mt-0.5">
                     Our engineering leads review your requirements and provide an initial scope breakdown within one business day.
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-start gap-3 p-4 rounded-lg bg-white border border-[#E5E7EB] shadow-xs">
-                <ShieldCheckIcon size={20} className="text-[#2563EB] shrink-0 mt-0.5" />
+              <div className="flex items-start gap-3 p-4.5 rounded-2xl bg-white/90 backdrop-blur-md border border-black/5 shadow-xs">
+                <ShieldCheckIcon size={20} className="text-[#0A0A0C] shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-semibold text-[#0F2747]">
+                  <h4 className="text-sm font-bold text-[#0A0A0C]">
                     Strict Non-Disclosure Guarantee
                   </h4>
-                  <p className="text-xs text-[#64748B] mt-0.5">
+                  <p className="text-xs text-neutral-500 mt-0.5">
                     Mutual NDA available prior to sharing proprietary workflows. Your code and business data are 100% confidential.
                   </p>
                 </div>
@@ -111,49 +115,49 @@ export default function ProjectInquiryForm() {
             </div>
 
             {/* Contact Details */}
-            <div className="pt-6 border-t border-[#E5E7EB]">
-              <span className="text-xs font-semibold text-[#64748B] uppercase tracking-wider block mb-2">
+            <div className="pt-6 border-t border-neutral-200/80">
+              <span className="text-xs font-semibold text-neutral-500 uppercase tracking-wider block mb-2">
                 Direct Engineering Desk
               </span>
-              <p className="text-sm font-medium text-[#0F2747]">
-                contact@solutionpvtltd.com
+              <p className="text-sm font-medium text-[#0A0A0C]">
+                contact@machinafusion.com
               </p>
-              <p className="text-xs text-[#64748B] mt-1">
+              <p className="text-xs text-neutral-500 mt-1">
                 Mon – Fri: 9:00 AM – 6:00 PM EST · Available Globally
               </p>
             </div>
           </div>
 
           {/* Right Column: Interactive Inquiry Form */}
-          <div className="lg:col-span-7 bg-white rounded-xl border border-[#E5E7EB] p-6 sm:p-9 shadow-card">
+          <div className="lg:col-span-7 bg-white/90 backdrop-blur-md rounded-2xl border border-black/5 p-6 sm:p-9 shadow-[0_12px_36px_-6px_rgba(0,0,0,0.06)]">
             {submitted ? (
               <div className="text-center py-12 animate-in fade-in zoom-in-95 duration-200">
-                <div className="w-16 h-16 rounded-full bg-[#F0FDF4] border border-[#DCFCE7] text-[#16A34A] flex items-center justify-center mx-auto mb-5">
+                <div className="w-16 h-16 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto mb-5 shadow-xs">
                   <CheckCircleIcon size={32} />
                 </div>
-                <h3 className="font-brand text-2xl font-bold text-[#0F2747] mb-2">
+                <h3 className="font-brand text-2xl font-bold text-[#0A0A0C] mb-2">
                   Inquiry Received Successfully
                 </h3>
-                <p className="text-sm text-[#475569] max-w-md mx-auto mb-6">
-                  Thank you, <strong className="text-[#0F2747]">{name || "there"}</strong>.
+                <p className="text-sm text-neutral-600 max-w-md mx-auto mb-6">
+                  Thank you, <strong className="text-[#0A0A0C]">{name || "there"}</strong>.
                   Our senior engineering team has received your project parameters and will
-                  reach out to <strong className="text-[#0F2747]">{email}</strong> within 24 hours.
+                  reach out to <strong className="text-[#0A0A0C]">{email}</strong> within 24 hours.
                 </p>
 
-                <div className="p-4 rounded-lg bg-[#FAFAF9] border border-[#E5E7EB] text-left text-xs font-mono text-[#475569] max-w-md mx-auto mb-8 space-y-1">
+                <div className="p-4 rounded-xl bg-[#FAFAF9] border border-black/5 text-left text-xs font-mono text-neutral-600 max-w-md mx-auto mb-8 space-y-1">
                   <div>
-                    <span className="text-[#94A3B8]">Reference ID:</span> SOL-
+                    <span className="text-neutral-400">Reference ID:</span> MF-
                     {Math.floor(100000 + Math.random() * 900000)}
                   </div>
                   <div>
-                    <span className="text-[#94A3B8]">Selected Focus:</span>{" "}
+                    <span className="text-neutral-400">Selected Focus:</span>{" "}
                     {selectedNeeds.join(", ")}
                   </div>
                   <div>
-                    <span className="text-[#94A3B8]">Target Stage:</span> {stage}
+                    <span className="text-neutral-400">Target Stage:</span> {stage}
                   </div>
                   <div>
-                    <span className="text-[#94A3B8]">Target Timeline:</span> {timeline}
+                    <span className="text-neutral-400">Target Timeline:</span> {timeline}
                   </div>
                 </div>
 
@@ -163,7 +167,7 @@ export default function ProjectInquiryForm() {
                     setSubmitted(false);
                     setProjectDetails("");
                   }}
-                  className="px-5 py-2.5 rounded-[8px] bg-[#0F2747] text-white text-xs font-semibold hover:bg-[#0A1B33] transition-colors"
+                  className="px-6 py-2.5 rounded-full bg-[#0A0A0C] text-white text-xs font-semibold hover:bg-neutral-800 transition-all shadow-xs"
                 >
                   Submit Another Inquiry
                 </button>
@@ -172,9 +176,9 @@ export default function ProjectInquiryForm() {
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* 1. What do you need? */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#334155] mb-2.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-2.5">
                     1. What do you need?{" "}
-                    <span className="text-[#94A3B8] font-normal normal-case">
+                    <span className="text-neutral-400 font-normal normal-case">
                       (Select all that apply)
                     </span>
                   </label>
@@ -186,13 +190,13 @@ export default function ProjectInquiryForm() {
                           key={opt}
                           type="button"
                           onClick={() => toggleNeed(opt)}
-                          className={`px-3 py-1.5 rounded-[6px] text-xs font-medium transition-all ${
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
                             isSelected
-                              ? "bg-[#0F2747] text-white border border-[#0F2747] shadow-xs"
-                              : "bg-[#FAFAF9] text-[#475569] border border-[#E5E7EB] hover:bg-[#F1F5F9] hover:border-[#CBD5E1]"
+                              ? "bg-[#0A0A0C] text-white border border-[#0A0A0C] shadow-xs"
+                              : "bg-white text-neutral-700 border border-neutral-200/90 hover:bg-neutral-50 hover:border-neutral-300"
                           }`}
                         >
-                          {isSelected && <span className="mr-1 text-[#60A5FA]">✓</span>}
+                          {isSelected && <span className="mr-1 text-amber-400">✓</span>}
                           {opt}
                         </button>
                       );
@@ -202,7 +206,7 @@ export default function ProjectInquiryForm() {
 
                 {/* 2. Current Stage */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#334155] mb-2.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-2.5">
                     2. Current Project Stage
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -211,10 +215,10 @@ export default function ProjectInquiryForm() {
                         key={stg}
                         type="button"
                         onClick={() => setStage(stg)}
-                        className={`px-3 py-2 rounded-[6px] text-xs font-medium text-center transition-all ${
+                        className={`px-3 py-2 rounded-xl text-xs font-medium text-center transition-all ${
                           stage === stg
-                            ? "bg-[#EFF6FF] text-[#2563EB] border border-[#2563EB] font-semibold"
-                            : "bg-[#FAFAF9] text-[#475569] border border-[#E5E7EB] hover:bg-[#F1F5F9]"
+                            ? "bg-[#0A0A0C] text-white border border-[#0A0A0C] font-semibold shadow-xs"
+                            : "bg-white text-neutral-700 border border-neutral-200/90 hover:bg-neutral-50"
                         }`}
                       >
                         {stg}
@@ -227,7 +231,7 @@ export default function ProjectInquiryForm() {
                 <div>
                   <label
                     htmlFor="projectDetails"
-                    className="block text-xs font-bold uppercase tracking-wider text-[#334155] mb-2"
+                    className="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-2"
                   >
                     3. Tell us about your project or business challenge
                   </label>
@@ -237,14 +241,14 @@ export default function ProjectInquiryForm() {
                     rows={4}
                     value={projectDetails}
                     onChange={(e) => setProjectDetails(e.target.value)}
-                    placeholder="What are you trying to build or improve? (e.g., We need to automate our client onboarding workflow and build a dashboard...)"
-                    className="w-full px-3.5 py-3 rounded-[8px] border border-[#E5E7EB] bg-[#FAFAF9] text-sm text-[#111827] placeholder-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40 focus:border-[#2563EB] transition-all"
+                    placeholder="What are you trying to build or improve? (e.g., We need to automate our client onboarding workflow and build a custom portal...)"
+                    className="w-full px-3.5 py-3 rounded-xl border border-neutral-200/90 bg-[#FAFAF9] text-sm text-[#0A0A0C] placeholder-neutral-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black transition-all"
                   />
                 </div>
 
                 {/* 4. Timeline */}
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#334155] mb-2.5">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-2.5">
                     4. Expected Delivery Timeline
                   </label>
                   <div className="flex flex-wrap gap-2">
@@ -253,10 +257,10 @@ export default function ProjectInquiryForm() {
                         key={tl}
                         type="button"
                         onClick={() => setTimeline(tl)}
-                        className={`px-3 py-1.5 rounded-[6px] text-xs font-medium transition-all ${
+                        className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all ${
                           timeline === tl
-                            ? "bg-[#0F2747] text-white border border-[#0F2747]"
-                            : "bg-[#FAFAF9] text-[#475569] border border-[#E5E7EB] hover:bg-[#F1F5F9]"
+                            ? "bg-[#0A0A0C] text-white border border-[#0A0A0C] shadow-xs"
+                            : "bg-white text-neutral-700 border border-neutral-200/90 hover:bg-neutral-50"
                         }`}
                       >
                         {tl}
@@ -266,8 +270,8 @@ export default function ProjectInquiryForm() {
                 </div>
 
                 {/* 5. Contact Information */}
-                <div className="pt-2 border-t border-[#F1F5F9]">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-[#334155] mb-3">
+                <div className="pt-2 border-t border-neutral-100">
+                  <label className="block text-xs font-bold uppercase tracking-wider text-neutral-700 mb-3">
                     5. Contact Information
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -278,7 +282,7 @@ export default function ProjectInquiryForm() {
                         placeholder="Your name *"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-[8px] border border-[#E5E7EB] bg-[#FAFAF9] text-xs sm:text-sm text-[#111827] placeholder-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40 focus:border-[#2563EB]"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200/90 bg-[#FAFAF9] text-xs sm:text-sm text-[#0A0A0C] placeholder-neutral-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black"
                       />
                     </div>
                     <div>
@@ -287,7 +291,7 @@ export default function ProjectInquiryForm() {
                         placeholder="Company name"
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-[8px] border border-[#E5E7EB] bg-[#FAFAF9] text-xs sm:text-sm text-[#111827] placeholder-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40 focus:border-[#2563EB]"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200/90 bg-[#FAFAF9] text-xs sm:text-sm text-[#0A0A0C] placeholder-neutral-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black"
                       />
                     </div>
                     <div>
@@ -297,7 +301,7 @@ export default function ProjectInquiryForm() {
                         placeholder="you@company.com *"
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-[8px] border border-[#E5E7EB] bg-[#FAFAF9] text-xs sm:text-sm text-[#111827] placeholder-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40 focus:border-[#2563EB]"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200/90 bg-[#FAFAF9] text-xs sm:text-sm text-[#0A0A0C] placeholder-neutral-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black"
                       />
                     </div>
                     <div>
@@ -306,18 +310,18 @@ export default function ProjectInquiryForm() {
                         placeholder="Phone number (optional)"
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
-                        className="w-full px-3.5 py-2.5 rounded-[8px] border border-[#E5E7EB] bg-[#FAFAF9] text-xs sm:text-sm text-[#111827] placeholder-[#94A3B8] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2563EB]/40 focus:border-[#2563EB]"
+                        className="w-full px-3.5 py-2.5 rounded-xl border border-neutral-200/90 bg-[#FAFAF9] text-xs sm:text-sm text-[#0A0A0C] placeholder-neutral-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-black/10 focus:border-black"
                       />
                     </div>
                   </div>
                 </div>
 
-                {/* Submit CTA matching design system button specifications */}
+                {/* Submit CTA matching obsidian button specifications */}
                 <div className="pt-2">
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full flex items-center justify-center gap-2 h-12 px-6 rounded-[8px] bg-[#0F2747] hover:bg-[#0A1B33] text-white text-[15px] font-semibold transition-all duration-180 shadow-subtle hover:translate-y-[-1px] disabled:opacity-70 group"
+                    className="w-full flex items-center justify-center gap-2 h-12 px-6 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] border border-white/20 text-white text-[15px] font-semibold shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.35),0_6px_16px_-2px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_10px_20px_-2px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 active:scale-[0.99] transition-all cursor-pointer disabled:opacity-70 group"
                   >
                     {isSubmitting ? (
                       <span>Submitting Specification...</span>
@@ -331,7 +335,7 @@ export default function ProjectInquiryForm() {
                       </>
                     )}
                   </button>
-                  <p className="text-[11px] text-center text-[#94A3B8] mt-2.5">
+                  <p className="text-[11px] text-center text-neutral-400 mt-2.5">
                     Guaranteed response within 24 hours · NDA on request · Zero obligation
                   </p>
                 </div>

@@ -7,34 +7,47 @@ export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0F2747] text-white pt-16 pb-12 border-t border-[#163A63]">
+    <footer className="bg-[#0A0A0C] text-white pt-16 pb-12 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Main Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-[#163A63]">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-white/10">
           {/* Brand Info */}
           <div className="lg:col-span-2">
-            <div className="flex items-center gap-2.5 mb-4">
-              <div className="w-8 h-8 rounded-lg bg-[#2563EB] text-white flex items-center justify-center font-brand font-bold text-base">
-                S
+            <a href="#hero" className="flex items-center gap-2.5 mb-4 group" aria-label="MachinaFusion">
+              <div className="w-7 h-7 flex items-center justify-center shrink-0">
+                <svg
+                  viewBox="0 0 28 28"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="w-7 h-7 text-white"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M6.5 8C4.01472 8 2 10.0147 2 12.5C2 14.9853 4.01472 17 6.5 17C9.5 17 11.5 11 14.5 11C17.5 11 19.5 17 22.5 17C24.9853 17 27 14.9853 27 12.5C27 10.0147 24.9853 8 22.5 8C19.5 8 17.5 14 14.5 14C11.5 14 9.5 8 6.5 8Z"
+                    fill="currentColor"
+                  />
+                  <circle cx="7" cy="12.5" r="3.5" fill="currentColor" />
+                  <circle cx="21" cy="12.5" r="3.5" fill="currentColor" />
+                </svg>
               </div>
               <div className="flex flex-col">
-                <span className="font-brand font-bold text-base tracking-tight text-white leading-tight">
-                  SOLUTION
+                <span className="font-brand font-bold text-lg tracking-tight text-white leading-tight">
+                  MachinaFusion
                 </span>
-                <span className="text-[9px] uppercase font-medium tracking-[0.14em] text-[#93C5FD]">
-                  PVT LTD
+                <span className="text-[10px] uppercase font-medium tracking-[0.14em] text-neutral-400">
+                  Intelligence that feels human
                 </span>
               </div>
-            </div>
+            </a>
 
-            <p className="text-sm text-[#CBD5E1] leading-relaxed max-w-sm mb-6">
+            <p className="text-sm text-neutral-400 leading-relaxed max-w-sm mb-6">
               We build digital products that help businesses work, grow, and compete.
               From modern web applications to AI and workflow automation, we engineer
               technology around your business.
             </p>
 
             {/* Systems Status Badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0A1B33] border border-[#163A63] text-xs font-mono text-[#93C5FD]">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-mono text-neutral-300">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
               <span>All Systems Operational · 99.98% Uptime</span>
             </div>
@@ -45,7 +58,7 @@ export default function Footer() {
             <h4 className="font-brand text-xs font-bold uppercase tracking-wider text-white mb-4">
               Services
             </h4>
-            <ul className="space-y-2.5 text-xs text-[#CBD5E1]">
+            <ul className="space-y-2.5 text-xs text-neutral-400">
               <li>
                 <a href="#services" className="hover:text-white transition-colors">
                   Web Applications
@@ -58,7 +71,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href="#services" className="hover:text-white transition-colors">
-                  AI & Machine Learning
+                  AI &amp; Machine Learning
                 </a>
               </li>
               <li>
@@ -78,7 +91,7 @@ export default function Footer() {
               </li>
               <li>
                 <a href="#services" className="hover:text-white transition-colors">
-                  Cloud & API Architecture
+                  Cloud &amp; API Architecture
                 </a>
               </li>
             </ul>
@@ -89,7 +102,7 @@ export default function Footer() {
             <h4 className="font-brand text-xs font-bold uppercase tracking-wider text-white mb-4">
               Company
             </h4>
-            <ul className="space-y-2.5 text-xs text-[#CBD5E1]">
+            <ul className="space-y-2.5 text-xs text-neutral-400">
               <li>
                 <a href="#problem-solution" className="hover:text-white transition-colors">
                   Engineering Philosophy
@@ -128,27 +141,27 @@ export default function Footer() {
             <h4 className="font-brand text-xs font-bold uppercase tracking-wider text-white mb-4">
               Engagement
             </h4>
-            <ul className="space-y-2.5 text-xs text-[#CBD5E1]">
+            <ul className="space-y-2.5 text-xs text-neutral-400">
               <li>
-                <span className="text-[#94A3B8] block text-[11px]">Direct Inquiries:</span>
-                <span className="font-mono text-white">contact@solutionpvtltd.com</span>
+                <span className="text-neutral-500 block text-[11px]">Direct Inquiries:</span>
+                <span className="font-mono text-white">contact@machinafusion.com</span>
               </li>
               <li className="pt-2">
-                <span className="text-[#94A3B8] block text-[11px]">Models:</span>
-                <span>Fixed Scope · Dedicated Team · Retainer</span>
+                <span className="text-neutral-500 block text-[11px]">Models:</span>
+                <span className="text-neutral-300">Fixed Scope · Dedicated Team · Retainer</span>
               </li>
               <li className="pt-2">
-                <span className="text-[#94A3B8] block text-[11px]">Security:</span>
-                <span>Mutual NDA · Zero Data Sharing</span>
+                <span className="text-neutral-500 block text-[11px]">Security:</span>
+                <span className="text-neutral-300">Mutual NDA · Zero Data Sharing</span>
               </li>
             </ul>
           </div>
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-[#94A3B8] gap-4">
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4">
           <p>
-            © {currentYear} Solution PVT LTD. All rights reserved. Precision engineering for modern businesses.
+            © {currentYear} MachinaFusion. All rights reserved. Intelligence that feels human.
           </p>
           <div className="flex items-center gap-6">
             <a href="#inquiry" className="hover:text-white transition-colors">

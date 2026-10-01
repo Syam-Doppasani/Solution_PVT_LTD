@@ -267,6 +267,66 @@ h1, h2, h3, h4, h5, h6, .font-brand {
   animation: energyTrailRight 4s linear infinite;
 }
 
+/* Hands Subtle Organic Floating Animations */
+@keyframes handFloatLeft {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) translateX(4px) rotate(0.5deg);
+  }
+}
+
+@keyframes handFloatRight {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(8px) translateX(-4px) rotate(-0.5deg);
+  }
+}
+
+.animate-hand-float-left {
+  animation: handFloatLeft 6.5s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-hand-float-right {
+  animation: handFloatRight 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Main Tagline & Intelligence Shimmer Animations */
+@keyframes intelligenceShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes heroTaglineFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-intelligence-shimmer {
+  background-size: 250% auto;
+  animation: intelligenceShimmer 7s ease-in-out infinite;
+}
+
+.animate-hero-tagline-badge {
+  animation: heroTaglineFloat 5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
   .animate-visor-glow,
@@ -275,7 +335,11 @@ h1, h2, h3, h4, h5, h6, .font-brand {
   .animate-hero-badge-3,
   .animate-hero-badge-4,
   .animate-energy-left,
-  .animate-energy-right {
+  .animate-energy-right,
+  .animate-hand-float-left,
+  .animate-hand-float-right,
+  .animate-intelligence-shimmer,
+  .animate-hero-tagline-badge {
     animation: none !important;
   }
 }
