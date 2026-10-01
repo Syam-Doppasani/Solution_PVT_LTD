@@ -1,4 +1,4 @@
-# [COMPANY NAME]
+# [COMPANY]
 
 > **We build digital products that help businesses work, grow, and compete.**
 
