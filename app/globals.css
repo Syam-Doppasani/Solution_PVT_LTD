@@ -122,3 +122,42 @@ h1, h2, h3, h4, h5, h6, .font-brand {
   background-size: 24px 24px;
   background-image: radial-gradient(circle, rgba(100, 116, 139, 0.15) 1px, transparent 1px);
 }
+
+/* Subtle micro-animation for hero visual */
+@keyframes floatGentle {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes visorGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 16px rgba(255, 122, 0, 0.45));
+  }
+  50% {
+    filter: drop-shadow(0 0 28px rgba(255, 140, 0, 0.75));
+  }
+}
+
+.animate-float-slow {
+  animation: floatGentle 5s ease-in-out infinite;
+}
+
+.animate-visor-glow {
+  animation: visorGlow 3.5s ease-in-out infinite;
+}
+
+/* Zenrixa studio backdrop */
+.bg-studio-silver {
+  background: radial-gradient(ellipse at 50% 38%, #ECEFF3 0%, #D8DDE3 45%, #C2C8D0 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-visor-glow {
+    animation: none !important;
+  }
+}
