@@ -176,9 +176,107 @@ h1, h2, h3, h4, h5, h6, .font-brand {
   background: radial-gradient(ellipse at 50% 38%, #ECEFF3 0%, #D8DDE3 45%, #C2C8D0 100%);
 }
 
+/* Hero Floating Concept Badges (Business & Technology from reference image) */
+@keyframes heroBadgeFloat1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(0.4deg);
+  }
+}
+
+@keyframes heroBadgeFloat2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-0.5deg);
+  }
+}
+
+@keyframes heroBadgeFloat3 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(0.5deg);
+  }
+}
+
+@keyframes heroBadgeFloat4 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(-0.4deg);
+  }
+}
+
+@keyframes energyTrailLeft {
+  0% {
+    stroke-dashoffset: 60;
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.35;
+  }
+}
+
+@keyframes energyTrailRight {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.85;
+  }
+  100% {
+    stroke-dashoffset: 60;
+    opacity: 0.35;
+  }
+}
+
+.animate-hero-badge-1 {
+  animation: heroBadgeFloat1 4.4s ease-in-out infinite;
+}
+
+.animate-hero-badge-2 {
+  animation: heroBadgeFloat2 3.8s ease-in-out infinite;
+}
+
+.animate-hero-badge-3 {
+  animation: heroBadgeFloat3 4.8s ease-in-out infinite;
+}
+
+.animate-hero-badge-4 {
+  animation: heroBadgeFloat4 4.1s ease-in-out infinite;
+}
+
+.animate-energy-left {
+  stroke-dasharray: 6 10;
+  animation: energyTrailLeft 4s linear infinite;
+}
+
+.animate-energy-right {
+  stroke-dasharray: 6 10;
+  animation: energyTrailRight 4s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
-  .animate-visor-glow {
+  .animate-visor-glow,
+  .animate-hero-badge-1,
+  .animate-hero-badge-2,
+  .animate-hero-badge-3,
+  .animate-hero-badge-4,
+  .animate-energy-left,
+  .animate-energy-right {
     animation: none !important;
   }
 }
+

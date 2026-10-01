@@ -2,107 +2,8 @@
 
 import React from "react";
 import Image from "next/image";
-import { Play, ArrowRight } from "lucide-react";
+import { Play, ArrowRight, Lightbulb, Users, ChartBar, Target, Cpu, Cloud, Code, Database } from "lucide-react";
 import ScrollFramePlayer from "@/components/ScrollFramePlayer";
-
-/* ─────────────────────────────── Constants ─────────────────────────────── */
-
-const TRUSTED_PARTNERS = [
-  { name: "Microsoft", logo: "microsoft" },
-  { name: "Google", logo: "google" },
-  { name: "NVIDIA", logo: "nvidia" },
-  { name: "Meta", logo: "meta" },
-  { name: "OpenAI", logo: "openai" },
-  { name: "Amazon", logo: "amazon" },
-] as const;
-
-/* ─────────────────────────── Partner Logo SVGs ─────────────────────────── */
-
-function MicrosoftLogo() {
-  return (
-    <svg viewBox="0 0 23 23" className="w-4 h-4 mr-2" aria-hidden="true">
-      <rect x="0" y="0" width="10.5" height="10.5" fill="#F25022" />
-      <rect x="12.5" y="0" width="10.5" height="10.5" fill="#7FBA00" />
-      <rect x="0" y="12.5" width="10.5" height="10.5" fill="#00A4EF" />
-      <rect x="12.5" y="12.5" width="10.5" height="10.5" fill="#FFB900" />
-    </svg>
-  );
-}
-
-function GoogleLogo() {
-  return (
-    <span className="font-brand font-semibold text-[19px] sm:text-[21px] tracking-[-0.02em] text-neutral-800">
-      Google
-    </span>
-  );
-}
-
-function NvidiaLogo() {
-  return (
-    <span className="flex items-center gap-1.5 font-bold text-[18px] sm:text-[20px] tracking-[-0.02em] text-neutral-800 uppercase">
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden="true">
-        <path d="M8.948 8.798V6.96c.186-.012.372-.018.564-.018 3.636-.006 5.862 2.868 5.862 2.868s-2.514 3.264-5.196 3.264c-.444 0-.87-.078-1.23-.228V9.186c1.596.168 1.92.81 2.886 2.262l2.148-1.818s-1.476-1.698-3.75-1.698a6.62 6.62 0 0 0-1.284.132v-.266zm0-4.8V2.376A12.3 12.3 0 0 1 10.122 2C15.6 2 19.566 5.784 19.566 5.784s-4.458 5.1-8.568 5.1c-.72 0-1.392-.12-2.05-.312V6.96c2.904.144 4.932-2.298 4.932-2.298S11.85 2.298 8.948 3.998zm0 11.286v1.152c-.42-.156-.84-.282-1.284-.282-2.34 0-4.626 2.064-4.626 2.064s1.602 1.704 4.32 1.704c.552 0 1.08-.084 1.59-.24v.276S6.93 22 3.702 19.29c-1.116-.936-1.74-1.596-1.74-1.596S4.2 14.814 8.948 15.284zm0-6.098v3.612c-4.02-.558-5.376 2.544-5.376 2.544s1.386 2.34 4.092 2.34c.444 0 .87-.06 1.284-.186v.276l-.288.102c-2.988.912-5.55-.96-5.55-.96-1.692-1.314-2.868-3.06-2.868-3.06s2.466-3.546 6.432-3.546c.768 0 1.506.12 2.274.378v-.5z" />
-      </svg>
-      NVIDIA
-    </span>
-  );
-}
-
-function MetaLogo() {
-  return (
-    <span className="flex items-center gap-1.5 font-semibold text-[18px] sm:text-[20px] tracking-[-0.01em] text-neutral-800">
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden="true">
-        <path d="M6.915 4.03c-1.968 0-3.541 1.627-4.423 3.32-.882 1.693-1.412 3.813-1.412 5.656 0 .893.122 1.737.424 2.486.302.75.78 1.399 1.474 1.792.42.239.949.37 1.509.37 1.027 0 1.946-.473 2.787-1.18.842-.708 1.608-1.698 2.336-2.857l.591-.94c.945-1.503 2.032-3.231 3.394-4.443C14.867 7.085 16.19 6.434 17.596 6.434c1.677 0 3.008.673 3.893 1.823.885 1.149 1.346 2.73 1.346 4.575 0 1.678-.419 3.482-1.203 5.06-.783 1.577-1.925 2.926-3.42 3.693l-.656-.998c1.26-.68 2.268-1.863 2.972-3.266.704-1.403 1.078-3.01 1.078-4.49 0-1.603-.388-2.885-1.088-3.793-.7-.908-1.725-1.376-3.022-1.376-1.207 0-2.375.59-3.597 1.71-1.041.956-2.073 2.259-3.058 3.623l-.515.819c-.755 1.2-1.554 2.276-2.437 3.025-.884.749-1.819 1.158-2.83 1.158-.4 0-.78-.095-1.113-.264-.498-.251-.878-.653-1.13-1.173-.254-.52-.385-1.165-.385-1.895 0-1.663.47-3.577 1.26-5.13.793-1.558 1.96-2.839 3.417-2.839.414 0 .808.08 1.179.234l-.411 1.131a2.034 2.034 0 0 0-.768-.137z" />
-      </svg>
-      Meta
-    </span>
-  );
-}
-
-function OpenAILogo() {
-  return (
-    <span className="flex items-center gap-1.5 font-semibold text-[18px] sm:text-[20px] tracking-[-0.01em] text-neutral-800">
-      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor" aria-hidden="true">
-        <path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 4.981 4.18a5.985 5.985 0 0 0-3.998 2.9 6.046 6.046 0 0 0 .743 7.097 5.98 5.98 0 0 0 .51 4.911 6.051 6.051 0 0 0 6.515 2.9A5.985 5.985 0 0 0 13.26 24a6.056 6.056 0 0 0 5.772-4.206 5.99 5.99 0 0 0 3.997-2.9 6.056 6.056 0 0 0-.747-7.073zM13.26 22.43a4.476 4.476 0 0 1-2.876-1.04l.141-.081 4.779-2.758a.795.795 0 0 0 .392-.681v-6.737l2.02 1.168a.071.071 0 0 1 .038.052v5.583a4.504 4.504 0 0 1-4.494 4.494zM3.6 18.304a4.47 4.47 0 0 1-.535-3.014l.142.085 4.783 2.759a.771.771 0 0 0 .78 0l5.843-3.369v2.332a.08.08 0 0 1-.033.062L9.74 19.95a4.5 4.5 0 0 1-6.14-1.646zM2.34 7.896a4.485 4.485 0 0 1 2.366-1.973V11.6a.766.766 0 0 0 .388.676l5.815 3.355-2.02 1.168a.076.076 0 0 1-.071 0l-4.83-2.786A4.504 4.504 0 0 1 2.34 7.896zm16.597 3.855l-5.833-3.387L15.119 7.2a.076.076 0 0 1 .071 0l4.83 2.791a4.494 4.494 0 0 1-.676 8.105v-5.678a.79.79 0 0 0-.407-.667zm2.01-3.023l-.141-.085-4.774-2.782a.776.776 0 0 0-.785 0L9.409 9.23V6.897a.066.066 0 0 1 .028-.061l4.83-2.787a4.5 4.5 0 0 1 6.68 4.66zm-12.64 4.135l-2.02-1.164a.08.08 0 0 1-.038-.057V6.075a4.5 4.5 0 0 1 7.375-3.453l-.142.08L8.704 5.46a.795.795 0 0 0-.393.681zm1.097-2.365l2.602-1.5 2.607 1.5v2.999l-2.597 1.5-2.612-1.5z" />
-      </svg>
-      OpenAI
-    </span>
-  );
-}
-
-function AmazonLogo() {
-  return (
-    <span className="font-brand font-bold text-[21px] sm:text-[23px] tracking-[-0.03em] text-neutral-800 italic">
-      amazon
-    </span>
-  );
-}
-
-/* ────────────────────────── Partner Logo Renderer ──────────────────────── */
-
-function PartnerLogo({ partner }: { partner: (typeof TRUSTED_PARTNERS)[number] }) {
-  switch (partner.logo) {
-    case "microsoft":
-      return (
-        <span className="flex items-center font-semibold text-[17px] sm:text-[19px] tracking-[-0.01em] text-neutral-800">
-          <MicrosoftLogo />
-          Microsoft
-        </span>
-      );
-    case "google":
-      return <GoogleLogo />;
-    case "nvidia":
-      return <NvidiaLogo />;
-    case "meta":
-      return <MetaLogo />;
-    case "openai":
-      return <OpenAILogo />;
-    case "amazon":
-      return <AmazonLogo />;
-    default:
-      return null;
-  }
-}
 
 /* ─────────────────────────────────────────────────────────────────────────────
    🎛️ MANUAL SIZE & POSITION CONTROLS (Preserved as requested):
@@ -131,14 +32,14 @@ export default function Hero() {
     <section
       id="hero"
       aria-label="MachinaFusion — Intelligence that feels human"
-      className="relative overflow-hidden bg-[#F5F3EF] min-h-screen flex flex-col select-none"
+      className="relative overflow-hidden bg-[#F5F3EF] flex flex-col select-none md:min-h-screen"
     >
       {/* ── Background Layer 1: Ethereal Iridescent Soap Bubble ── */}
       <div
         className="absolute left-1/2 -translate-x-1/2 pointer-events-none select-none z-0"
         aria-hidden="true"
         style={{
-          top: '12%',
+          top: '1%',
           width: 'min(1000px, 90vw)',
           aspectRatio: '1 / 1',
           WebkitMaskImage: 'radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 35%, rgba(0,0,0,0.7) 45%, rgba(0,0,0,0.4) 50%, transparent 56%)',
@@ -173,7 +74,7 @@ export default function Hero() {
       {/* ══════════════════════════════════════════════════════════════
           SECTION 1: Headline Text (On Top of Bubble)
       ══════════════════════════════════════════════════════════════ */}
-      <div className="relative z-30 flex flex-col items-center px-4 sm:px-6 md:px-8 max-w-5xl mx-auto pt-20 sm:pt-24 lg:pt-28 text-center">
+      <div className="relative z-30 flex flex-col items-center px-4 sm:px-6 md:px-8 max-w-5xl mx-auto pt-16 sm:pt-24 lg:pt-28 text-center">
         <h1 className="max-w-[950px] mx-auto text-balance">
           <span className="block font-brand font-bold text-[44px] sm:text-[58px] md:text-[70px] lg:text-[78px] xl:text-[84px] leading-[1.04] tracking-[-0.035em] text-[#0A0A0C]">
             What can we build
@@ -192,7 +93,138 @@ export default function Hero() {
       {/* ══════════════════════════════════════════════════════════════
           SECTION 2: Visual Zone — Hands + Video (Centered in Bubble)
       ══════════════════════════════════════════════════════════════ */}
-      <div className="relative w-full overflow-hidden flex items-center justify-center min-h-[280px] sm:min-h-[320px] md:min-h-[360px] lg:min-h-[400px] xl:min-h-[420px] z-10 -mt-4 sm:-mt-6">
+      <div className="relative w-full overflow-hidden flex items-center justify-center min-h-[250px] sm:min-h-[320px] md:min-h-[360px] lg:min-h-[400px] xl:min-h-[420px] z-10 -mt-4 sm:-mt-6">
+        {/* ── Glowing Animated Circuit Lines (Matching Reference Image) ── */}
+        <svg
+          className="absolute inset-0 w-full h-full pointer-events-none select-none z-10 hidden md:block"
+          viewBox="0 0 1200 500"
+          preserveAspectRatio="none"
+          aria-hidden="true"
+        >
+          <defs>
+            <linearGradient id="amberCircuit" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#F59E0B" stopOpacity="0.5" />
+              <stop offset="60%" stopColor="#FB923C" stopOpacity="0.3" />
+              <stop offset="100%" stopColor="#F97316" stopOpacity="0.05" />
+            </linearGradient>
+            <linearGradient id="skyCircuit" x1="100%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stopColor="#0EA5E9" stopOpacity="0.5" />
+              <stop offset="60%" stopColor="#38BDF8" stopOpacity="0.3" />
+              <stop offset="100%" stopColor="#60A5FA" stopOpacity="0.05" />
+            </linearGradient>
+            <filter id="circuitGlow" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="2" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          {/* Left Circuit Traces (Amber/Orange - Businessman Hand) */}
+          <path d="M 220 50 C 260 100, 310 120, 420 180" fill="none" stroke="url(#amberCircuit)" strokeWidth="1.5" className="animate-energy-left" filter="url(#circuitGlow)" />
+          <path d="M 100 130 C 180 140, 260 170, 400 200" fill="none" stroke="url(#amberCircuit)" strokeWidth="1.5" className="animate-energy-left" filter="url(#circuitGlow)" />
+          <path d="M 380 90 C 400 120, 420 150, 450 190" fill="none" stroke="url(#amberCircuit)" strokeWidth="1.5" className="animate-energy-left" filter="url(#circuitGlow)" />
+          <path d="M 240 430 C 280 380, 340 320, 430 250" fill="none" stroke="url(#amberCircuit)" strokeWidth="1.5" className="animate-energy-left" filter="url(#circuitGlow)" />
+
+          {/* Right Circuit Traces (Sky/Cyan - Robotic Hand) */}
+          <path d="M 980 50 C 940 100, 890 140, 780 220" fill="none" stroke="url(#skyCircuit)" strokeWidth="1.5" className="animate-energy-right" filter="url(#circuitGlow)" />
+          <path d="M 1100 100 C 1020 130, 930 190, 800 250" fill="none" stroke="url(#skyCircuit)" strokeWidth="1.5" className="animate-energy-right" filter="url(#circuitGlow)" />
+          <path d="M 1120 180 C 1040 220, 940 280, 820 310" fill="none" stroke="url(#skyCircuit)" strokeWidth="1.5" className="animate-energy-right" filter="url(#circuitGlow)" />
+          <path d="M 980 430 C 930 380, 870 340, 780 320" fill="none" stroke="url(#skyCircuit)" strokeWidth="1.5" className="animate-energy-right" filter="url(#circuitGlow)" />
+
+          {/* Circuit Connection Node Dots */}
+          <circle cx="220" cy="50" r="3" fill="#F59E0B" opacity="0.8" />
+          <circle cx="100" cy="130" r="3" fill="#F59E0B" opacity="0.8" />
+          <circle cx="380" cy="90" r="3" fill="#F59E0B" opacity="0.8" />
+          <circle cx="240" cy="430" r="3" fill="#F59E0B" opacity="0.8" />
+          <circle cx="980" cy="50" r="3" fill="#0EA5E9" opacity="0.8" />
+          <circle cx="1100" cy="100" r="3" fill="#0EA5E9" opacity="0.8" />
+          <circle cx="1120" cy="180" r="3" fill="#0EA5E9" opacity="0.8" />
+          <circle cx="980" cy="430" r="3" fill="#0EA5E9" opacity="0.8" />
+        </svg>
+
+        {/* ── Left Side Floating Badges: Businessman Hand (Matching Reference) ── */}
+        {/* 1. Clients */}
+        <div className="absolute top-[6%] sm:top-[7%] left-[10%] sm:left-[14%] md:left-[17%] z-20 pointer-events-auto select-none animate-hero-badge-1 hidden sm:inline-flex">
+          <div className="group inline-flex items-center gap-2 sm:gap-2.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-amber-200/80 shadow-[0_4px_16px_-2px_rgba(245,158,11,0.22)] hover:shadow-[0_8px_24px_-2px_rgba(245,158,11,0.38)] hover:scale-105 transition-all duration-300 cursor-default">
+            <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-orange-100/90 flex items-center justify-center text-orange-600 shadow-xs group-hover:scale-110 transition-transform duration-200">
+              <Users className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            </span>
+            <span className="font-semibold text-[11px] sm:text-[13px] text-neutral-800 tracking-tight">Clients</span>
+          </div>
+        </div>
+
+        {/* 2. Ideas */}
+        <div className="absolute top-[20%] sm:top-[24%] left-[2%] sm:left-[3%] md:left-[5%] z-20 pointer-events-auto select-none animate-hero-badge-2">
+          <div className="group inline-flex items-center gap-1.5 sm:gap-2.5 px-2.5 py-1 sm:px-4 sm:py-2 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-amber-200/80 shadow-[0_4px_16px_-2px_rgba(245,158,11,0.22)] hover:shadow-[0_8px_24px_-2px_rgba(245,158,11,0.38)] hover:scale-105 transition-all duration-300 cursor-default">
+            <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-amber-100/90 flex items-center justify-center text-amber-600 shadow-xs group-hover:scale-110 transition-transform duration-200">
+              <Lightbulb className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            </span>
+            <span className="font-semibold text-[10.5px] sm:text-[13px] text-neutral-800 tracking-tight">Ideas</span>
+          </div>
+        </div>
+
+        {/* 3. Growth */}
+        <div className="absolute top-[11%] sm:top-[14%] left-[24%] sm:left-[28%] md:left-[30%] z-20 pointer-events-auto select-none animate-hero-badge-3 hidden sm:inline-flex">
+          <div className="group inline-flex items-center gap-2 sm:gap-2.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-amber-200/80 shadow-[0_4px_16px_-2px_rgba(245,158,11,0.22)] hover:shadow-[0_8px_24px_-2px_rgba(245,158,11,0.38)] hover:scale-105 transition-all duration-300 cursor-default">
+            <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-orange-100/90 flex items-center justify-center text-orange-600 shadow-xs group-hover:scale-110 transition-transform duration-200">
+              <ChartBar className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            </span>
+            <span className="font-semibold text-[11px] sm:text-[13px] text-neutral-800 tracking-tight">Growth</span>
+          </div>
+        </div>
+
+        {/* 4. Goals */}
+        <div className="absolute bottom-[8%] sm:bottom-[12%] left-[6%] sm:left-[12%] md:left-[16%] z-20 pointer-events-auto select-none animate-hero-badge-4">
+          <div className="group inline-flex items-center gap-1.5 sm:gap-2.5 px-2.5 py-1 sm:px-4 sm:py-2 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-amber-200/80 shadow-[0_4px_16px_-2px_rgba(245,158,11,0.22)] hover:shadow-[0_8px_24px_-2px_rgba(245,158,11,0.38)] hover:scale-105 transition-all duration-300 cursor-default">
+            <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-rose-100/90 flex items-center justify-center text-rose-600 shadow-xs group-hover:scale-110 transition-transform duration-200">
+              <Target className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            </span>
+            <span className="font-semibold text-[10.5px] sm:text-[13px] text-neutral-800 tracking-tight">Goals</span>
+          </div>
+        </div>
+
+        {/* ── Right Side Floating Badges: Robotic Hand (Matching Reference) ── */}
+        {/* 1. AI & Automation */}
+        <div className="absolute top-[6%] sm:top-[7%] right-[4%] sm:right-[14%] md:right-[18%] z-20 pointer-events-auto select-none animate-hero-badge-1">
+          <div className="group inline-flex items-center gap-1.5 sm:gap-2.5 px-2.5 py-1 sm:px-4 sm:py-2 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-sky-200/80 shadow-[0_4px_16px_-2px_rgba(14,165,233,0.22)] hover:shadow-[0_8px_24px_-2px_rgba(14,165,233,0.38)] hover:scale-105 transition-all duration-300 cursor-default">
+            <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-sky-100/90 flex items-center justify-center text-sky-600 shadow-xs group-hover:scale-110 transition-transform duration-200">
+              <Cpu className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            </span>
+            <span className="font-semibold text-[10.5px] sm:text-[13px] text-neutral-800 tracking-tight">AI & Automation</span>
+          </div>
+        </div>
+
+        {/* 2. Cloud Solutions */}
+        <div className="absolute top-[16%] sm:top-[17%] right-[2%] sm:right-[4%] md:right-[6%] z-20 pointer-events-auto select-none animate-hero-badge-2 hidden sm:inline-flex">
+          <div className="group inline-flex items-center gap-2 sm:gap-2.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-sky-200/80 shadow-[0_4px_16px_-2px_rgba(14,165,233,0.22)] hover:shadow-[0_8px_24px_-2px_rgba(14,165,233,0.38)] hover:scale-105 transition-all duration-300 cursor-default">
+            <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-blue-100/90 flex items-center justify-center text-blue-600 shadow-xs group-hover:scale-110 transition-transform duration-200">
+              <Cloud className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            </span>
+            <span className="font-semibold text-[11px] sm:text-[13px] text-neutral-800 tracking-tight">Cloud Solutions</span>
+          </div>
+        </div>
+
+        {/* 3. Custom Development */}
+        <div className="absolute top-[28%] sm:top-[32%] right-[1%] sm:right-[2%] md:right-[4%] z-20 pointer-events-auto select-none animate-hero-badge-3">
+          <div className="group inline-flex items-center gap-1.5 sm:gap-2.5 px-2.5 py-1 sm:px-4 sm:py-2 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-sky-200/80 shadow-[0_4px_16px_-2px_rgba(14,165,233,0.22)] hover:shadow-[0_8px_24px_-2px_rgba(14,165,233,0.38)] hover:scale-105 transition-all duration-300 cursor-default">
+            <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-indigo-100/90 flex items-center justify-center text-indigo-600 shadow-xs group-hover:scale-110 transition-transform duration-200">
+              <Code className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            </span>
+            <span className="font-semibold text-[10.5px] sm:text-[13px] text-neutral-800 tracking-tight">Custom Development</span>
+          </div>
+        </div>
+
+        {/* 4. Data & Analytics */}
+        <div className="absolute bottom-[8%] sm:bottom-[12%] right-[6%] sm:right-[12%] md:right-[15%] z-20 pointer-events-auto select-none animate-hero-badge-4 hidden sm:inline-flex">
+          <div className="group inline-flex items-center gap-2 sm:gap-2.5 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-sky-200/80 shadow-[0_4px_16px_-2px_rgba(14,165,233,0.22)] hover:shadow-[0_8px_24px_-2px_rgba(14,165,233,0.38)] hover:scale-105 transition-all duration-300 cursor-default">
+            <span className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-cyan-100/90 flex items-center justify-center text-cyan-600 shadow-xs group-hover:scale-110 transition-transform duration-200">
+              <Database className="w-3 h-3 sm:w-3.5 sm:h-3.5" />
+            </span>
+            <span className="font-semibold text-[11px] sm:text-[13px] text-neutral-800 tracking-tight">Data & Analytics</span>
+          </div>
+        </div>
         {/* Left: Businessman Hand */}
         <div
           className="absolute left-0 shrink-0 flex justify-start items-center transition-all duration-300 pointer-events-none select-none z-10"
@@ -258,7 +290,7 @@ export default function Hero() {
       {/* ══════════════════════════════════════════════════════════════
           SECTION 3: Subtitle + CTA Buttons (Below Bubble)
       ══════════════════════════════════════════════════════════════ */}
-      <div className="relative z-20 flex flex-col items-center px-4 sm:px-6 md:px-8 max-w-5xl mx-auto -mt-2 sm:-mt-4 text-center">
+      <div className="relative z-20 flex flex-col items-center px-4 sm:px-6 md:px-8 max-w-5xl mx-auto -mt-2 sm:-mt-4 pb-10 sm:pb-16 lg:pb-20 text-center">
         <p className="max-w-[620px] mx-auto text-[15px] sm:text-[16px] md:text-[17px] leading-[1.58] text-neutral-600 font-normal text-balance">
           From websites and mobile apps to AI, automation,
           and custom software — we engineer technology around
@@ -290,39 +322,6 @@ export default function Hero() {
           </a>
         </div>
       </div>
-
-      {/* ── 4. Trusted By Partner Logos Bar ── */}
-      <div className="relative z-10 w-full pt-8 sm:pt-10 pb-6 sm:pb-8 mt-auto">
-        <p className="text-center text-[10.5px] sm:text-[11.5px] font-semibold text-neutral-500 uppercase tracking-[0.22em] mb-4 sm:mb-5 select-none">
-          TRUSTED BY INNOVATORS WORLDWIDE
-        </p>
-
-        <div className="max-w-6xl mx-auto px-6 sm:px-10">
-          <div className="flex items-center justify-center gap-6 sm:gap-8 md:gap-10 lg:gap-12 flex-wrap select-none">
-            {TRUSTED_PARTNERS.map((partner, index) => (
-              <React.Fragment key={partner.name}>
-                <div
-                  className="flex items-center opacity-70 hover:opacity-100 transition-opacity duration-200 cursor-default"
-                  title={partner.name}
-                >
-                  <PartnerLogo partner={partner} />
-                </div>
-                {index < TRUSTED_PARTNERS.length - 1 && (
-                  <div
-                    className="hidden sm:block w-px h-5 bg-neutral-300/70"
-                    aria-hidden="true"
-                  />
-                )}
-              </React.Fragment>
-            ))}
-          </div>
-        </div>
-      </div>
     </section>
   );
 }
-
-
-
-
-
