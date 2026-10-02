@@ -696,7 +696,7 @@ We solve specific business problems rather than selling generic technology packa
 
 # 21. Website Information Architecture
 
-Recommended navigation:
+Recommended navigation of landing page:
 
 ```text
 Home
