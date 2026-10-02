@@ -979,3 +979,8 @@ This principle should guide the company's:
 * Engineering decisions
 * Design decisions
 * Business strategy
+
+
+Changes-
+
+1. 2-10-26
