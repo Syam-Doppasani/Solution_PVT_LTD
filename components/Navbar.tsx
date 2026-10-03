@@ -290,8 +290,8 @@ export default function Navbar() {
           onMouseEnter={() => setIsHovered(true)}
           onMouseLeave={() => setIsHovered(false)}
           animate={{
-            maxWidth: isSqueezed ? "960px" : "1340px",
-            scale: isSqueezed ? 0.98 : 1,
+            maxWidth: isSqueezed ? "1020px" : "1340px",
+            scale: isSqueezed ? 0.985 : 1,
             y: isSqueezed ? 2 : 0,
           }}
           transition={{
@@ -336,7 +336,7 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Dropdown Navigation Menu */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden lg:flex items-center shrink-0">
             <DropdownNavigation
               navItems={TITAN_NAV_ITEMS}
               isNavbarEmbed={true}

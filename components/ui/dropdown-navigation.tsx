@@ -45,11 +45,11 @@ export function DropdownNavigation({
   };
 
   const navContent = (
-    <ul className="relative flex items-center space-x-0">
+    <ul className="relative flex items-center shrink-0 space-x-0">
       {navItems.map((navItem) => (
         <li
           key={navItem.label}
-          className="relative"
+          className="relative shrink-0"
           onMouseEnter={() => handleHover(navItem.label)}
           onMouseLeave={() => handleHover(null)}
         >
@@ -60,11 +60,11 @@ export function DropdownNavigation({
                 setOpenMenu(null);
                 if (onItemClick) onItemClick();
               }}
-              className="text-[13px] xl:text-[13.5px] font-medium py-1.5 px-2.5 sm:px-3 xl:px-4 flex cursor-pointer group transition-colors duration-300 items-center justify-center gap-1 text-neutral-700 hover:text-[#0A0A0C] relative rounded-full"
+              className="text-[13px] xl:text-[13.5px] font-medium py-1.5 px-2.5 sm:px-3 xl:px-3.5 flex cursor-pointer group transition-colors duration-300 items-center justify-center gap-1 text-neutral-700 hover:text-[#0A0A0C] relative rounded-full whitespace-nowrap shrink-0 select-none"
               onMouseEnter={() => setIsHover(navItem.id)}
               onMouseLeave={() => setIsHover(null)}
             >
-              <span className="relative z-10">{navItem.label}</span>
+              <span className="relative z-10 whitespace-nowrap">{navItem.label}</span>
               {isHover === navItem.id && (
                 <motion.div
                   layoutId="hover-bg"
@@ -76,14 +76,14 @@ export function DropdownNavigation({
           ) : (
             <button
               type="button"
-              className="text-[13px] xl:text-[13.5px] font-medium py-1.5 px-2.5 sm:px-3 xl:px-4 flex cursor-pointer group transition-colors duration-300 items-center justify-center gap-1 text-neutral-700 hover:text-[#0A0A0C] relative rounded-full"
+              className="text-[13px] xl:text-[13.5px] font-medium py-1.5 px-2.5 sm:px-3 xl:px-3.5 flex cursor-pointer group transition-colors duration-300 items-center justify-center gap-1 text-neutral-700 hover:text-[#0A0A0C] relative rounded-full whitespace-nowrap shrink-0 select-none"
               onMouseEnter={() => setIsHover(navItem.id)}
               onMouseLeave={() => setIsHover(null)}
             >
-              <span className="relative z-10">{navItem.label}</span>
+              <span className="relative z-10 whitespace-nowrap">{navItem.label}</span>
               {navItem.subMenus && (
                 <ChevronDown
-                  className={`h-3.5 w-3.5 relative z-10 text-neutral-500 group-hover:text-neutral-900 group-hover:rotate-180 duration-300 transition-transform ${
+                  className={`h-3.5 w-3.5 shrink-0 relative z-10 text-neutral-500 group-hover:text-neutral-900 group-hover:rotate-180 duration-300 transition-transform ${
                     openMenu === navItem.label ? "rotate-180 text-neutral-900" : ""
                   }`}
                 />
