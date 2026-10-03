@@ -1,3 +1,4 @@
+import Preloader from "../components/Preloader";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import ServicesSection from "../components/ServicesSection";
@@ -13,6 +14,9 @@ import Footer from "../components/Footer";
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-[#FAFAF9] text-[#0A0A0C]">
+      {/* Cinematic White Background Preloader */}
+      <Preloader />
+
       {/* Top Fixed Navigation */}
       <Navbar />
 

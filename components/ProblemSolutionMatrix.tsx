@@ -225,7 +225,7 @@ export default function ProblemSolutionMatrix() {
               </p>
             </div>
 
-            {/* Contrast: Traditional Agency vs MachinaFusion Engineered Approach */}
+            {/* Contrast: Traditional Agency vs TitanLabs.si Engineered Approach */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
               <div className="p-4.5 rounded-2xl bg-rose-50/70 border border-rose-200/70 flex flex-col justify-between">
                 <div>
@@ -243,7 +243,7 @@ export default function ProblemSolutionMatrix() {
                 <div>
                   <span className="text-[11px] font-bold text-emerald-800 uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
                     <CheckCircleIcon size={14} className="text-emerald-600 shrink-0" />
-                    MachinaFusion Engineered Approach
+                    TitanLabs.si Engineered Approach
                   </span>
                   <p className="text-xs sm:text-[13px] text-emerald-950 leading-relaxed font-medium">
                     {current.engineeredSolution}

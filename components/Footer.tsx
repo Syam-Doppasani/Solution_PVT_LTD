@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { ArrowRightIcon } from "./Icons";
 
 export default function Footer() {
@@ -13,29 +14,20 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-white/10">
           {/* Brand Info */}
           <div className="lg:col-span-2">
-            <a href="#hero" className="flex items-center gap-2.5 mb-4 group" aria-label="MachinaFusion">
-              <div className="w-7 h-7 flex items-center justify-center shrink-0">
-                <svg
-                  viewBox="0 0 28 28"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                  className="w-7 h-7 text-white"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M6.5 8C4.01472 8 2 10.0147 2 12.5C2 14.9853 4.01472 17 6.5 17C9.5 17 11.5 11 14.5 11C17.5 11 19.5 17 22.5 17C24.9853 17 27 14.9853 27 12.5C27 10.0147 24.9853 8 22.5 8C19.5 8 17.5 14 14.5 14C11.5 14 9.5 8 6.5 8Z"
-                    fill="currentColor"
-                  />
-                  <circle cx="7" cy="12.5" r="3.5" fill="currentColor" />
-                  <circle cx="21" cy="12.5" r="3.5" fill="currentColor" />
-                </svg>
-              </div>
+            <a href="#hero" className="flex items-center gap-3.5 mb-5 group" aria-label="TitanLabs.si">
+              <Image
+                src="/logo.png"
+                alt="TitanLabs.si Logo"
+                width={72}
+                height={72}
+                className="h-14 sm:h-16 w-14 sm:w-16 object-contain shrink-0 group-hover:scale-105 transition-transform drop-shadow-md"
+              />
               <div className="flex flex-col">
-                <span className="font-brand font-bold text-lg tracking-tight text-white leading-tight">
-                  MachinaFusion
+                <span className="font-brand font-bold text-xl tracking-tight text-white leading-tight">
+                  TitanLabs.si
                 </span>
                 <span className="text-[10px] uppercase font-medium tracking-[0.14em] text-neutral-400">
-                  Intelligence that feels human
+                  Engineered Software & AI Systems
                 </span>
               </div>
             </a>
@@ -144,7 +136,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-xs text-neutral-400">
               <li>
                 <span className="text-neutral-500 block text-[11px]">Direct Inquiries:</span>
-                <span className="font-mono text-white">contact@machinafusion.com</span>
+                <span className="font-mono text-white">contact@titanlabs.si</span>
               </li>
               <li className="pt-2">
                 <span className="text-neutral-500 block text-[11px]">Models:</span>
@@ -161,7 +153,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4">
           <p>
-            © {currentYear} MachinaFusion. All rights reserved. Intelligence that feels human.
+            © {currentYear} TitanLabs.si. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <a href="#inquiry" className="hover:text-white transition-colors">

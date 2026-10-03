@@ -24,12 +24,22 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "MachinaFusion | Intelligence that feels human",
+  title: "TitanLabs.si | Engineered Software & AI Solutions",
   description:
     "We engineer digital solutions for modern businesses. From custom web and mobile applications to AI systems, workflow automation, and browser tools, we craft technology around your operations.",
+  icons: {
+    icon: [
+      { url: "/logo.png?v=4" },
+      { url: "/logo.png?v=4", sizes: "32x32", type: "image/png" },
+      { url: "/logo.png?v=4", sizes: "16x16", type: "image/png" },
+      { url: "/icon.png?v=4", type: "image/png" },
+      { url: "/favicon.ico?v=4" },
+    ],
+    shortcut: "/logo.png?v=4",
+    apple: "/logo.png?v=4",
+  },
   keywords: [
-    "MachinaFusion",
-    "intelligence that feels human",
+    "TitanLabs.si",
     "custom software development",
     "web application engineering",
     "business automation",
@@ -39,22 +49,22 @@ export const metadata: Metadata = {
     "API and cloud development",
     "enterprise digital products",
   ],
-  authors: [{ name: "MachinaFusion" }],
-  creator: "MachinaFusion",
-  publisher: "MachinaFusion",
+  authors: [{ name: "TitanLabs.si" }],
+  creator: "TitanLabs.si",
+  publisher: "TitanLabs.si",
   robots: "index, follow",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://machinafusion.com",
-    siteName: "MachinaFusion",
-    title: "MachinaFusion — Intelligence that feels human",
+    url: "https://titanlabs.si",
+    siteName: "TitanLabs.si",
+    title: "TitanLabs.si — Engineered Software & AI Solutions",
     description:
       "Clear thinking. Precise engineering. Real business outcomes. Custom digital products tailored to business workflows.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "MachinaFusion | Intelligence that feels human",
+    title: "TitanLabs.si | Engineered Software & AI Solutions",
     description: "Custom software, AI, automation, web, and mobile solutions for modern business operations.",
   },
 };

@@ -60,27 +60,27 @@ export default function WhyChooseUs() {
     {
       factor: "Discovery & Problem Diagnosis",
       genericAgency: "Pushes one-size-fits-all WordPress/Shopify templates regardless of actual friction.",
-      machinaFusion: "Deep operational workflow audit first, diagnosing exact bottlenecks before choosing architecture.",
+      titanLabs: "Deep operational workflow audit first, diagnosing exact bottlenecks before choosing architecture.",
     },
     {
       factor: "Technology Stack Selection",
       genericAgency: "Whatever developer happens to be available or whatever framework is trending on social media.",
-      machinaFusion: "Strictly technology-agnostic: optimal stack chosen purely for performance, security, and scalability.",
+      titanLabs: "Strictly technology-agnostic: optimal stack chosen purely for performance, security, and scalability.",
     },
     {
       factor: "Code Quality & Documentation",
       genericAgency: "Tangled spaghetti code, undocumented dependencies, and third-party plugin vulnerabilities.",
-      machinaFusion: "Clean, type-safe TypeScript, automated unit/integration tests, and comprehensive OpenAPI specs.",
+      titanLabs: "Clean, type-safe TypeScript, automated unit/integration tests, and comprehensive OpenAPI specs.",
     },
     {
       factor: "Intellectual Property & Licensing",
       genericAgency: "Reserves proprietary modules, charges recurring monthly retainers, or locks you to their hosting.",
-      machinaFusion: "100% full intellectual property ownership. Complete source code, schemas, and cloud accounts transferred to you.",
+      titanLabs: "100% full intellectual property ownership. Complete source code, schemas, and cloud accounts transferred to you.",
     },
     {
       factor: "Post-Launch Performance",
       genericAgency: "Hands off an unmonitored build and charges exorbitant fees for every minor emergency fix.",
-      machinaFusion: "Telemetry monitoring, automated error capture, database query tuning, and proactive performance optimization.",
+      titanLabs: "Telemetry monitoring, automated error capture, database query tuning, and proactive performance optimization.",
     },
   ];
 
@@ -181,7 +181,7 @@ export default function WhyChooseUs() {
               THE DIFFERENCE IN EXECUTION
             </span>
             <h3 className="font-brand text-2xl sm:text-3xl font-bold text-[#0A0A0C]">
-              Generic Agency vs MachinaFusion
+              Generic Agency vs TitanLabs.si
             </h3>
             <p className="text-sm sm:text-base text-neutral-600 mt-2 font-normal">
               Why high-velocity startups and established businesses trust us with mission-critical digital systems.
@@ -195,7 +195,7 @@ export default function WhyChooseUs() {
                   <th className="pb-4 pr-6 font-mono">Dimension</th>
                   <th className="pb-4 px-6 font-mono text-neutral-400">Typical Agency / Freelancer</th>
                   <th className="pb-4 pl-6 font-mono text-[#0A0A0C] bg-neutral-100/50 rounded-t-2xl">
-                    MachinaFusion Standard
+                    TitanLabs.si Standard
                   </th>
                 </tr>
               </thead>
@@ -214,7 +214,7 @@ export default function WhyChooseUs() {
                     <td className="py-4.5 pl-6 text-neutral-950 font-medium align-top bg-neutral-50/80 rounded-lg">
                       <div className="flex items-start gap-2.5">
                         <CheckCircleIcon size={16} className="text-emerald-600 shrink-0 mt-0.5" />
-                        <span className="leading-relaxed">{row.machinaFusion}</span>
+                        <span className="leading-relaxed">{row.titanLabs}</span>
                       </div>
                     </td>
                   </tr>
