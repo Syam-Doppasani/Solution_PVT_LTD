@@ -28,11 +28,11 @@ export default function Home() {
         {/* 2. Core Services */}
         <ServicesSection />
 
-        {/* 3. Problem -> Solution Transformation Matrix */}
-        <ProblemSolutionMatrix />
-
-        {/* 4. Why Choose Us / Principles & Comparison */}
+        {/* 3. Why Choose Us / Principles & Comparison */}
         <WhyChooseUs />
+
+        {/* 4. Problem -> Solution Transformation Matrix */}
+        <ProblemSolutionMatrix />
 
         {/* 5. 6-Phase Engineering Process */}
         <ProcessSection />

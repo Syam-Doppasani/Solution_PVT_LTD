@@ -132,6 +132,41 @@ export default function Navbar() {
     },
     {
       id: 2,
+      label: "Why Us",
+      subMenus: [
+        {
+          title: "Core Principles",
+          items: [
+            {
+              label: "Engineering First",
+              description: "Type-safe mathematical precision over fragile shortcuts",
+              icon: Target,
+              href: "#why-us",
+            },
+            {
+              label: "Business Driven",
+              description: "Quantified commercial ROI & speed over vanity code",
+              icon: Sparkles,
+              href: "#why-us",
+            },
+            {
+              label: "Built to Scale",
+              description: "Maintainable TypeScript microservices for high throughput",
+              icon: Layers,
+              href: "#why-us",
+            },
+            {
+              label: "100% Owned IP",
+              description: "Complete source code, database & cloud account handoff",
+              icon: ShieldCheck,
+              href: "#why-us",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 3,
       label: "Solutions",
       subMenus: [
         {
@@ -177,41 +212,6 @@ export default function Navbar() {
               description: "Mutual NDA, SOC2 standards & zero data sharing",
               icon: ShieldCheck,
               href: "#problem-solution",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 3,
-      label: "Why Us",
-      subMenus: [
-        {
-          title: "Core Principles",
-          items: [
-            {
-              label: "Engineering First",
-              description: "Type-safe mathematical precision over fragile shortcuts",
-              icon: Target,
-              href: "#why-us",
-            },
-            {
-              label: "Business Driven",
-              description: "Quantified commercial ROI & speed over vanity code",
-              icon: Sparkles,
-              href: "#why-us",
-            },
-            {
-              label: "Built to Scale",
-              description: "Maintainable TypeScript microservices for high throughput",
-              icon: Layers,
-              href: "#why-us",
-            },
-            {
-              label: "100% Owned IP",
-              description: "Complete source code, database & cloud account handoff",
-              icon: ShieldCheck,
-              href: "#why-us",
             },
           ],
         },
