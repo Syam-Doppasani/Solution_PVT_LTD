@@ -1,993 +1,215 @@
-"use client";
+import Image from "next/image";
+import {
+  ArrowRight,
+  BarChart3,
+  Bot,
+  Box,
+  Cloud,
+  Code2,
+  Network,
+  Smartphone,
+} from "lucide-react";
 
-import React, { useState } from "react";
+type Service = {
+  title: string;
+  description: string;
+  icon: typeof Bot;
+  accent: "blue" | "orange" | "violet" | "cyan";
+};
 
-// ============================================================================
-// VISUAL 01: REACH — Abstract Website & Conversion Architecture
-// ============================================================================
-function ReachVisual({ isHovered }: { isHovered: boolean }) {
+const leftServices: Service[] = [
+  {
+    title: "AI & Automation",
+    description: "Intelligent systems to automate and scale your operations.",
+    icon: Bot,
+    accent: "orange",
+  },
+  {
+    title: "Custom Software",
+    description: "Tailored solutions built for your unique business needs.",
+    icon: Code2,
+    accent: "blue",
+  },
+  {
+    title: "Web & Mobile",
+    description: "Modern, high-performance web and mobile applications.",
+    icon: Smartphone,
+    accent: "violet",
+  },
+  {
+    title: "Browser Tools",
+    description: "Focused extensions that make everyday online work faster.",
+    icon: Code2,
+    accent: "blue",
+  },
+];
+
+const rightServices: Service[] = [
+  {
+    title: "Cloud Solutions",
+    description: "Scalable, secure infrastructure for growing businesses.",
+    icon: Cloud,
+    accent: "blue",
+  },
+  {
+    title: "Data & Analytics",
+    description: "Turn your data into meaningful insights and real growth.",
+    icon: BarChart3,
+    accent: "cyan",
+  },
+  {
+    title: "Digital Products",
+    description: "From idea to launch — we design and build products people love.",
+    icon: Box,
+    accent: "orange",
+  },
+  {
+    title: "API & Integrations",
+    description: "Connect the tools and data your business already relies on.",
+    icon: Network,
+    accent: "cyan",
+  },
+];
+
+const accentStyles = {
+  blue: {
+    icon: "bg-blue-100/80 text-[#147CF5] shadow-[0_8px_24px_rgba(20,124,245,0.16)]",
+    dot: "bg-[#1683FB] ring-blue-100",
+    line: "stroke-[#4A9EFF]",
+  },
+  orange: {
+    icon: "bg-orange-100/80 text-[#FF7A1A] shadow-[0_8px_24px_rgba(255,122,26,0.15)]",
+    dot: "bg-[#FF8A2A] ring-orange-100",
+    line: "stroke-[#FFB069]",
+  },
+  violet: {
+    icon: "bg-violet-100/80 text-[#6A5CFF] shadow-[0_8px_24px_rgba(106,92,255,0.16)]",
+    dot: "bg-[#6A5CFF] ring-violet-100",
+    line: "stroke-[#8D82FF]",
+  },
+  cyan: {
+    icon: "bg-cyan-100/80 text-[#0CBFE4] shadow-[0_8px_24px_rgba(12,191,228,0.16)]",
+    dot: "bg-[#10CBE7] ring-cyan-100",
+    line: "stroke-[#54D8EF]",
+  },
+};
+
+function ServiceCard({ service, side }: { service: Service; side: "left" | "right" }) {
+  const Icon = service.icon;
+  const accent = accentStyles[service.accent];
+
   return (
-    <div
-      className="relative w-full h-[200px] sm:h-[210px] rounded-[24px] bg-gradient-to-b from-[#F2F2EF] to-[#E8EAE4] p-3.5 flex flex-col justify-between overflow-hidden border border-black/[0.06] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] select-none"
-      style={{ transform: isHovered ? "scale(1.03)" : "scale(1)" }}
+    <a
+      href="#inquiry"
+      className="service-card-3d group relative flex min-h-[92px] items-center gap-4 rounded-[30px] border border-white/90 bg-white/80 px-4 py-3 text-left shadow-[0_16px_34px_rgba(49,70,99,0.10),0_2px_8px_rgba(49,70,99,0.03)] backdrop-blur-md transition duration-300 hover:bg-white hover:shadow-[0_20px_40px_rgba(49,70,99,0.14)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#147CF5] sm:px-5"
+      aria-label={`Explore ${service.title}`}
     >
-      {/* Background Architectural Grid Pattern */}
-      <div
-        className="absolute inset-0 opacity-[0.25] pointer-events-none"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(0,0,0,0.07) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.07) 1px, transparent 1px)",
-          backgroundSize: "16px 16px",
-        }}
-      />
-
-      {/* Layered Browser Top Chrome */}
-      <div className="relative z-10 flex items-center justify-between pb-2 border-b border-black/[0.06]">
-        <div className="flex items-center gap-1.5">
-          <span className="w-2 h-2 rounded-full bg-neutral-300" />
-          <span className="w-2 h-2 rounded-full bg-neutral-300" />
-          <span className="w-2 h-2 rounded-full bg-neutral-300" />
-        </div>
-        <div className="px-2.5 py-0.5 rounded-full bg-white/85 backdrop-blur-md border border-black/[0.06] text-[10px] font-mono text-neutral-500 flex items-center gap-1.5">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-          reach.titanlabs.io
-        </div>
-        <div className="w-4" />
-      </div>
-
-      {/* Layered Abstract Website Interface */}
-      <div className="relative z-10 grid grid-cols-12 gap-2.5 my-auto items-center">
-        {/* Wireframe Hero Panel */}
-        <div className="col-span-7 bg-white/95 backdrop-blur-md rounded-xl p-3 border border-black/[0.05] shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
-          <div className="w-16 h-2 rounded-full bg-[#0B0D10] mb-1.5" />
-          <div className="w-24 h-1.5 rounded-full bg-neutral-300 mb-2.5" />
-          <div className="h-8 w-full rounded-lg bg-neutral-100/90 flex items-center px-2.5 justify-between border border-black/[0.03]">
-            <div className="w-12 h-1.5 rounded-full bg-neutral-400" />
-            <div className="w-5 h-3.5 rounded-md bg-[#0B0D10] flex items-center justify-center">
-              <span className="text-[8px] text-white">→</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Live Conversion Uplift Glass Card */}
-        <div className="col-span-5 flex flex-col gap-1.5">
-          <div className="bg-white/95 backdrop-blur-md rounded-xl p-2.5 border border-black/[0.05] shadow-[0_2px_10px_rgba(0,0,0,0.03)]">
-            <span className="text-[9px] font-mono text-[#646A73] uppercase tracking-wider block">
-              Conversion
-            </span>
-            <div className="flex items-baseline gap-1 mt-0.5">
-              <span className="text-[15px] font-brand font-bold text-[#0B0D10] leading-none">
-                +142%
-              </span>
-              <span className="text-[10px] font-semibold text-emerald-600">▲</span>
-            </div>
-          </div>
-          <div className="bg-white/75 backdrop-blur-xs rounded-lg px-2 py-1.5 border border-black/[0.04] flex items-center justify-between">
-            <span className="text-[9px] font-mono text-neutral-500">Organic</span>
-            <span className="text-[9px] font-mono text-[#1677FF] font-semibold">96.4%</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Technical Data Trendline */}
-      <div className="relative z-10 flex items-center justify-between pt-1.5 border-t border-black/[0.05]">
-        <span className="text-[9.5px] font-mono text-neutral-400 uppercase tracking-widest">
-          Acquisition System
+      <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-full ${accent.icon}`}>
+        <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={2.15} />
+      </span>
+      <span className="min-w-0 pr-8">
+        <span className="block text-[15px] font-bold tracking-[-0.035em] text-[#101217] sm:text-base">
+          {service.title}
         </span>
-        <svg className="w-24 h-4" viewBox="0 0 96 16" fill="none">
-          <path
-            d="M 0,14 C 18,14 28,4 48,9 C 68,14 78,3 96,3"
-            stroke="#1677FF"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-        </svg>
-      </div>
-    </div>
-  );
-}
-
-// ============================================================================
-// VISUAL 02: BUILD — Abstract Mobile Product Interface
-// ============================================================================
-function BuildVisual({ isHovered }: { isHovered: boolean }) {
-  return (
-    <div
-      className="relative w-full h-[200px] sm:h-[210px] rounded-[24px] bg-gradient-to-b from-[#F2F2EF] to-[#E8EAE4] p-3.5 flex items-center justify-center overflow-hidden border border-black/[0.06] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] select-none"
-      style={{ transform: isHovered ? "scale(1.03)" : "scale(1)" }}
-    >
-      {/* Background Radial Dots */}
-      <div
-        className="absolute inset-0 opacity-[0.3] pointer-events-none"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(0,0,0,0.08) 1px, transparent 1px)",
-          backgroundSize: "14px 14px",
-        }}
-      />
-
-      {/* Abstract Mobile Phone Silhouette */}
-      <div className="relative z-10 w-[156px] h-[172px] rounded-[24px] bg-white border border-black/[0.1] shadow-[0_10px_28px_-6px_rgba(0,0,0,0.08)] p-2.5 flex flex-col justify-between overflow-hidden">
-        {/* Top Speaker / Dynamic Notch */}
-        <div className="flex justify-center">
-          <div className="w-12 h-1.5 rounded-full bg-neutral-900" />
-        </div>
-
-        {/* Dark Interface Dashboard Detail with #1677FF soft blue accent */}
-        <div className="bg-[#0B0D10] text-white rounded-xl p-2.5 shadow-xs">
-          <div className="flex items-center justify-between mb-1.5">
-            <span className="text-[8.5px] font-mono text-neutral-400 tracking-wider">
-              SYS-CORE
-            </span>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#1677FF]" />
-          </div>
-          <div className="text-[12px] font-brand font-bold text-white leading-none mb-1.5">
-            99.98% UPTIME
-          </div>
-          <div className="w-full h-1 bg-neutral-800 rounded-full overflow-hidden">
-            <div className="w-[84%] h-full bg-[#1677FF]" />
-          </div>
-        </div>
-
-        {/* 2-Tile Product Workflow Grid */}
-        <div className="grid grid-cols-2 gap-1.5">
-          <div className="bg-neutral-100/90 rounded-lg p-1.5 border border-black/[0.03]">
-            <div className="w-3 h-3 rounded bg-neutral-300 mb-1" />
-            <div className="w-9 h-1 rounded bg-neutral-400" />
-          </div>
-          <div className="bg-neutral-100/90 rounded-lg p-1.5 border border-black/[0.03]">
-            <div className="w-3 h-3 rounded bg-[#1677FF]/40 mb-1" />
-            <div className="w-7 h-1 rounded bg-neutral-400" />
-          </div>
-        </div>
-
-        {/* Bottom Tab Bar */}
-        <div className="flex items-center justify-around pt-1 border-t border-neutral-100">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#0B0D10]" />
-          <div className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
-          <div className="w-2.5 h-2.5 rounded-full bg-neutral-300" />
-        </div>
-      </div>
-
-      {/* Floating System Badge for 3D Product Feel */}
-      <div className="absolute right-3.5 bottom-3.5 z-20 px-2.5 py-1 bg-white/95 backdrop-blur-md rounded-lg border border-black/[0.08] shadow-[0_4px_16px_rgba(0,0,0,0.06)] flex items-center gap-1.5">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#1677FF] animate-pulse" />
-        <span className="text-[9.5px] font-mono font-medium text-neutral-700">
-          SaaS & Mobile
+        <span className="mt-1 block max-w-[170px] text-[12px] leading-[1.34] text-[#707887] sm:text-[12.5px]">
+          {service.description}
         </span>
-      </div>
-    </div>
-  );
-}
-
-// ============================================================================
-// VISUAL 03: AUTOMATE — Workflow Visualization in Circular Glass Environment
-// ============================================================================
-function AutomateVisual({ isHovered }: { isHovered: boolean }) {
-  return (
-    <div
-      className="relative w-full h-[200px] sm:h-[210px] rounded-[24px] bg-gradient-to-b from-[#F2F2EF] to-[#E8EAE4] p-3.5 flex items-center justify-center overflow-hidden border border-black/[0.06] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] select-none"
-      style={{ transform: isHovered ? "scale(1.03)" : "scale(1)" }}
-    >
-      {/* Circular Glass Environment Halo */}
-      <div className="absolute w-[180px] h-[180px] rounded-full bg-white/60 border border-black/[0.05] shadow-[inset_0_2px_10px_rgba(255,255,255,0.9)] pointer-events-none" />
-
-      {/* Workflow Pipeline: Trigger -> Process -> AI Agent -> Complete */}
-      <div className="relative z-10 flex flex-col items-center gap-1.5 w-full max-w-[220px]">
-        {/* Node 1: Trigger */}
-        <div className="w-full flex items-center justify-between px-3 py-1 rounded-lg bg-white/95 border border-black/[0.06] shadow-2xs">
-          <div className="flex items-center gap-2">
-            <span className="text-[10px]">⚡</span>
-            <span className="text-[10px] font-mono font-medium text-neutral-800">
-              Trigger
-            </span>
-          </div>
-          <span className="text-[9px] font-mono text-neutral-400">Event / Webhook</span>
-        </div>
-
-        {/* Technical Vector Connector */}
-        <div className="w-[1px] h-2.5 bg-neutral-300 relative">
-          <span className="absolute -top-0.5 -left-[1.5px] w-1 h-1 rounded-full bg-neutral-500 animate-ping" />
-        </div>
-
-        {/* Node 2: Process */}
-        <div className="w-full flex items-center justify-between px-3 py-1 rounded-lg bg-white/95 border border-black/[0.06] shadow-2xs">
-          <div className="flex items-center gap-2">
-            <span className="text-[10px]">⚙️</span>
-            <span className="text-[10px] font-mono font-medium text-neutral-800">
-              Process
-            </span>
-          </div>
-          <span className="text-[9px] font-mono text-neutral-400">Logic & Rules</span>
-        </div>
-
-        {/* Connector */}
-        <div className="w-[1px] h-2.5 bg-neutral-300" />
-
-        {/* Node 3: AI Agent (Warm Amber #F2A65A Accent) */}
-        <div className="w-full flex items-center justify-between px-3 py-1 rounded-lg bg-gradient-to-r from-amber-50 to-orange-50/90 border border-amber-300/80 shadow-[0_2px_12px_rgba(242,166,90,0.18)]">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#F2A65A] animate-pulse" />
-            <span className="text-[10.5px] font-mono font-semibold text-amber-950">
-              AI Agent
-            </span>
-          </div>
-          <span className="text-[9px] font-mono text-amber-700 font-medium">
-            Autonomous
-          </span>
-        </div>
-
-        {/* Connector */}
-        <div className="w-[1px] h-2.5 bg-neutral-300" />
-
-        {/* Node 4: Complete */}
-        <div className="w-full flex items-center justify-between px-3 py-1 rounded-lg bg-white/95 border border-black/[0.06] shadow-2xs">
-          <div className="flex items-center gap-2">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-            <span className="text-[10px] font-mono font-medium text-neutral-800">
-              Complete
-            </span>
-          </div>
-          <span className="text-[9px] font-mono text-emerald-600 font-semibold">
-            Dispatched
-          </span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-// ============================================================================
-// VISUAL 04: CONNECT — Integration Hub (Radial Multi-System Nodes)
-// ============================================================================
-function ConnectVisual({ isHovered }: { isHovered: boolean }) {
-  return (
-    <div
-      className="relative w-full h-[200px] sm:h-[210px] rounded-[24px] bg-gradient-to-b from-[#F2F2EF] to-[#E8EAE4] p-3.5 flex items-center justify-center overflow-hidden border border-black/[0.06] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] select-none"
-      style={{ transform: isHovered ? "scale(1.03)" : "scale(1)" }}
-    >
-      {/* SVG Radial System Vectors connecting 5 applications */}
-      <svg
-        className="absolute inset-0 w-full h-full pointer-events-none"
-        viewBox="0 0 260 200"
-      >
-        {/* Orbital Ring */}
-        <circle
-          cx="130"
-          cy="100"
-          r="62"
-          fill="none"
-          stroke="rgba(0,0,0,0.08)"
-          strokeWidth="1"
-          strokeDasharray="3 3"
-        />
-        {/* Radial Connection Vectors */}
-        <line x1="130" y1="100" x2="130" y2="38" stroke="rgba(0,0,0,0.12)" strokeWidth="1" />
-        <line x1="130" y1="100" x2="188" y2="58" stroke="rgba(0,0,0,0.12)" strokeWidth="1" />
-        <line x1="130" y1="100" x2="166" y2="152" stroke="rgba(0,0,0,0.12)" strokeWidth="1" />
-        <line x1="130" y1="100" x2="94" y2="152" stroke="rgba(0,0,0,0.12)" strokeWidth="1" />
-        <line x1="130" y1="100" x2="72" y2="58" stroke="rgba(0,0,0,0.12)" strokeWidth="1" />
-      </svg>
-
-      {/* Satellite Node 1: CRM (Top) */}
-      <div className="absolute top-[26px] left-[50%] -translate-x-1/2 px-2.5 py-0.5 rounded-md bg-white border border-black/[0.08] shadow-2xs text-[9px] font-mono text-neutral-700 font-medium">
-        CRM
-      </div>
-
-      {/* Satellite Node 2: DB (Top-Right) */}
-      <div className="absolute top-[48px] right-[24px] px-2.5 py-0.5 rounded-md bg-white border border-black/[0.08] shadow-2xs text-[9px] font-mono text-neutral-700 font-medium">
-        DB
-      </div>
-
-      {/* Satellite Node 3: PAYMENTS (Bottom-Right) */}
-      <div className="absolute bottom-[30px] right-[40px] px-2.5 py-0.5 rounded-md bg-white border border-black/[0.08] shadow-2xs text-[9px] font-mono text-neutral-700 font-medium">
-        PAYMENTS
-      </div>
-
-      {/* Satellite Node 4: FILES (Bottom-Left) */}
-      <div className="absolute bottom-[30px] left-[40px] px-2.5 py-0.5 rounded-md bg-white border border-black/[0.08] shadow-2xs text-[9px] font-mono text-neutral-700 font-medium">
-        FILES
-      </div>
-
-      {/* Satellite Node 5: ANALYTICS (Top-Left) */}
-      <div className="absolute top-[48px] left-[24px] px-2.5 py-0.5 rounded-md bg-white border border-black/[0.08] shadow-2xs text-[9px] font-mono text-neutral-700 font-medium">
-        ANALYTICS
-      </div>
-
-      {/* Center Synchronization Hub: LINK / CONNECTION */}
-      <div className="relative z-10 w-18 h-18 rounded-full bg-white border border-neutral-300 shadow-[0_6px_20px_rgba(0,0,0,0.06)] flex flex-col items-center justify-center p-1">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#1677FF] animate-ping mb-0.5" />
-        <span className="text-[9px] font-mono font-bold tracking-wider text-[#0B0D10]">
-          SYNC
-        </span>
-        <span className="text-[7.5px] font-mono text-neutral-400">HUB</span>
-      </div>
-    </div>
-  );
-}
-
-// ============================================================================
-// VISUAL 05: EXPERIMENT — Minimal Abstract 3D-Style Cube / System Object
-// ============================================================================
-function ExperimentVisual({ isHovered }: { isHovered: boolean }) {
-  return (
-    <div
-      className="relative w-full h-[200px] sm:h-[210px] rounded-[24px] bg-gradient-to-b from-[#F2F2EF] to-[#E8EAE4] p-4 flex items-center justify-between overflow-hidden border border-black/[0.06] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] select-none"
-      style={{ transform: isHovered ? "scale(1.03)" : "scale(1)" }}
-    >
-      {/* Background Isometric Grid */}
-      <div
-        className="absolute inset-0 opacity-[0.25] pointer-events-none"
-        style={{
-          backgroundImage:
-            "linear-gradient(60deg, rgba(0,0,0,0.06) 1px, transparent 1px), linear-gradient(-60deg, rgba(0,0,0,0.06) 1px, transparent 1px)",
-          backgroundSize: "20px 34.64px",
-        }}
+      </span>
+      <span className="absolute right-4 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[#E7E8EA] bg-white/80 text-[#3C4350] transition-transform duration-300 group-hover:translate-x-1 group-hover:bg-[#101217] group-hover:text-white">
+        <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.8} />
+      </span>
+      <span
+        aria-hidden="true"
+        className={`absolute top-1/2 hidden h-3 w-3 -translate-y-1/2 rounded-full ring-4 sm:block ${accent.dot} ${
+          side === "left" ? "-right-[10px]" : "-left-[10px]"
+        }`}
       />
+    </a>
+  );
+}
 
-      {/* Left Technical Meta Telemetry */}
-      <div className="relative z-10 flex flex-col gap-2 max-w-[150px]">
-        <div className="px-2 py-0.5 rounded bg-black/[0.04] text-[9px] font-mono text-neutral-600 tracking-wider w-fit">
-          [SYS-EXP.05]
-        </div>
-        <div className="text-[11px] font-mono text-neutral-700">
-          state: <span className="text-[#0B0D10] font-semibold">compiled</span>
-        </div>
-        <div className="text-[10px] font-mono text-neutral-500 leading-tight">
-          unknown &rarr; engineered &rarr; working
-        </div>
+function OrbitalCore() {
+  return (
+    <div className="relative mx-auto h-[270px] w-[270px] sm:h-[335px] sm:w-[335px] lg:h-[380px] lg:w-[380px]">
+      <div className="orb-float absolute inset-0">
+        <div className="absolute inset-[10%] rounded-full border border-white/90 bg-white/50 shadow-[inset_0_0_45px_rgba(255,255,255,.98),0_18px_50px_rgba(70,128,185,.14)] backdrop-blur-[2px]" />
+        <div className="absolute inset-[18%] rounded-full border border-white/90 bg-[radial-gradient(circle_at_35%_28%,#ffffff_0%,#edf6ff_38%,#b9dbfb_74%,#eef8ff_100%)] shadow-[inset_-12px_-14px_28px_rgba(68,132,211,.20),inset_10px_10px_25px_rgba(255,255,255,.95),0_0_34px_rgba(66,141,247,.18)]" />
+        <div className="orb-ring-one absolute left-[5%] top-[37%] h-[28%] w-[90%] rounded-[50%] border-[4px] border-white/80 shadow-[0_7px_15px_rgba(38,82,139,.12),inset_0_0_8px_rgba(85,151,238,.20)]" />
+        <div className="orb-ring-two absolute left-[30%] top-[8%] h-[84%] w-[40%] rounded-[50%] border border-blue-100/80" />
       </div>
-
-      {/* Monochromatic Technical Wireframe Cube (Isometric Projection) */}
-      <div className="relative z-10 w-32 h-32 flex items-center justify-center">
-        <svg
-          viewBox="0 0 100 100"
-          className="w-full h-full drop-shadow-[0_4px_16px_rgba(0,0,0,0.06)]"
-        >
-          {/* Top Diamond Facet */}
-          <polygon
-            points="50,18 84,36 50,54 16,36"
-            fill="rgba(255,255,255,0.88)"
-            stroke="#0B0D10"
-            strokeWidth="1.2"
-            strokeLinejoin="round"
-          />
-          {/* Left Facet */}
-          <polygon
-            points="16,36 50,54 50,88 16,70"
-            fill="rgba(240,240,238,0.7)"
-            stroke="#0B0D10"
-            strokeWidth="1.2"
-            strokeLinejoin="round"
-          />
-          {/* Right Facet */}
-          <polygon
-            points="50,54 84,36 84,70 50,88"
-            fill="rgba(224,226,220,0.6)"
-            stroke="#0B0D10"
-            strokeWidth="1.2"
-            strokeLinejoin="round"
-          />
-          {/* Central System Coordinate Nucleus */}
-          <circle cx="50" cy="54" r="3.5" fill="#1677FF" />
-          <circle cx="50" cy="18" r="2" fill="#0B0D10" />
-          <circle cx="84" cy="36" r="2" fill="#0B0D10" />
-          <circle cx="16" cy="36" r="2" fill="#0B0D10" />
-          <circle cx="50" cy="88" r="2" fill="#0B0D10" />
-        </svg>
+      <div className="absolute left-[31%] top-[31%] flex h-[38%] w-[38%] items-center justify-center rounded-full border border-white/90 bg-[radial-gradient(circle_at_35%_30%,white_0%,#deefff_43%,#8bc4ff_100%)] shadow-[0_0_28px_rgba(26,135,255,.42),inset_0_0_14px_rgba(255,255,255,.9)]">
+        <Image src="/logo.png" alt="TitanLabs" width={104} height={104} className="h-[70%] w-[70%] object-contain" />
       </div>
+      <div className="absolute -bottom-2 left-1/2 h-4 w-[66%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse,rgba(49,96,152,.28),transparent_70%)] blur-sm" />
     </div>
   );
 }
 
-// ============================================================================
-// MAIN SERVICES SECTION COMPONENT
-// ============================================================================
 export default function ServicesSection() {
-  const [activeService, setActiveService] = useState<string | null>(null);
-
-  // Dynamic central aura glow responding to hovered service
-  const getCentralGlow = () => {
-    switch (activeService) {
-      case "reach":
-      case "build":
-      case "connect":
-        return "bg-blue-500/20";
-      case "automate":
-        return "bg-[#F2A65A]/25";
-      case "experiment":
-        return "bg-gradient-to-r from-blue-500/15 via-amber-500/15 to-blue-500/15";
-      default:
-        return "bg-neutral-400/10";
-    }
-  };
-
-  const getStatusColor = () => {
-    switch (activeService) {
-      case "automate":
-        return "bg-[#F2A65A]";
-      case "experiment":
-        return "bg-[#0B0D10]";
-      default:
-        return "bg-[#1677FF]";
-    }
-  };
-
   return (
     <section
       id="services"
-      className="relative w-full bg-[#F8F8F6] text-[#0B0D10] py-24 sm:py-28 md:py-32 overflow-hidden selection:bg-neutral-900 selection:text-white border-b border-black/[0.05]"
+      aria-labelledby="services-heading"
+      className="relative isolate scroll-mt-20 overflow-hidden bg-[#FCFBF8] py-16 sm:py-20 lg:min-h-[780px] lg:py-10"
     >
-      <div className="relative max-w-[1440px] w-full mx-auto px-6 sm:px-10 lg:px-14 xl:px-16">
-        {/* ================================================================= */}
-        {/* 1. SECTION INTRODUCTION                                           */}
-        {/* ================================================================= */}
-        <div className="mb-16 sm:mb-20">
-          {/* Eyebrow */}
-          <div className="flex items-center gap-2.5 text-[11px] sm:text-[12px] font-medium tracking-[0.18em] uppercase text-[#646A73] mb-6">
-            <span className="w-2 h-2 rounded-full border border-neutral-500 bg-transparent inline-block" />
-            <span>OUR SERVICES</span>
-          </div>
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_48%,rgba(197,224,250,.42),transparent_23%),radial-gradient(ellipse_at_7%_46%,rgba(255,231,203,.35),transparent_18%),radial-gradient(ellipse_at_94%_44%,rgba(210,237,255,.46),transparent_20%)]" />
+      <div aria-hidden="true" className="absolute left-1/2 top-[46%] -z-10 h-[300px] w-[650px] -translate-x-1/2 rounded-full bg-sky-100/40 blur-3xl" />
 
-          {/* Main Heading & Intro Description */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8 lg:gap-12">
-            <h2 className="font-brand text-[44px] sm:text-[56px] lg:text-[72px] xl:text-[80px] font-[700] tracking-[-0.055em] leading-[0.98] text-[#0B0D10] max-w-3xl">
-              <span>Complete digital</span>
-              <br />
-              <span>engineering </span>
-              <span className="text-[#646A73]">for your business.</span>
-            </h2>
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <header className="mx-auto max-w-[720px] text-center">
+          <p className="inline-flex items-center gap-2 rounded-full border border-[#E8E8E7] bg-white/80 px-3 py-1.5 text-[9px] font-bold tracking-[0.34em] text-[#68707C] shadow-[0_4px_14px_rgba(38,49,70,.05)]">
+            <span className="h-2 w-2 rounded-full bg-[#1683FB] shadow-[0_0_0_4px_rgba(22,131,251,.10)]" />
+            WHAT WE BUILD
+          </p>
+          <h2 id="services-heading" className="mt-5 font-brand text-[42px] font-bold leading-[0.96] tracking-[-0.064em] text-[#07090D] sm:text-[58px] lg:text-[65px]">
+            Technology that moves
+            <span className="block">your business <span className="text-[#73757B]">forward.</span></span>
+          </h2>
+          <p className="mx-auto mt-4 max-w-[570px] text-[15px] leading-[1.45] text-[#737B89] sm:text-[16px]">
+            From intelligent automation to custom software, we build digital systems designed around the way your business actually works.
+          </p>
+        </header>
 
-            {/* Vertical Divider (Desktop) */}
-            <div className="hidden lg:block h-[90px] w-[1px] bg-black/12 shrink-0 self-center" />
-
-            {/* Intro Description */}
-            <p className="text-[16px] sm:text-[17px] lg:text-[18px] text-[#646A73] leading-[1.5] max-w-[420px] font-normal">
-              From customer acquisition to internal operations, we design and
-              engineer connected digital systems that help your business grow,
-              operate efficiently and solve real problems.
-            </p>
-          </div>
-        </div>
-
-        {/* ================================================================= */}
-        {/* 2. MOBILE CENTRAL VISUAL (Positioned after intro on small screens) */}
-        {/* ================================================================= */}
-        <div className="lg:hidden mb-12 flex justify-center">
-          <div className="business-core relative flex flex-col items-center justify-center p-6 sm:p-8">
-            <div className="absolute inset-0 rounded-full border border-black/[0.06]" />
-            <div className="absolute inset-2 rounded-full border border-dashed border-black/[0.08]" />
-            <div
-              className={`core-glow absolute inset-4 rounded-full blur-[24px] transition-all duration-700 pointer-events-none ${getCentralGlow()}`}
-            />
-            <div className="core-sphere relative w-44 h-44 sm:w-48 sm:h-48 rounded-full bg-gradient-to-b from-white/95 via-white/85 to-neutral-100/80 backdrop-blur-xl border border-white/80 shadow-[0_8px_32px_rgba(0,0,0,0.06),inset_0_2px_4px_rgba(255,255,255,0.9)] flex flex-col items-center justify-center">
-              <div className="flex flex-col items-center justify-center text-center select-none">
-                <span className="text-[26px] sm:text-[30px] font-semibold tracking-[-0.04em] text-[#0B0D10] leading-[1.05]">
-                  Your
-                </span>
-                <span className="text-[26px] sm:text-[30px] font-semibold tracking-[-0.04em] text-[#0B0D10] leading-[1.05]">
-                  Business
-                </span>
-                <span className="text-[26px] sm:text-[30px] font-semibold tracking-[-0.04em] text-[#646A73] leading-[1.05]">
-                  Growth
-                </span>
-              </div>
-              <div className="mt-2.5 flex items-center gap-1.5">
-                <span className={`w-1.5 h-1.5 rounded-full ${getStatusColor()}`} />
-                <span className="text-[9px] font-mono uppercase tracking-[0.16em] text-neutral-400">
-                  Ecosystem
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ================================================================= */}
-        {/* 3. MAIN CONNECTED SERVICES COMPOSITION (Desktop & Responsive)      */}
-        {/* ================================================================= */}
-        <div className="relative">
-          {/* Subtle Underlying SVG Technical Connection Lines (Desktop lg+) */}
-          <svg
-            className="hidden lg:block absolute inset-0 w-full h-full pointer-events-none -z-0"
-            viewBox="0 0 1200 860"
-            preserveAspectRatio="none"
-          >
-            <defs>
-              <filter id="glow-line" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="2" result="blur" />
-                <feMerge>
-                  <feMergeNode in="blur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-
-            {/* Path 1: Center to Reach (Top-Left) */}
-            <path
-              d="M 600,320 C 500,260 380,180 280,150"
-              fill="none"
-              stroke={activeService === "reach" ? "#1677FF" : "rgba(0,0,0,0.08)"}
-              strokeWidth={activeService === "reach" ? 1.75 : 1}
-              strokeDasharray={activeService === "reach" ? "none" : "4 4"}
-              className="transition-all duration-500"
-              filter={activeService === "reach" ? "url(#glow-line)" : undefined}
-            />
-            <circle
-              cx="280"
-              cy="150"
-              r="3.5"
-              fill="white"
-              stroke={activeService === "reach" ? "#1677FF" : "rgba(0,0,0,0.2)"}
-              strokeWidth="1.5"
-            />
-
-            {/* Path 2: Center to Build (Top-Right) */}
-            <path
-              d="M 600,320 C 700,260 820,180 920,150"
-              fill="none"
-              stroke={activeService === "build" ? "#1677FF" : "rgba(0,0,0,0.08)"}
-              strokeWidth={activeService === "build" ? 1.75 : 1}
-              strokeDasharray={activeService === "build" ? "none" : "4 4"}
-              className="transition-all duration-500"
-              filter={activeService === "build" ? "url(#glow-line)" : undefined}
-            />
-            <circle
-              cx="920"
-              cy="150"
-              r="3.5"
-              fill="white"
-              stroke={activeService === "build" ? "#1677FF" : "rgba(0,0,0,0.2)"}
-              strokeWidth="1.5"
-            />
-
-            {/* Path 3: Center to Automate (Middle-Left) */}
-            <path
-              d="M 600,380 C 490,400 370,440 280,480"
-              fill="none"
-              stroke={activeService === "automate" ? "#F2A65A" : "rgba(0,0,0,0.08)"}
-              strokeWidth={activeService === "automate" ? 1.75 : 1}
-              strokeDasharray={activeService === "automate" ? "none" : "4 4"}
-              className="transition-all duration-500"
-              filter={activeService === "automate" ? "url(#glow-line)" : undefined}
-            />
-            <circle
-              cx="280"
-              cy="480"
-              r="3.5"
-              fill="white"
-              stroke={activeService === "automate" ? "#F2A65A" : "rgba(0,0,0,0.2)"}
-              strokeWidth="1.5"
-            />
-
-            {/* Path 4: Center to Connect (Middle-Right) */}
-            <path
-              d="M 600,380 C 710,400 830,440 920,480"
-              fill="none"
-              stroke={activeService === "connect" ? "#1677FF" : "rgba(0,0,0,0.08)"}
-              strokeWidth={activeService === "connect" ? 1.75 : 1}
-              strokeDasharray={activeService === "connect" ? "none" : "4 4"}
-              className="transition-all duration-500"
-              filter={activeService === "connect" ? "url(#glow-line)" : undefined}
-            />
-            <circle
-              cx="920"
-              cy="480"
-              r="3.5"
-              fill="white"
-              stroke={activeService === "connect" ? "#1677FF" : "rgba(0,0,0,0.2)"}
-              strokeWidth="1.5"
-            />
-
-            {/* Path 5: Center to Experiment (Bottom-Center) */}
-            <path
-              d="M 600,430 L 600,640"
-              fill="none"
-              stroke={activeService === "experiment" ? "#0B0D10" : "rgba(0,0,0,0.08)"}
-              strokeWidth={activeService === "experiment" ? 1.75 : 1}
-              strokeDasharray={activeService === "experiment" ? "none" : "4 4"}
-              className="transition-all duration-500"
-            />
-            <circle
-              cx="600"
-              cy="640"
-              r="3.5"
-              fill="white"
-              stroke={activeService === "experiment" ? "#0B0D10" : "rgba(0,0,0,0.2)"}
-              strokeWidth="1.5"
-            />
+        <div className="relative mx-auto mt-8 grid max-w-[1120px] grid-cols-1 gap-4 lg:mt-2 lg:block lg:h-[470px]">
+          <svg aria-hidden="true" className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block" viewBox="0 0 1120 470" fill="none" preserveAspectRatio="none">
+            <path d="M263 90C329 87 328 121 404 139" className="stroke-[#FFB069]" strokeWidth="1.2" />
+            <path d="M263 218C332 218 343 158 411 155" className="stroke-[#4A9EFF]" strokeWidth="1.2" />
+            <path d="M263 346C333 343 349 259 410 246" className="stroke-[#8D82FF]" strokeWidth="1.2" />
+            <path d="M263 424C335 421 367 332 427 294" className="stroke-[#4A9EFF]" strokeWidth="1.2" />
+            <path d="M857 80C799 77 782 121 717 137" className="stroke-[#4A9EFF]" strokeWidth="1.2" />
+            <path d="M857 208C792 207 778 189 713 191" className="stroke-[#54D8EF]" strokeWidth="1.2" />
+            <path d="M857 336C792 336 773 264 708 247" className="stroke-[#FFB069]" strokeWidth="1.2" />
+            <path d="M857 424C790 421 756 332 695 294" className="stroke-[#54D8EF]" strokeWidth="1.2" />
+            <circle cx="404" cy="139" r="4" fill="#E8F5FF" stroke="#fff" strokeWidth="2" />
+            <circle cx="411" cy="155" r="4" fill="#1683FB" stroke="#fff" strokeWidth="2" />
+            <circle cx="410" cy="246" r="4" fill="#6A5CFF" stroke="#fff" strokeWidth="2" />
+            <circle cx="427" cy="294" r="4" fill="#1683FB" stroke="#fff" strokeWidth="2" />
+            <circle cx="717" cy="137" r="4" fill="#1683FB" stroke="#fff" strokeWidth="2" />
+            <circle cx="713" cy="191" r="4" fill="#10CBE7" stroke="#fff" strokeWidth="2" />
+            <circle cx="708" cy="247" r="4" fill="#FF8A2A" stroke="#fff" strokeWidth="2" />
+            <circle cx="695" cy="294" r="4" fill="#10CBE7" stroke="#fff" strokeWidth="2" />
           </svg>
 
-          {/* Desktop 3-Column Ecosystem Layout */}
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
-            {/* === LEFT COLUMN: 01 REACH & 03 AUTOMATE === */}
-            <div className="lg:col-span-4 flex flex-col gap-6 lg:gap-8">
-              {/* SERVICE 01 — REACH */}
-              <article
-                tabIndex={0}
-                onMouseEnter={() => setActiveService("reach")}
-                onMouseLeave={() => setActiveService(null)}
-                onFocus={() => setActiveService("reach")}
-                onBlur={() => setActiveService(null)}
-                className="group relative bg-white rounded-[32px] border border-black/[0.08] p-7 sm:p-9 flex flex-col justify-between transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.06)] hover:border-black/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 cursor-pointer"
-              >
-                <div>
-                  {/* Eyebrow / Label */}
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-700 font-semibold">
-                      REACH
-                    </span>
-                    <span className="font-mono text-[12px] font-semibold text-neutral-400">
-                      01
-                    </span>
-                  </div>
-
-                  {/* Headline */}
-                  <h3 className="font-brand text-[24px] sm:text-[27px] font-[700] tracking-[-0.04em] text-[#0B0D10] leading-[1.15] mb-3">
-                    Turn attention into business.
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-[14px] sm:text-[15px] text-[#646A73] leading-[1.55] mb-6">
-                    Websites, landing pages and digital experiences designed to
-                    attract the right people and turn interest into action.
-                  </p>
-
-                  {/* Visual Interface */}
-                  <div className="mb-6">
-                    <ReachVisual isHovered={activeService === "reach"} />
-                  </div>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-1.5 mb-6">
-                    {["Websites", "E-commerce", "Landing Pages", "SEO"].map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono bg-neutral-100/90 text-neutral-600 border border-neutral-200/60"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* CTA */}
-                <div className="pt-4 border-t border-black/[0.05]">
-                  <a
-                    href="#inquiry"
-                    className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#0B0D10] hover:text-[#1677FF] transition-colors"
-                  >
-                    <span className="transition-transform duration-300 group-hover:translate-x-1 inline-block">
-                      &rarr;
-                    </span>
-                    <span>Learn more</span>
-                  </a>
-                </div>
-              </article>
-
-              {/* SERVICE 03 — AUTOMATE */}
-              <article
-                tabIndex={0}
-                onMouseEnter={() => setActiveService("automate")}
-                onMouseLeave={() => setActiveService(null)}
-                onFocus={() => setActiveService("automate")}
-                onBlur={() => setActiveService(null)}
-                className="group relative bg-white rounded-[32px] border border-black/[0.08] p-7 sm:p-9 flex flex-col justify-between transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.06)] hover:border-black/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 cursor-pointer"
-              >
-                <div>
-                  {/* Eyebrow / Label */}
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-700 font-semibold">
-                      AUTOMATE
-                    </span>
-                    <span className="font-mono text-[12px] font-semibold text-neutral-400">
-                      03
-                    </span>
-                  </div>
-
-                  {/* Headline */}
-                  <h3 className="font-brand text-[24px] sm:text-[27px] font-[700] tracking-[-0.04em] text-[#0B0D10] leading-[1.15] mb-3">
-                    Remove the work nobody should be doing.
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-[14px] sm:text-[15px] text-[#646A73] leading-[1.55] mb-6">
-                    We identify repetitive workflows and replace unnecessary
-                    manual steps with reliable automation and AI.
-                  </p>
-
-                  {/* Visual Interface */}
-                  <div className="mb-6">
-                    <AutomateVisual isHovered={activeService === "automate"} />
-                  </div>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-1.5 mb-6">
-                    {["AI", "Workflow Automation", "AI Agents", "Internal Tools"].map(
-                      (tag) => (
-                        <span
-                          key={tag}
-                          className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono bg-neutral-100/90 text-neutral-600 border border-neutral-200/60"
-                        >
-                          {tag}
-                        </span>
-                      )
-                    )}
-                  </div>
-                </div>
-
-                {/* CTA */}
-                <div className="pt-4 border-t border-black/[0.05]">
-                  <a
-                    href="#inquiry"
-                    className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#0B0D10] hover:text-[#F2A65A] transition-colors"
-                  >
-                    <span className="transition-transform duration-300 group-hover:translate-x-1 inline-block">
-                      &rarr;
-                    </span>
-                    <span>Learn more</span>
-                  </a>
-                </div>
-              </article>
-            </div>
-
-            {/* === CENTER COLUMN: THE BUSINESS CORE VISUAL (Desktop Anchor) === */}
-            <div className="hidden lg:flex lg:col-span-4 flex-col items-center justify-center self-center py-6">
-              <div className="business-core relative flex flex-col items-center justify-center p-8 sm:p-10">
-                {/* Outer orbital rings */}
-                <div className="core-ring core-ring-1 absolute inset-0 rounded-full border border-black/[0.07] animate-[spin_50s_linear_infinite]" />
-                <div className="core-ring core-ring-2 absolute inset-3 rounded-full border border-dashed border-black/[0.09]" />
-
-                {/* Dynamic Aura Glow responding to hovered service */}
-                <div
-                  className={`core-glow absolute inset-6 rounded-full blur-[32px] transition-all duration-700 pointer-events-none ${getCentralGlow()}`}
-                />
-
-                {/* Orbit Tag Top */}
-                <div className="absolute -top-3 px-3 py-1 bg-white/95 backdrop-blur-md rounded-full border border-black/[0.08] shadow-2xs text-[9.5px] font-mono tracking-widest text-neutral-500 uppercase">
-                  SYSTEM CORE
-                </div>
-
-                {/* Main Frosted Glass Sphere */}
-                <div className="core-sphere relative w-48 h-48 sm:w-56 sm:h-56 rounded-full bg-gradient-to-b from-white/95 via-white/80 to-neutral-100/70 backdrop-blur-xl border border-white/80 shadow-[0_12px_40px_-8px_rgba(0,0,0,0.08),inset_0_2px_4px_rgba(255,255,255,0.9),inset_0_-2px_6px_rgba(0,0,0,0.03)] flex flex-col items-center justify-center transition-all duration-500">
-                  <div className="flex flex-col items-center justify-center text-center select-none">
-                    <span className="text-[28px] sm:text-[34px] font-semibold tracking-[-0.04em] text-[#0B0D10] leading-[1.05]">
-                      Your
-                    </span>
-                    <span className="text-[28px] sm:text-[34px] font-semibold tracking-[-0.04em] text-[#0B0D10] leading-[1.05]">
-                      Business
-                    </span>
-                    <span className="text-[28px] sm:text-[34px] font-semibold tracking-[-0.04em] text-[#646A73] leading-[1.05]">
-                      Growth
-                    </span>
-                  </div>
-
-                  {/* Micro connection pulse indicator */}
-                  <div className="mt-2.5 flex items-center gap-1.5">
-                    <span
-                      className={`w-1.5 h-1.5 rounded-full transition-colors duration-500 ${getStatusColor()}`}
-                    />
-                    <span className="text-[9.5px] font-mono uppercase tracking-[0.16em] text-neutral-400">
-                      Connected
-                    </span>
-                  </div>
-                </div>
-
-                {/* Orbit Tag Bottom */}
-                <div className="absolute -bottom-3 px-3 py-1 bg-white/95 backdrop-blur-md rounded-full border border-black/[0.08] shadow-2xs text-[9.5px] font-mono tracking-widest text-neutral-500 uppercase">
-                  ACTIVE HUB
-                </div>
-              </div>
-            </div>
-
-            {/* === RIGHT COLUMN: 02 BUILD & 04 CONNECT === */}
-            <div className="lg:col-span-4 flex flex-col gap-6 lg:gap-8">
-              {/* SERVICE 02 — BUILD */}
-              <article
-                tabIndex={0}
-                onMouseEnter={() => setActiveService("build")}
-                onMouseLeave={() => setActiveService(null)}
-                onFocus={() => setActiveService("build")}
-                onBlur={() => setActiveService(null)}
-                className="group relative bg-white rounded-[32px] border border-black/[0.08] p-7 sm:p-9 flex flex-col justify-between transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.06)] hover:border-black/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 cursor-pointer"
-              >
-                <div>
-                  {/* Eyebrow / Label */}
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-700 font-semibold">
-                      BUILD
-                    </span>
-                    <span className="font-mono text-[12px] font-semibold text-neutral-400">
-                      02
-                    </span>
-                  </div>
-
-                  {/* Headline */}
-                  <h3 className="font-brand text-[24px] sm:text-[27px] font-[700] tracking-[-0.04em] text-[#0B0D10] leading-[1.15] mb-3">
-                    Turn ideas into working products.
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-[14px] sm:text-[15px] text-[#646A73] leading-[1.55] mb-6">
-                    Web and mobile products engineered around your customers,
-                    your workflows and your business model.
-                  </p>
-
-                  {/* Visual Interface */}
-                  <div className="mb-6">
-                    <BuildVisual isHovered={activeService === "build"} />
-                  </div>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-1.5 mb-6">
-                    {["Web Apps", "Mobile Apps", "SaaS", "Portals"].map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono bg-neutral-100/90 text-neutral-600 border border-neutral-200/60"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* CTA */}
-                <div className="pt-4 border-t border-black/[0.05]">
-                  <a
-                    href="#inquiry"
-                    className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#0B0D10] hover:text-[#1677FF] transition-colors"
-                  >
-                    <span className="transition-transform duration-300 group-hover:translate-x-1 inline-block">
-                      &rarr;
-                    </span>
-                    <span>Learn more</span>
-                  </a>
-                </div>
-              </article>
-
-              {/* SERVICE 04 — CONNECT */}
-              <article
-                tabIndex={0}
-                onMouseEnter={() => setActiveService("connect")}
-                onMouseLeave={() => setActiveService(null)}
-                onFocus={() => setActiveService("connect")}
-                onBlur={() => setActiveService(null)}
-                className="group relative bg-white rounded-[32px] border border-black/[0.08] p-7 sm:p-9 flex flex-col justify-between transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_16px_36px_-6px_rgba(0,0,0,0.06)] hover:border-black/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 cursor-pointer"
-              >
-                <div>
-                  {/* Eyebrow / Label */}
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-700 font-semibold">
-                      CONNECT
-                    </span>
-                    <span className="font-mono text-[12px] font-semibold text-neutral-400">
-                      04
-                    </span>
-                  </div>
-
-                  {/* Headline */}
-                  <h3 className="font-brand text-[24px] sm:text-[27px] font-[700] tracking-[-0.04em] text-[#0B0D10] leading-[1.15] mb-3">
-                    Make your systems work together.
-                  </h3>
-
-                  {/* Description */}
-                  <p className="text-[14px] sm:text-[15px] text-[#646A73] leading-[1.55] mb-6">
-                    Connect the tools your business already uses so information
-                    moves automatically instead of through people.
-                  </p>
-
-                  {/* Visual Interface */}
-                  <div className="mb-6">
-                    <ConnectVisual isHovered={activeService === "connect"} />
-                  </div>
-
-                  {/* Tags */}
-                  <div className="flex flex-wrap gap-1.5 mb-6">
-                    {["APIs", "Integrations", "Databases", "CRM"].map((tag) => (
-                      <span
-                        key={tag}
-                        className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono bg-neutral-100/90 text-neutral-600 border border-neutral-200/60"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* CTA */}
-                <div className="pt-4 border-t border-black/[0.05]">
-                  <a
-                    href="#inquiry"
-                    className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#0B0D10] hover:text-[#1677FF] transition-colors"
-                  >
-                    <span className="transition-transform duration-300 group-hover:translate-x-1 inline-block">
-                      &rarr;
-                    </span>
-                    <span>Learn more</span>
-                  </a>
-                </div>
-              </article>
-            </div>
+          <div className="order-2 grid gap-4 sm:grid-cols-2 lg:absolute lg:left-0 lg:top-[10px] lg:w-[265px] lg:grid-cols-1 lg:gap-5">
+            {leftServices.map((service) => <ServiceCard key={service.title} service={service} side="left" />)}
           </div>
 
-          {/* === BOTTOM ANCHOR: 05 EXPERIMENT (Visually Distinct & Centered) === */}
-          <div className="mt-8 lg:mt-10 max-w-4xl mx-auto w-full">
-            <article
-              tabIndex={0}
-              onMouseEnter={() => setActiveService("experiment")}
-              onMouseLeave={() => setActiveService(null)}
-              onFocus={() => setActiveService("experiment")}
-              onBlur={() => setActiveService(null)}
-              className="group relative bg-white rounded-[32px] border border-black/[0.08] p-8 sm:p-10 transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1 hover:shadow-[0_20px_48px_-8px_rgba(0,0,0,0.08)] hover:border-black/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-900 cursor-pointer overflow-hidden"
-            >
-              {/* Subtle Technical Asymmetric Background Tint */}
-              <div className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-bl from-neutral-100/60 to-transparent rounded-bl-full pointer-events-none" />
+          <div className="order-1 flex items-center justify-center py-1 lg:absolute lg:left-1/2 lg:top-[35px] lg:-translate-x-1/2 lg:py-0">
+            <OrbitalCore />
+          </div>
 
-              <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-                {/* Content Left Column */}
-                <div className="md:col-span-7 flex flex-col justify-between">
-                  <div>
-                    {/* Eyebrow / Label */}
-                    <div className="flex items-center justify-between mb-4">
-                      <div className="flex items-center gap-2">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#0B0D10]" />
-                        <span className="text-[11px] font-mono uppercase tracking-[0.16em] text-neutral-800 font-semibold">
-                          EXPERIMENT
-                        </span>
-                      </div>
-                      <span className="font-mono text-[12px] font-semibold text-neutral-400">
-                        05
-                      </span>
-                    </div>
+          <div className="order-3 grid gap-4 sm:grid-cols-2 lg:absolute lg:right-0 lg:top-[10px] lg:w-[265px] lg:grid-cols-1 lg:gap-5">
+            {rightServices.map((service) => <ServiceCard key={service.title} service={service} side="right" />)}
+          </div>
+        </div>
 
-                    {/* Headline */}
-                    <h3 className="font-brand text-[28px] sm:text-[34px] font-[700] tracking-[-0.045em] text-[#0B0D10] leading-[1.12] mb-3">
-                      Build what doesn&apos;t exist yet.
-                    </h3>
-
-                    {/* Description */}
-                    <p className="text-[14.5px] sm:text-[15.5px] text-[#646A73] leading-[1.6] mb-6">
-                      For unusual requirements that don&apos;t fit off-the-shelf
-                      software, we design and engineer custom digital systems.
-                    </p>
-
-                    {/* Tags */}
-                    <div className="flex flex-wrap gap-1.5 mb-6">
-                      {[
-                        "Browser Extensions",
-                        "Computer Vision",
-                        "Custom Software",
-                        "Experimental Products",
-                      ].map((tag) => (
-                        <span
-                          key={tag}
-                          className="inline-flex items-center px-2.5 py-1 rounded-md text-[11px] font-mono bg-neutral-100/90 text-neutral-600 border border-neutral-200/60"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  {/* CTA */}
-                  <div className="pt-4 border-t border-black/[0.05]">
-                    <a
-                      href="#inquiry"
-                      className="inline-flex items-center gap-2 text-[13px] font-semibold text-[#0B0D10] hover:text-black transition-colors"
-                    >
-                      <span className="transition-transform duration-300 group-hover:translate-x-1 inline-block">
-                        &rarr;
-                      </span>
-                      <span>Learn more</span>
-                    </a>
-                  </div>
-                </div>
-
-                {/* Visual Right Column (Monochromatic Technical Wireframe Cube) */}
-                <div className="md:col-span-5">
-                  <ExperimentVisual isHovered={activeService === "experiment"} />
-                </div>
-              </div>
-            </article>
+        <div className="mt-8 flex justify-center lg:-mt-2">
+          <div className="flex items-center gap-3 rounded-full border border-white/90 bg-white/70 py-2 pl-5 pr-2 shadow-[0_10px_28px_rgba(42,58,79,.08)] backdrop-blur-md">
+            <span className="hidden text-sm text-[#747C89] sm:inline">Have something in mind?</span>
+            <a href="#inquiry" className="group inline-flex h-11 items-center gap-2 rounded-full bg-[#141821] px-5 text-sm font-semibold text-white shadow-[0_8px_15px_rgba(17,23,34,.24)] transition hover:-translate-y-0.5 hover:bg-black focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#147CF5]">
+              Let&apos;s build it
+              <ArrowRight aria-hidden="true" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </a>
           </div>
         </div>
       </div>
