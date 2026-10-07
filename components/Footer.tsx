@@ -14,17 +14,18 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-14 border-b border-white/10">
           {/* Brand Info */}
           <div className="lg:col-span-2">
-            <a href="#hero" className="flex items-center gap-3.5 mb-5 group" aria-label="TitanLabs.si">
+            <a href="#hero" className="flex items-center gap-3.5 mb-5 group" aria-label="WhiteSea Labs">
               <Image
-                src="/logo.png"
-                alt="TitanLabs.si Logo"
-                width={72}
-                height={72}
-                className="h-14 sm:h-16 w-14 sm:w-16 object-contain shrink-0 group-hover:scale-105 transition-transform drop-shadow-md"
+                src="/whitesea-logo.png"
+                alt="WhiteSea Labs Logo"
+                width={80}
+                height={56}
+                className="h-12 sm:h-14 w-auto object-contain shrink-0 group-hover:scale-105 transition-transform drop-shadow-md"
+                unoptimized
               />
               <div className="flex flex-col">
                 <span className="font-brand font-bold text-xl tracking-tight text-white leading-tight">
-                  TitanLabs.si
+                  WhiteSea Labs
                 </span>
                 <span className="text-[10px] uppercase font-medium tracking-[0.14em] text-neutral-400">
                   Engineered Software & AI Systems
@@ -136,7 +137,7 @@ export default function Footer() {
             <ul className="space-y-2.5 text-xs text-neutral-400">
               <li>
                 <span className="text-neutral-500 block text-[11px]">Direct Inquiries:</span>
-                <span className="font-mono text-white">contact@titanlabs.si</span>
+                <span className="font-mono text-white">contact@whitesealabs.com</span>
               </li>
               <li className="pt-2">
                 <span className="text-neutral-500 block text-[11px]">Models:</span>
@@ -153,7 +154,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-500 gap-4">
           <p>
-            © {currentYear} TitanLabs.si. All rights reserved.
+            © {currentYear} WhiteSea Labs. All rights reserved.
           </p>
           <div className="flex items-center gap-6">
             <a href="#inquiry" className="hover:text-white transition-colors">
