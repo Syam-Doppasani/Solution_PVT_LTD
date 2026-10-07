@@ -31,7 +31,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      aria-label="TitanLabs.si — Engineered Software & AI Solutions"
+      aria-label="WhiteSea Labs — Engineered Software & AI Solutions"
       className="relative overflow-hidden bg-[#F5F3EF] flex flex-col select-none md:min-h-screen"
     >
       {/* ── Background Layer 1: Ethereal Iridescent Soap Bubble ── */}

@@ -120,7 +120,7 @@ export default function ProjectInquiryForm() {
                 Direct Engineering Desk
               </span>
               <p className="text-sm font-medium text-[#0A0A0C]">
-                contact@titanlabs.si
+                contact@whitesealabs.com
               </p>
               <p className="text-xs text-neutral-500 mt-1">
                 Mon – Fri: 9:00 AM – 6:00 PM EST · Available Globally

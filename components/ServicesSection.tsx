@@ -138,7 +138,7 @@ function OrbitalCore() {
         <div className="orb-ring-two absolute left-[30%] top-[8%] h-[84%] w-[40%] rounded-[50%] border border-blue-100/80" />
       </div>
       <div className="absolute left-[31%] top-[31%] flex h-[38%] w-[38%] items-center justify-center rounded-full border border-white/90 bg-[radial-gradient(circle_at_35%_30%,white_0%,#deefff_43%,#8bc4ff_100%)] shadow-[0_0_28px_rgba(26,135,255,.42),inset_0_0_14px_rgba(255,255,255,.9)]">
-        <Image src="/logo.png" alt="TitanLabs" width={104} height={104} className="h-[70%] w-[70%] object-contain" />
+        <Image src="/whitesea-logo.png" alt="WhiteSea Labs" width={104} height={104} className="h-[70%] w-[70%] object-contain" unoptimized />
       </div>
       <div className="absolute -bottom-2 left-1/2 h-4 w-[66%] -translate-x-1/2 rounded-[50%] bg-[radial-gradient(ellipse,rgba(49,96,152,.28),transparent_70%)] blur-sm" />
     </div>

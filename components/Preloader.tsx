@@ -228,15 +228,16 @@ export default function Preloader() {
               className="absolute w-28 h-28 rounded-full border border-sky-400/60 bg-gradient-to-tr from-amber-300/20 via-sky-300/20 to-transparent pointer-events-none"
             />
 
-            {/* 3D Sphere Emblem */}
+            {/* Brand Logo Emblem */}
             <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-white shadow-[0_12px_40px_-6px_rgba(0,0,0,0.18),0_4px_12px_rgba(0,0,0,0.08)] border border-neutral-200/90 p-2.5 flex items-center justify-center">
               <Image
-                src="/logo.png"
-                alt="TitanLabs.si Logo"
+                src="/whitesea-logo.png"
+                alt="WhiteSea Labs Logo"
                 width={80}
                 height={80}
                 className="w-full h-full object-contain drop-shadow-md"
                 priority
+                unoptimized
               />
             </div>
 
@@ -247,7 +248,7 @@ export default function Preloader() {
               transition={{ duration: 0.35, delay: 0.15 }}
               className="mt-3 font-brand font-bold text-[24px] sm:text-[28px] tracking-[-0.03em] text-[#0A0A0C]"
             >
-              TitanLabs.si
+              WhiteSea Labs
             </motion.span>
           </motion.div>
         )}

@@ -306,23 +306,24 @@ export default function Navbar() {
               : "py-2 sm:py-2.5 px-3.5 sm:px-5 md:px-6 bg-white/88 hover:bg-white/98 backdrop-blur-xl border-neutral-200/80 shadow-[0_4px_22px_-2px_rgba(0,0,0,0.07)]"
           }`}
         >
-          {/* Brand Logo - TitanLabs.si */}
+          {/* Brand Logo - WhiteSea Labs */}
           <a
             href="#hero"
             className="flex items-center gap-2 sm:gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-black rounded-full shrink-0 pl-1"
-            aria-label="TitanLabs.si Home"
+            aria-label="WhiteSea Labs Home"
           >
             <Image
-              src="/logo.png"
-              alt="TitanLabs.si Logo"
-              width={48}
-              height={48}
+              src="/whitesea-logo.png"
+              alt="WhiteSea Labs Logo"
+              width={56}
+              height={40}
               className={`object-contain transition-all duration-300 group-hover:scale-105 shrink-0 drop-shadow-xs ${
                 isSqueezed
-                  ? "h-8.5 w-8.5 sm:h-9 sm:w-9 md:h-9.5 md:w-9.5"
-                  : "h-9 sm:h-10 md:h-11 w-9 sm:w-10 md:w-11"
+                  ? "h-8 sm:h-8.5 md:h-9 w-auto max-w-[48px]"
+                  : "h-9 sm:h-9.5 md:h-10 w-auto max-w-[54px]"
               }`}
               priority
+              unoptimized
             />
             <span
               className={`font-brand font-bold tracking-[-0.03em] text-[#0A0A0C] transition-all duration-300 ${
@@ -331,7 +332,7 @@ export default function Navbar() {
                   : "text-[18px] sm:text-[19px] md:text-[20px]"
               }`}
             >
-              TitanLabs.si
+              WhiteSea Labs
             </span>
           </a>
 

@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Inter } from "next/font/google";
 import "./globals.css";
+import JsonLd from "@/components/JsonLd";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -23,23 +24,35 @@ export const viewport: Viewport = {
   themeColor: "#0A0A0C",
 };
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://whitesealabs.com";
+
 export const metadata: Metadata = {
-  title: "TitanLabs.si | Engineered Software & AI Solutions",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "WhiteSea Labs | Engineered Software & AI Solutions",
+    template: "%s | WhiteSea Labs",
+  },
   description:
     "We engineer digital solutions for modern businesses. From custom web and mobile applications to AI systems, workflow automation, and browser tools, we craft technology around your operations.",
+  applicationName: "WhiteSea Labs",
+  alternates: {
+    canonical: "/",
+  },
   icons: {
     icon: [
-      { url: "/logo.png?v=4" },
-      { url: "/logo.png?v=4", sizes: "32x32", type: "image/png" },
-      { url: "/logo.png?v=4", sizes: "16x16", type: "image/png" },
-      { url: "/icon.png?v=4", type: "image/png" },
-      { url: "/favicon.ico?v=4" },
+      { url: "/whitesea-favicon.png" },
+      { url: "/whitesea-logo.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon.png" },
+      { url: "/favicon.png" },
+      { url: "/favicon.ico" },
     ],
-    shortcut: "/logo.png?v=4",
-    apple: "/logo.png?v=4",
+    shortcut: "/whitesea-favicon.png",
+    apple: "/whitesea-logo.png",
   },
   keywords: [
-    "TitanLabs.si",
+    "WhiteSea Labs",
+    "WhiteSeaLabs",
+    "whitesealabs.com",
     "custom software development",
     "web application engineering",
     "business automation",
@@ -48,24 +61,57 @@ export const metadata: Metadata = {
     "Chrome extensions",
     "API and cloud development",
     "enterprise digital products",
+    "AI workflow automation",
+    "bespoke software engineering",
   ],
-  authors: [{ name: "TitanLabs.si" }],
-  creator: "TitanLabs.si",
-  publisher: "TitanLabs.si",
-  robots: "index, follow",
+  authors: [{ name: "WhiteSea Labs", url: siteUrl }],
+  creator: "WhiteSea Labs",
+  publisher: "WhiteSea Labs",
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
+  category: "technology",
+  robots: {
+    index: true,
+    follow: true,
+    nocache: false,
+    googleBot: {
+      index: true,
+      follow: true,
+      noimageindex: false,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://titanlabs.si",
-    siteName: "TitanLabs.si",
-    title: "TitanLabs.si — Engineered Software & AI Solutions",
+    url: siteUrl,
+    siteName: "WhiteSea Labs",
+    title: "WhiteSea Labs — Engineered Software & AI Solutions",
     description:
       "Clear thinking. Precise engineering. Real business outcomes. Custom digital products tailored to business workflows.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "WhiteSea Labs — Engineered Software & AI Solutions",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "TitanLabs.si | Engineered Software & AI Solutions",
-    description: "Custom software, AI, automation, web, and mobile solutions for modern business operations.",
+    title: "WhiteSea Labs | Engineered Software & AI Solutions",
+    description:
+      "Custom software, AI, automation, web, and mobile solutions for modern business operations.",
+    images: ["/og-image.png"],
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
   },
 };
 
@@ -79,9 +125,13 @@ export default function RootLayout({
       lang="en"
       className={`${manrope.variable} ${inter.variable} h-full antialiased scroll-smooth`}
     >
+      <head>
+        <JsonLd siteUrl={siteUrl} />
+      </head>
       <body className="min-h-full flex flex-col bg-[#FAFAF9] text-[#0A0A0C] selection:bg-amber-100 selection:text-[#0A0A0C]">
         {children}
       </body>
     </html>
   );
 }
+
