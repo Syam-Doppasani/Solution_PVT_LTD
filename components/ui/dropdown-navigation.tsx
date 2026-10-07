@@ -22,6 +22,11 @@ export type NavItem = {
   label: string;
   subMenus?: NavSubMenu[];
   link?: string;
+  footer?: {
+    label: string;
+    description?: string;
+    href: string;
+  };
 };
 
 export type Props = {
@@ -147,6 +152,25 @@ export function DropdownNavigation({
                       </motion.div>
                     ))}
                   </div>
+
+                  {navItem.footer && (
+                    <div className="mt-4 pt-3.5 border-t border-black/[0.06] flex items-center justify-between gap-4">
+                      <span className="text-[11.5px] text-neutral-500 font-medium">
+                        {navItem.footer.description || "Looking for custom architecture?"}
+                      </span>
+                      <a
+                        href={navItem.footer.href}
+                        onClick={() => {
+                          setOpenMenu(null);
+                          if (onItemClick) onItemClick();
+                        }}
+                        className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#0A0A0C] hover:text-amber-600 transition-colors group/foot"
+                      >
+                        <span>{navItem.footer.label}</span>
+                        <ChevronDown className="w-3.5 h-3.5 -rotate-90 transition-transform duration-200 group-hover/foot:translate-x-0.5" />
+                      </a>
+                    </div>
+                  )}
                 </motion.div>
               </div>
             )}

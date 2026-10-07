@@ -24,6 +24,11 @@ import {
   Activity,
   CalendarCheck,
   CheckCircle2,
+  Code2,
+  Cloud,
+  Palette,
+  BarChart3,
+  Database,
 } from "lucide-react";
 import { DropdownNavigation, NavItem } from "@/components/ui/dropdown-navigation";
 import { motion } from "framer-motion";
@@ -47,56 +52,79 @@ export default function Navbar() {
     {
       id: 1,
       label: "Services",
+      footer: {
+        label: "View All 10 Services",
+        description: "Explore all architecture capabilities on page",
+        href: "#services",
+      },
       subMenus: [
         {
-          title: "Digital Products",
+          title: "Core Engineering & AI",
           items: [
             {
-              label: "Web Applications",
-              description: "Custom SaaS portals, RBAC & high-throughput hubs",
-              icon: Globe,
-              href: "#services",
+              label: "Software Development",
+              description: "High-performance web apps & scalable cloud platforms",
+              icon: Code2,
+              href: "#service-01",
             },
             {
-              label: "Mobile Applications",
-              description: "Cross-platform iOS & Android apps with offline sync",
-              icon: Smartphone,
-              href: "#services",
+              label: "AI & Automation",
+              description: "Autonomous agents, LLM pipelines & smart workflows",
+              icon: Bot,
+              href: "#service-02",
             },
             {
-              label: "Custom Software Systems",
-              description: "Tailored operational logic with 100% owned source code",
-              icon: Layers,
-              href: "#services",
+              label: "Business Solutions",
+              description: "Custom ERP/CRM systems, internal tools & data hubs",
+              icon: Database,
+              href: "#service-03",
             },
             {
-              label: "API & Cloud Architecture",
-              description: "Distributed backends, microservices & 99.98% uptime",
-              icon: Server,
-              href: "#services",
+              label: "Digital Products",
+              description: "Rapid MVPs, prototypes & scalable SaaS architectures",
+              icon: Rocket,
+              href: "#service-04",
+            },
+            {
+              label: "Cloud & DevOps",
+              description: "CI/CD pipelines, Kubernetes & high-availability infra",
+              icon: Cloud,
+              href: "#service-05",
             },
           ],
         },
         {
-          title: "Automation & AI",
+          title: "Platforms, Data & Security",
           items: [
             {
-              label: "Business Automation",
-              description: "Form-to-DB pipelines with zero human error",
+              label: "Mobile App Engineering",
+              description: "Fluid iOS & Android apps with offline-first sync",
+              icon: Smartphone,
+              href: "#service-06",
+            },
+            {
+              label: "UI/UX & Product Design",
+              description: "Interactive prototypes, design systems & polished UX",
+              icon: Palette,
+              href: "#service-07",
+            },
+            {
+              label: "Data Engineering",
+              description: "ETL data pipelines, warehousing & executive BI dashboards",
+              icon: BarChart3,
+              href: "#service-08",
+            },
+            {
+              label: "Cybersecurity & Auditing",
+              description: "Vulnerability audits, SOC2 readiness & zero-trust security",
+              icon: ShieldCheck,
+              href: "#service-09",
+            },
+            {
+              label: "API & System Integration",
+              description: "REST/GraphQL APIs, webhook hubs & data synchronization",
               icon: Workflow,
-              href: "#services",
-            },
-            {
-              label: "AI & Machine Learning",
-              description: "Document OCR parsing & domain-tuned LLM retrieval",
-              icon: Bot,
-              href: "#services",
-            },
-            {
-              label: "Chrome Extensions & Tools",
-              description: "In-browser research & automated CRM data capture",
-              icon: Compass,
-              href: "#services",
+              href: "#service-10",
             },
           ],
         },
@@ -392,9 +420,21 @@ export default function Navbar() {
                 <div key={item.id} className="border-b border-neutral-100 pb-2">
                   {item.subMenus ? (
                     <div className="py-1">
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600 block mb-2">
-                        {item.label}
-                      </span>
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600 block">
+                          {item.label}
+                        </span>
+                        {item.footer && (
+                          <a
+                            href={item.footer.href}
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="text-[11px] font-semibold text-neutral-600 hover:text-amber-600 inline-flex items-center gap-1 transition-colors"
+                          >
+                            <span>{item.footer.label}</span>
+                            <ArrowRight className="w-3 h-3" />
+                          </a>
+                        )}
+                      </div>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-2">
                         {item.subMenus.flatMap((sub) => sub.items).map((subItem) => {
                           const Icon = subItem.icon;
