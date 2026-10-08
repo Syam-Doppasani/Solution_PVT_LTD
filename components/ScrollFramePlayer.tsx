@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useCallback } from "react";
+import React, { useEffect, useRef, useCallback, useState } from "react";
 
 interface ScrollFramePlayerProps {
   totalFrames?: number;
@@ -16,9 +16,10 @@ export default function ScrollFramePlayer({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
 
-  // Store loaded Image elements for all 300 frames
+  // Store loaded Image elements
   const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
   const currentFrameRef = useRef<number>(0);
+  const [isInView, setIsInView] = useState(true);
 
   // Pad frame number e.g., ezgif-frame-001.jpg -> ezgif-frame-300.jpg
   const getFrameUrl = useCallback((index: number) => {
@@ -26,12 +27,28 @@ export default function ScrollFramePlayer({
     return `/frames/ezgif-frame-${frameNum}.jpg`;
   }, []);
 
-  // Preload ALL 300 frames directly into memory
+  // 1. Intersection Observer to pause rendering & loading when off-screen
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInView(entry.isIntersecting);
+      },
+      { rootMargin: "150px" } // Pre-activate slightly before entering viewport
+    );
+
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, []);
+
+  // 2. Memory-Optimized Progressive Frame Streaming
   useEffect(() => {
     imagesRef.current = new Array(totalFrames).fill(null);
     let isCancelled = false;
 
-    // Load first frame immediately for initial canvas display
+    // Load Frame 0 immediately for instant initial canvas paint
     const firstImg = new Image();
     firstImg.src = getFrameUrl(0);
     firstImg.onload = () => {
@@ -40,8 +57,9 @@ export default function ScrollFramePlayer({
       drawCanvasFrame(0);
     };
 
-    // Preload every single frame (0 to 299)
-    for (let i = 0; i < totalFrames; i++) {
+    // Load a lightweight rolling initial buffer (first 25 frames = ~1 sec playback)
+    const initialBuffer = Math.min(25, totalFrames);
+    for (let i = 1; i < initialBuffer; i++) {
       const img = new Image();
       img.src = getFrameUrl(i);
       img.onload = () => {
@@ -50,8 +68,39 @@ export default function ScrollFramePlayer({
       };
     }
 
+    // Stream remaining frames progressively in batches during idle time
+    let batchIndex = initialBuffer;
+    const batchSize = 15;
+
+    const loadNextBatch = () => {
+      if (isCancelled || batchIndex >= totalFrames) return;
+
+      const endIndex = Math.min(batchIndex + batchSize, totalFrames);
+      for (let i = batchIndex; i < endIndex; i++) {
+        const img = new Image();
+        img.src = getFrameUrl(i);
+        img.onload = () => {
+          if (isCancelled) return;
+          imagesRef.current[i] = img;
+        };
+      }
+      batchIndex = endIndex;
+
+      if (batchIndex < totalFrames) {
+        if ("requestIdleCallback" in window) {
+          (window as Window).requestIdleCallback(loadNextBatch, { timeout: 300 });
+        } else {
+          setTimeout(loadNextBatch, 80);
+        }
+      }
+    };
+
+    // Trigger progressive background stream
+    const timer = setTimeout(loadNextBatch, 150);
+
     return () => {
       isCancelled = true;
+      clearTimeout(timer);
     };
   }, [totalFrames, getFrameUrl]);
 
@@ -72,7 +121,7 @@ export default function ScrollFramePlayer({
     [totalFrames]
   );
 
-  // Draw frame onto Canvas with high resolution and crisp centering
+  // Draw frame onto Canvas
   const drawCanvasFrame = useCallback(
     (frameIdx: number) => {
       const canvas = canvasRef.current;
@@ -103,7 +152,6 @@ export default function ScrollFramePlayer({
 
       ctx.clearRect(0, 0, rect.width, rect.height);
 
-      // Contain scaling to maintain original aspect ratio without distortion
       const imgAspect = img.width / img.height;
       const containerAspect = rect.width / rect.height;
 
@@ -126,8 +174,10 @@ export default function ScrollFramePlayer({
     [getNearestLoadedImage]
   );
 
-  // Continuous Video Auto-Play Loop (Plays continuously at 30 FPS)
+  // Continuous Video Auto-Play Loop (Only runs while isInView to conserve GPU/RAM)
   useEffect(() => {
+    if (!isInView) return;
+
     let animId: number;
     let lastTime = performance.now();
     const interval = 1000 / fps;
@@ -146,7 +196,7 @@ export default function ScrollFramePlayer({
     return () => {
       cancelAnimationFrame(animId);
     };
-  }, [totalFrames, fps, drawCanvasFrame]);
+  }, [isInView, totalFrames, fps, drawCanvasFrame]);
 
   // Handle Resize
   useEffect(() => {
@@ -162,7 +212,6 @@ export default function ScrollFramePlayer({
       ref={containerRef}
       className={`relative w-full h-full flex items-center justify-center pointer-events-none select-none ${className}`}
       style={{
-        // Ultra-deep feather mask: dissolves all rectangular borders, corners, and studio edges into 100% transparency
         WebkitMaskImage:
           "radial-gradient(ellipse 50% 48% at 50% 50%, black 20%, rgba(0,0,0,0.9) 42%, rgba(0,0,0,0.4) 64%, transparent 88%)",
         maskImage:
