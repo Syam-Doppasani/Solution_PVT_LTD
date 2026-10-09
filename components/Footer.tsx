@@ -54,7 +54,7 @@ export default function Footer() {
     <Footer7
       logo={{
         url: "#hero",
-        src: "/whitesea-logo.png",
+        src: "/favicon.png",
         alt: "WhiteSea Labs Logo",
         title: "WhiteSea Labs",
       }}
