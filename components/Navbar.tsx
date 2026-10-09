@@ -345,6 +345,7 @@ export default function Navbar() {
               alt="WhiteSea Labs Logo"
               width={56}
               height={40}
+              style={{ width: "auto", height: "auto" }}
               className={`object-contain transition-all duration-300 group-hover:scale-105 shrink-0 drop-shadow-xs ${
                 isSqueezed
                   ? "h-8 sm:h-8.5 md:h-9 w-auto max-w-[48px]"

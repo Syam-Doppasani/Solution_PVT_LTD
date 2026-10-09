@@ -1,268 +1,218 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import {
-  Workflow,
-  Target,
-  Scale,
-  ShieldCheck,
-  CheckCircle2,
-  XCircle,
   ArrowRight,
-  Sparkles,
+  ShieldCheck,
+  Workflow,
+  Rocket,
+  Code2,
+  Users,
+  CheckCircle2,
 } from "lucide-react";
+import { WorksWheel, type WorksWheelItem } from "@/components/ui/works-wheel";
+
+const WHY_US_WHEEL_ITEMS: WorksWheelItem[] = [
+  {
+    number: "01",
+    category: "Legal & IP Security",
+    title: "Who owns the final source code & IP?",
+    description:
+      "You own 100% of the source code, repository, patents, and intellectual property from day one. No vendor lock-in or hidden licensing fees.",
+    icon: ShieldCheck,
+    tags: ["100% IP Transfer", "Full Repo Access", "Zero Lock-In"],
+    href: "#inquiry",
+  },
+  {
+    number: "02",
+    category: "Discovery & Scoping",
+    title: "How do you scope projects without cost bloat?",
+    description:
+      "We begin with a comprehensive workflow audit and fixed milestone scoping to eliminate ambiguity and prevent surprise cost overruns.",
+    icon: Workflow,
+    tags: ["Workflow Audit", "Fixed Milestones", "Transparent Costs"],
+    href: "#inquiry",
+  },
+  {
+    number: "03",
+    category: "Iterative Delivery",
+    title: "How fast will I see a working build?",
+    description:
+      "You receive weekly clickable staging builds and interactive prototypes, giving you full visibility and continuous feedback as features are built.",
+    icon: Rocket,
+    tags: ["Weekly Staging", "Interactive Demos", "Rapid Feedback"],
+    href: "#inquiry",
+  },
+  {
+    number: "04",
+    category: "Tech Architecture",
+    title: "Can we choose or adapt our tech stack?",
+    description:
+      "We are tech-agnostic and select the exact high-performance stack (Next.js, Python, Cloud, AI) tailored to your business needs and scalability.",
+    icon: Code2,
+    tags: ["Tech Agnostic", "Modern Frameworks", "Cloud Native"],
+    href: "#inquiry",
+  },
+  {
+    number: "05",
+    category: "Senior Engineering",
+    title: "Who will actually engineer my product?",
+    description:
+      "You collaborate directly with senior full-stack engineers and architects. Zero junior handoffs or opaque account management layers.",
+    icon: Users,
+    tags: ["Senior Engineers", "Direct Access", "No Junior Handoffs"],
+    href: "#inquiry",
+  },
+  {
+    number: "06",
+    category: "Post-Launch Support",
+    title: "What support is provided post-deployment?",
+    description:
+      "We deliver 24/7 automated monitoring, cloud infrastructure scaling, and thorough team training for a seamless, hassle-free transition.",
+    icon: CheckCircle2,
+    tags: ["24/7 Monitoring", "Auto-Scaling", "Team Training"],
+    href: "#inquiry",
+  },
+];
 
 export default function WhyChooseUs() {
-  const principles = [
-    {
-      icon: Workflow,
-      number: "01",
-      badge: "Zero Fluff",
-      title: "Engineering First",
-      subtitle: "Deterministic architecture over quick-fix shortcuts.",
-      description:
-        "We don't assemble fragile hacks or bloat projects with trending buzzwords. Every database index, API schema, and component hierarchy is engineered with mathematical clarity.",
-      highlight: "Type-Safe & Audited",
-    },
-    {
-      icon: Target,
-      number: "02",
-      badge: "ROI Centric",
-      title: "Business Driven",
-      subtitle: "Directly mapped to commercial profitability & speed.",
-      description:
-        "Software is an investment, not a vanity project. We evaluate every technical choice against user retention, operational hours saved, and your business bottom line.",
-      highlight: "Quantified Outcomes",
-    },
-    {
-      icon: Scale,
-      number: "03",
-      badge: "High Throughput",
-      title: "Built to Scale",
-      subtitle: "Maintainable systems prepared for high concurrency.",
-      description:
-        "Modular microservices, strict TypeScript contracts, automated CI/CD, and structured documentation ensure your platform scales gracefully as transaction volumes multiply.",
-      highlight: "Zero Architectural Debt",
-    },
-    {
-      icon: ShieldCheck,
-      number: "04",
-      badge: "100% Owned",
-      title: "Transparent Delivery",
-      subtitle: "Direct engineering contact with zero vendor lock-in.",
-      description:
-        "No agency middlemen or disappearing developers. You get regular milestone demos, transparent Git commit logs, and 100% ownership of all source code, databases, and assets.",
-      highlight: "Full Source & IP Handoff",
-    },
-  ];
-
-  const comparison = [
-    {
-      factor: "Discovery & Problem Diagnosis",
-      genericAgency: "Pushes one-size-fits-all templates regardless of actual business friction.",
-      whiteSeaLabs: "Deep operational workflow audit first, diagnosing exact bottlenecks before choosing architecture.",
-    },
-    {
-      factor: "Technology Stack Selection",
-      genericAgency: "Whatever developer happens to be available or whatever framework is trending on social media.",
-      whiteSeaLabs: "Strictly technology-agnostic: optimal stack chosen purely for performance, security, and scalability.",
-    },
-    {
-      factor: "Code Quality & Documentation",
-      genericAgency: "Tangled spaghetti code, undocumented dependencies, and third-party plugin vulnerabilities.",
-      whiteSeaLabs: "Clean, type-safe TypeScript, automated unit/integration tests, and comprehensive OpenAPI specs.",
-    },
-    {
-      factor: "Intellectual Property & Licensing",
-      genericAgency: "Reserves proprietary modules, charges recurring monthly retainers, or locks you to their hosting.",
-      whiteSeaLabs: "100% full intellectual property ownership. Complete source code, schemas, and cloud accounts transferred to you.",
-    },
-    {
-      factor: "Post-Launch Performance",
-      genericAgency: "Hands off an unmonitored build and charges exorbitant fees for every minor emergency fix.",
-      whiteSeaLabs: "Telemetry monitoring, automated error capture, database query tuning, and proactive performance optimization.",
-    },
-  ];
-
   return (
     <section
       id="why-us"
-      aria-label="Why Work With Us"
-      className="relative w-full bg-[#F5F3EF] text-[#0A0A0C] pt-14 sm:pt-18 md:pt-24 pb-16 sm:pb-24 md:pb-28 border-b border-black/[0.06] overflow-hidden select-none"
+      aria-label="Why Choose Us"
+      className="relative w-full bg-[#F5F3EF] text-[#0A0A0C] scroll-mt-24 sm:scroll-mt-28 pt-16 sm:pt-20 md:pt-24 pb-16 sm:pb-20 md:pb-24 border-b border-black/[0.06] overflow-hidden select-none"
     >
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-12 sm:mb-16 md:mb-20">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/60 backdrop-blur-md border border-white/80 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.9),0_2px_8px_rgba(0,0,0,0.03)] text-neutral-800 text-[11px] sm:text-[11.5px] font-semibold tracking-wider uppercase mb-4">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
-            </span>
-            <span className="font-ui">WHY WORK WITH US</span>
-          </div>
+      {/* ── Background Layer: Subtle Warm Ambient Studio Lighting (Matching Hero) ── */}
+      <div
+        className="absolute top-[6%] left-[-6%] w-[520px] h-[520px] rounded-full bg-gradient-to-tr from-amber-100/20 via-orange-50/10 to-transparent blur-[140px] pointer-events-none z-0"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-[10%] right-[-6%] w-[520px] h-[520px] rounded-full bg-gradient-to-tl from-sky-100/15 via-indigo-50/10 to-transparent blur-[140px] pointer-events-none z-0"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-[18%] left-1/2 -translate-x-1/2 w-[650px] h-[360px] rounded-full bg-[#F5F3EF]/80 blur-[80px] pointer-events-none z-0"
+        aria-hidden="true"
+      />
 
-          <h2 className="font-brand text-3xl sm:text-4xl md:text-5xl lg:text-[48px] font-bold tracking-tight text-[#0A0A0C] leading-[1.08] mb-4">
-            We solve the problem before we{" "}
-            <span className="text-transparent bg-clip-text bg-[length:250%_auto] animate-intelligence-shimmer bg-gradient-to-r from-neutral-500 via-neutral-800 via-neutral-950 to-neutral-500">
-              build the technology.
+      <div className="relative w-full max-w-[1700px] 2xl:max-w-[1850px] mx-auto px-4 sm:px-6 lg:px-8 z-10">
+        {/* ================================================================= */}
+        {/* 1. SECTION HEADER: Title & Tagline On Top (Matching Hero Style)   */}
+        {/* ================================================================= */}
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 flex flex-col items-center text-center mb-10 sm:mb-14 z-20">
+          <h2 className="font-brand font-bold text-[38px] sm:text-[48px] md:text-[58px] lg:text-[64px] leading-[1.04] tracking-[-0.035em] text-[#0A0A0C]">
+            Why Choose{" "}
+            <span className="text-transparent bg-clip-text bg-[length:250%_auto] animate-intelligence-shimmer bg-gradient-to-r from-neutral-400 via-neutral-700 via-neutral-900 to-neutral-400">
+              Us
             </span>
           </h2>
-          <p className="font-ui text-sm sm:text-base md:text-lg text-neutral-600 leading-relaxed font-normal max-w-2xl">
-            Reliable software starts with deep business empathy. We combine product thinking, systems engineering, clean design, and automation to build digital solutions that thrive long after launch day.
+
+          <p className="mt-3 sm:mt-4 text-[15px] sm:text-[16px] md:text-[17px] leading-[1.58] text-neutral-600 font-normal font-ui max-w-[620px] mx-auto text-balance">
+            From 100% IP ownership and direct senior engineer collaboration to weekly clickable builds — we engineer technology around the way your business actually works.
           </p>
+
+          {/* CTA Action Button */}
+          <div className="mt-5 sm:mt-6 flex items-center justify-center">
+            <a
+              href="#inquiry"
+              id="whyus-cta-primary"
+              className="group relative inline-flex items-center justify-center gap-2 h-11 sm:h-12 px-6 sm:px-7 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] border border-white/20 text-white font-medium text-[14px] sm:text-[15px] tracking-[-0.01em] shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.4),0_10px_20px_-4px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_16px_28px_-4px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
+            >
+              <span>Get Started</span>
+              <ArrowRight
+                className="w-4 h-4 text-white ml-0.5 transition-transform duration-200 group-hover:translate-x-1"
+                aria-hidden="true"
+              />
+            </a>
+          </div>
         </div>
 
-        {/* 4 Core Principles (Pure Water Glassmorphism · Matching Services) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 lg:gap-6 mb-16 sm:mb-20">
-          {principles.map((p, idx) => {
-            const IconComponent = p.icon;
-            return (
+        {/* ================================================================= */}
+        {/* 2. TWO-COLUMN LAYOUT: WebM Video (Positioned right next to wheel) */}
+        {/* ================================================================= */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 sm:gap-4 lg:gap-6 items-center">
+          {/* ── LEFT COLUMN: Upward-shifted WebM Video (Standing On Glossy Glass Studio Table) ── */}
+          <div className="lg:col-span-5 flex items-center justify-center lg:justify-start lg:ml-20 xl:ml-32 -mt-10 sm:-mt-16 lg:-mt-28 xl:-mt-36 z-10 relative">
+            <div className="relative w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[415px] xl:max-w-[450px] flex flex-col items-center select-none">
+              {/* Primary Video Container with Organic Bottom Melt */}
               <div
-                key={idx}
-                className="group relative flex flex-col justify-between rounded-2xl sm:rounded-3xl p-5 sm:p-6 md:p-7 transition-all duration-300 overflow-hidden select-none hover:-translate-y-1 sm:hover:-translate-y-2 bg-white/[0.42] hover:bg-white/[0.65] backdrop-blur-2xl backdrop-saturate-[180%] border border-white/80 hover:border-white shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(255,255,255,0.3),inset_1.5px_0_2px_rgba(255,255,255,0.5),0_6px_20px_-4px_rgba(15,23,42,0.05)] sm:shadow-[inset_0_2px_3px_rgba(255,255,255,0.95),inset_0_-2px_3px_rgba(255,255,255,0.3),inset_2px_0_3px_rgba(255,255,255,0.5),0_10px_30px_-6px_rgba(15,23,42,0.05),0_2px_8px_-2px_rgba(15,23,42,0.03)] hover:shadow-[inset_0_2px_3px_rgba(255,255,255,1),inset_0_-2px_3px_rgba(255,255,255,0.4),inset_2px_0_3px_rgba(255,255,255,0.6),0_14px_30px_-6px_rgba(15,23,42,0.08)] sm:hover:shadow-[inset_0_2.5px_4px_rgba(255,255,255,1),inset_0_-2px_4px_rgba(255,255,255,0.4),inset_2px_0_4px_rgba(255,255,255,0.6),0_22px_44px_-10px_rgba(15,23,42,0.08),0_6px_16px_-4px_rgba(15,23,42,0.04)]"
+                className="relative w-full flex items-center justify-center pointer-events-none select-none z-10"
+                style={{
+                  // Multi-stage organic feather: top shoulders blend gently, bottom waist melts down (72% -> 98%), eliminating all hard cuts
+                  WebkitMaskImage:
+                    "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 3%, rgba(0,0,0,0.85) 10%, black 20%, black 72%, rgba(0,0,0,0.4) 88%, transparent 98%), linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 3%, rgba(0,0,0,0.55) 8%, rgba(0,0,0,0.82) 15%, black 22%, black 78%, rgba(0,0,0,0.82) 85%, rgba(0,0,0,0.55) 92%, rgba(0,0,0,0.25) 97%, transparent 100%)",
+                  WebkitMaskComposite: "source-in",
+                  maskImage:
+                    "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 3%, rgba(0,0,0,0.85) 10%, black 20%, black 72%, rgba(0,0,0,0.4) 88%, transparent 98%), linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 3%, rgba(0,0,0,0.55) 8%, rgba(0,0,0,0.82) 15%, black 22%, black 78%, rgba(0,0,0,0.82) 85%, rgba(0,0,0,0.55) 92%, rgba(0,0,0,0.25) 97%, transparent 100%)",
+                  maskComposite: "intersect",
+                }}
               >
-                {/* Diagonal Water Glass Gloss Sheen */}
-                <div
-                  className="absolute inset-0 bg-gradient-to-br from-white/60 via-white/15 to-transparent pointer-events-none rounded-2xl sm:rounded-3xl"
-                  aria-hidden="true"
+                <video
+                  src="/WhyUs_section.webm"
+                  autoPlay
+                  muted
+                  playsInline
+                  loop
+                  aria-label="Why Choose Us visual animation"
+                  className="w-full h-auto object-contain pointer-events-none select-none"
+                  style={{
+                    mixBlendMode: "multiply",
+                  }}
                 />
+              </div>
 
-                {/* Top Specular Water Glint */}
-                <div
-                  className="absolute top-0 inset-x-6 sm:inset-x-8 h-[1px] sm:h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none"
-                  aria-hidden="true"
-                />
+              {/* ── Realistic Studio Floor Grounding & Contact Shadow Platform ── */}
+              <div className="relative w-full -mt-10 sm:-mt-12 z-20 pointer-events-none select-none flex flex-col items-center">
+                {/* Soft Warm Studio Spotlight Pool */}
+                <div className="w-[82%] h-8 sm:h-10 rounded-[100%] bg-gradient-to-r from-amber-200/20 via-orange-100/30 to-amber-200/20 blur-xl pointer-events-none" />
 
-                <div className="relative z-10 flex flex-col h-full justify-between">
-                  <div>
-                    {/* Top: Icon Bubble & Number Pill */}
-                    <div className="flex items-center justify-between mb-4 sm:mb-5">
-                      <div className="w-10 h-10 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-xl sm:rounded-2xl bg-white/60 group-hover:bg-white/85 backdrop-blur-xl border border-white/90 shadow-[inset_0_1px_1.5px_rgba(255,255,255,1),0_2px_6px_rgba(0,0,0,0.03)] sm:shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),0_4px_12px_rgba(0,0,0,0.04)] flex items-center justify-center text-[#0A0A0C] group-hover:scale-105 transition-all duration-300">
-                        <IconComponent className="w-4 h-4 sm:w-5 sm:h-5 text-[#0A0A0C] transition-transform duration-300 group-hover:scale-110" />
-                      </div>
+                {/* Deep Ground Contact Elliptical Shadow */}
+                <div className="w-[80%] h-6 sm:h-7 rounded-[100%] bg-gradient-to-r from-transparent via-neutral-900/25 to-transparent blur-md transform scale-y-[0.32] -mt-7 sm:-mt-8 pointer-events-none" />
 
-                      <div className="flex items-center gap-1.5 sm:gap-2">
-                        <span className="font-ui text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider px-2 sm:px-2.5 py-0.5 rounded-full bg-white/50 backdrop-blur-md text-neutral-600 border border-white/70 shadow-[inset_0_0.8px_1px_rgba(255,255,255,0.7)]">
-                          {p.badge}
-                        </span>
-                        <div className="inline-flex items-center px-2 py-0.5 sm:px-2.5 sm:py-0.5 rounded-full bg-white/50 backdrop-blur-md border border-white/70 shadow-[inset_0_0.8px_1px_rgba(255,255,255,0.8)]">
-                          <span className="font-mono text-[9px] sm:text-[11px] font-bold text-neutral-800 tracking-wider">
-                            {p.number}
-                          </span>
-                        </div>
-                      </div>
-                    </div>
+                {/* Subtle Studio Floor Specular Line */}
+                <div className="w-[72%] h-[1px] bg-gradient-to-r from-transparent via-black/15 to-transparent -mt-2 pointer-events-none" />
+              </div>
 
-                    {/* Title & Subtitle */}
-                    <h3 className="font-brand text-lg sm:text-xl md:text-[21px] font-bold text-[#0A0A0C] tracking-tight group-hover:text-black transition-colors mb-1 sm:mb-1.5">
-                      {p.title}
-                    </h3>
-                    <p className="font-ui text-[11px] sm:text-xs font-semibold text-neutral-700 mb-2 sm:mb-3">
-                      {p.subtitle}
-                    </p>
-
-                    <p className="font-ui text-xs sm:text-[13px] md:text-[13.5px] text-neutral-600 leading-relaxed font-normal mb-5 sm:mb-6">
-                      {p.description}
-                    </p>
-                  </div>
-
-                  {/* Bottom Highlight Chip */}
-                  <div className="pt-3.5 border-t border-black/[0.05] flex items-center justify-between">
-                    <span className="inline-flex items-center gap-1.5 text-[10px] sm:text-[11px] font-ui font-medium text-neutral-800 bg-white/55 backdrop-blur-md border border-white/70 px-2.5 py-1 rounded-lg shadow-[inset_0_0.8px_1px_rgba(255,255,255,0.7)]">
-                      <Sparkles className="w-3 h-3 text-amber-600" />
-                      {p.highlight}
-                    </span>
-                    <span className="font-mono text-[10px] sm:text-[11px] text-neutral-400">
-                      Standard
-                    </span>
-                  </div>
+              {/* ── Polished Floor Mirror Surface Reflection ── */}
+              <div
+                className="absolute top-[82%] left-0 right-0 w-full flex items-center justify-center pointer-events-none select-none opacity-35 origin-top transform scale-y-[-1] overflow-hidden z-0"
+                style={{
+                  WebkitMaskImage:
+                    "linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 25%, transparent 70%)",
+                  maskImage:
+                    "linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 25%, transparent 70%)",
+                }}
+                aria-hidden="true"
+              >
+                <div className="w-full max-w-[320px] sm:max-w-[380px] lg:max-w-[415px] xl:max-w-[450px]">
+                  <video
+                    src="/WhyUs_section.webm"
+                    autoPlay
+                    muted
+                    playsInline
+                    loop
+                    tabIndex={-1}
+                    aria-hidden="true"
+                    className="w-full h-auto object-contain blur-[1px]"
+                    style={{
+                      mixBlendMode: "multiply",
+                    }}
+                  />
                 </div>
               </div>
-            );
-          })}
-        </div>
-
-        {/* Contrast Matrix Table Card (Pure Water Glassmorphism) */}
-        <div className="relative rounded-2xl sm:rounded-3xl p-6 sm:p-8 md:p-10 overflow-hidden bg-white/[0.42] backdrop-blur-2xl backdrop-saturate-[180%] border border-white/80 shadow-[inset_0_2px_3px_rgba(255,255,255,0.95),inset_0_-2px_3px_rgba(255,255,255,0.3),inset_2px_0_3px_rgba(255,255,255,0.5),0_12px_36px_-6px_rgba(15,23,42,0.05),0_2px_8px_-2px_rgba(15,23,42,0.03)]">
-          {/* Diagonal Water Glass Gloss Sheen */}
-          <div
-            className="absolute inset-0 bg-gradient-to-br from-white/60 via-white/15 to-transparent pointer-events-none rounded-2xl sm:rounded-3xl"
-            aria-hidden="true"
-          />
-
-          {/* Top Specular Water Glint */}
-          <div
-            className="absolute top-0 inset-x-8 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none"
-            aria-hidden="true"
-          />
-
-          <div className="relative z-10">
-            <div className="max-w-2xl mb-6 sm:mb-8">
-              <span className="font-ui text-xs font-mono font-bold uppercase tracking-wider text-amber-600 block mb-1.5">
-                THE DIFFERENCE IN EXECUTION
-              </span>
-              <h3 className="font-brand text-2xl sm:text-3xl font-bold text-[#0A0A0C] tracking-tight">
-                Generic Agency vs WhiteSea Labs
-              </h3>
-              <p className="font-ui text-sm sm:text-base text-neutral-600 mt-2 font-normal">
-                Why high-velocity startups and established businesses trust us with mission-critical digital systems.
-              </p>
             </div>
+          </div>
 
-            <div className="overflow-x-auto -mx-2 sm:mx-0">
-              <table className="w-full text-left border-collapse min-w-[620px]">
-                <thead>
-                  <tr className="border-b border-black/[0.08] text-[11px] sm:text-[11.5px] font-bold text-neutral-500 uppercase tracking-wider">
-                    <th className="pb-3.5 pr-6 font-mono">Dimension</th>
-                    <th className="pb-3.5 px-6 font-mono text-neutral-500">Typical Agency / Freelancer</th>
-                    <th className="pb-3.5 pl-6 font-mono text-[#0A0A0C] bg-white/60 backdrop-blur-md rounded-t-xl border border-white/80 shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.9)]">
-                      WhiteSea Labs Standard
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-black/[0.05] text-xs sm:text-sm font-ui">
-                  {comparison.map((row, idx) => (
-                    <tr key={idx} className="hover:bg-white/40 transition-colors">
-                      <td className="py-4 pr-6 font-semibold text-[#0A0A0C] align-top">
-                        {row.factor}
-                      </td>
-                      <td className="py-4 px-6 text-neutral-600 align-top font-normal">
-                        <div className="flex items-start gap-2.5">
-                          <XCircle className="w-4 h-4 text-rose-500 shrink-0 mt-0.5" />
-                          <span className="leading-relaxed">{row.genericAgency}</span>
-                        </div>
-                      </td>
-                      <td className="py-4 pl-6 text-neutral-950 font-medium align-top bg-white/50 backdrop-blur-sm rounded-lg border border-white/70">
-                        <div className="flex items-start gap-2.5">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
-                          <span className="leading-relaxed">{row.whiteSeaLabs}</span>
-                        </div>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Bottom Table Action Bar */}
-            <div className="mt-8 pt-6 border-t border-black/[0.06] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-white/50 backdrop-blur-md border border-white/70 shadow-[inset_0_0.8px_1px_rgba(255,255,255,0.8)]">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span className="font-ui text-xs text-neutral-700 font-medium">
-                  Active Discovery Calls Available This Week
-                </span>
-              </div>
-              <a
-                href="#inquiry"
-                className="group inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] border border-white/20 text-white text-xs sm:text-[13px] font-semibold shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.3),0_4px_10px_rgba(0,0,0,0.2)] hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
-              >
-                <span>Schedule Engineering Discovery</span>
-                <ArrowRight className="w-3.5 h-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
-              </a>
-            </div>
+          {/* ── RIGHT COLUMN: Interactive 3D WorksWheel Component (Seamlessly Positioned Next To Video) ── */}
+          <div className="lg:col-span-7 relative h-[580px] sm:h-[650px] md:h-[720px] lg:h-[760px] w-full lg:-ml-6 xl:-ml-10 z-20">
+            <WorksWheel
+              items={WHY_US_WHEEL_ITEMS}
+              label="Why Choose Us"
+              action="Explore"
+              className="bg-transparent h-full w-full"
+            />
           </div>
         </div>
       </div>

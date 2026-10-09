@@ -48,14 +48,13 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/whitesea-favicon.png" },
-      { url: "/whitesea-logo.png", sizes: "32x32", type: "image/png" },
-      { url: "/icon.png" },
-      { url: "/favicon.png" },
+      { url: "/whitesea-favicon.png", type: "image/png" },
+      { url: "/favicon.png", sizes: "32x32", type: "image/png" },
+      { url: "/icon.png", sizes: "512x512", type: "image/png" },
       { url: "/favicon.ico" },
     ],
     shortcut: "/whitesea-favicon.png",
-    apple: "/whitesea-logo.png",
+    apple: "/whitesea-favicon.png",
   },
   keywords: [
     "WhiteSea Labs",

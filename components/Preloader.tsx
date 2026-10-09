@@ -235,6 +235,7 @@ export default function Preloader() {
                 alt="WhiteSea Labs Logo"
                 width={80}
                 height={80}
+                style={{ width: "auto", height: "auto" }}
                 className="w-full h-full object-contain drop-shadow-md"
                 priority
                 unoptimized
