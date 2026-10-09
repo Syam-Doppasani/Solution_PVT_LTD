@@ -200,18 +200,22 @@ export function WorksWheel({
   }, [to, count]);
 
   React.useEffect(() => {
-    const el = stageRef.current;
+    // Attach listener to entire section container so scrolling anywhere over Why Choose Us pins page until cards complete
+    const el = stageRef.current?.closest("section") || stageRef.current;
     if (!el) return;
+
     const onWheel = (event: WheelEvent) => {
-      userInteractedAt.current = Date.now();
       const isDown = event.deltaY > 0;
       const isUp = event.deltaY < 0;
-      const currentCard = Math.round(target.current);
 
-      // Intercept downward scroll if cards can turn forward (currentCard < count)
-      // Intercept upward scroll if cards can turn backward (currentCard > 1)
-      if ((isDown && currentCard < count) || (isUp && currentCard > 1)) {
+      // Ensure cards complete full 1 -> count cycle on downward scroll
+      // and full count -> 1 cycle on upward scroll before allowing page scroll to release
+      const canScrollDown = target.current < count - 0.05;
+      const canScrollUp = target.current > 1.05;
+
+      if ((isDown && canScrollDown) || (isUp && canScrollUp)) {
         event.preventDefault();
+        userInteractedAt.current = Date.now();
         const next = target.current + event.deltaY / WHEEL_UNITS;
         to(next);
         window.clearTimeout(settling.current);
@@ -220,9 +224,10 @@ export function WorksWheel({
           SETTLE,
         );
       }
-      // When at Card 1 (scrolling up) or Card count (scrolling down), wheel does not intercept,
-      // allowing seamless page navigation in both directions!
+      // When at Card count (on scroll down) or Card 1 (on scroll up), wheel does not intercept,
+      // allowing seamless page navigation to next or previous section!
     };
+
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => {
       el.removeEventListener("wheel", onWheel);
