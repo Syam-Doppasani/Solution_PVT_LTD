@@ -306,6 +306,7 @@ export default function ServicesSection() {
                 loop
                 muted
                 playsInline
+                preload="metadata"
                 className="w-full h-full object-cover pointer-events-none"
                 style={{
                   mixBlendMode: "multiply",
@@ -425,6 +426,7 @@ export default function ServicesSection() {
                 loop
                 muted
                 playsInline
+                preload="metadata"
                 className="w-full h-full object-cover"
                 style={{
                   mixBlendMode: "multiply",

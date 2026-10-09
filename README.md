@@ -1,4 +1,4 @@
-# Titans Lab
+# WhiteSealabs.com
 
 > **We build digital products that help businesses work, grow, and compete.**
 
