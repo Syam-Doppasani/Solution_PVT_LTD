@@ -1,6 +1,6 @@
 # WhiteSealabs.com
 
-> **We build digital products that help businesses work, grow, and compete.**
+> **We build digital products that help businesses work, grow, and compete. Solution Pvt. Ltd.**
 
 A modern technology service company focused on designing, developing, deploying, and maintaining custom digital solutions for businesses.
 
