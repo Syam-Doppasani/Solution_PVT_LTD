@@ -11,26 +11,27 @@ export default function Footer() {
     {
       title: "Services",
       links: [
-        { name: "Web Application Development", href: "#services" },
-        { name: "Mobile App Development", href: "#services" },
-        { name: "AI & Workflow Automation", href: "#services" },
-        { name: "Cloud Architecture & DevOps", href: "#services" },
+        { name: "Web Application Development", href: "/#services" },
+        { name: "Mobile App Development", href: "/#services" },
+        { name: "AI & Workflow Automation", href: "/#services" },
+        { name: "Cloud Architecture & DevOps", href: "/#services" },
       ],
     },
     {
-      title: "Company",
+      title: "Company & Work",
       links: [
-        { name: "Why Choose Us", href: "#why-us" },
-        { name: "How We Work", href: "#process" },
-        { name: "Who We Serve", href: "#who-we-serve" },
-        { name: "Tech Stack", href: "#tech-stack" },
+        { name: "Why Choose Us", href: "/#why-us" },
+        { name: "Our Work & Case Studies", href: "/our-work" },
+        { name: "How We Work", href: "/#process" },
+        { name: "Who We Serve", href: "/#who-we-serve" },
+        { name: "Tech Stack", href: "/#tech-stack" },
       ],
     },
     {
       title: "Resources & Legal",
       links: [
-        { name: "Project Inquiry", href: "#inquiry" },
-        { name: "100% IP Security", href: "#why-us" },
+        { name: "Project Inquiry", href: "/#inquiry" },
+        { name: "100% IP Security", href: "/#why-us" },
         { name: "Terms of Service", href: "#" },
         { name: "Privacy Policy", href: "#" },
       ],
@@ -47,13 +48,13 @@ export default function Footer() {
   const legalLinks = [
     { name: "Terms & Conditions", href: "#" },
     { name: "Privacy Policy", href: "#" },
-    { name: "Security & IP Transfer", href: "#why-us" },
+    { name: "Security & IP Transfer", href: "/#why-us" },
   ];
 
   return (
     <Footer7
       logo={{
-        url: "#hero",
+        url: "/",
         src: "/favicon.png",
         alt: "WhiteSea Labs Logo",
         title: "WhiteSea Labs",

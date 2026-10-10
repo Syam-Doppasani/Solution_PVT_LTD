@@ -7,15 +7,12 @@ import {
   ArrowRight,
   Menu,
   X,
-  Globe,
   Smartphone,
   Layers,
   Cpu,
   Workflow,
   Bot,
   Compass,
-  Server,
-  Scale,
   FileText,
   Target,
   Sparkles,
@@ -23,7 +20,6 @@ import {
   Rocket,
   Activity,
   CalendarCheck,
-  CheckCircle2,
   Code2,
   Cloud,
   Palette,
@@ -55,7 +51,7 @@ export default function Navbar() {
       footer: {
         label: "View All 10 Services",
         description: "Explore all architecture capabilities on page",
-        href: "#services",
+        href: "/#services",
       },
       subMenus: [
         {
@@ -65,31 +61,31 @@ export default function Navbar() {
               label: "Software Development",
               description: "High-performance web apps & scalable cloud platforms",
               icon: Code2,
-              href: "#service-01",
+              href: "/#service-01",
             },
             {
               label: "AI & Automation",
               description: "Autonomous agents, LLM pipelines & smart workflows",
               icon: Bot,
-              href: "#service-02",
+              href: "/#service-02",
             },
             {
               label: "Business Solutions",
               description: "Custom ERP/CRM systems, internal tools & data hubs",
               icon: Database,
-              href: "#service-03",
+              href: "/#service-03",
             },
             {
               label: "Digital Products",
               description: "Rapid MVPs, prototypes & scalable SaaS architectures",
               icon: Rocket,
-              href: "#service-04",
+              href: "/#service-04",
             },
             {
               label: "Cloud & DevOps",
               description: "CI/CD pipelines, Kubernetes & high-availability infra",
               icon: Cloud,
-              href: "#service-05",
+              href: "/#service-05",
             },
           ],
         },
@@ -100,31 +96,31 @@ export default function Navbar() {
               label: "Mobile App Engineering",
               description: "Fluid iOS & Android apps with offline-first sync",
               icon: Smartphone,
-              href: "#service-06",
+              href: "/#service-06",
             },
             {
               label: "UI/UX & Product Design",
               description: "Interactive prototypes, design systems & polished UX",
               icon: Palette,
-              href: "#service-07",
+              href: "/#service-07",
             },
             {
               label: "Data Engineering",
               description: "ETL data pipelines, warehousing & executive BI dashboards",
               icon: BarChart3,
-              href: "#service-08",
+              href: "/#service-08",
             },
             {
               label: "Cybersecurity & Auditing",
               description: "Vulnerability audits, SOC2 readiness & zero-trust security",
               icon: ShieldCheck,
-              href: "#service-09",
+              href: "/#service-09",
             },
             {
               label: "API & System Integration",
               description: "REST/GraphQL APIs, webhook hubs & data synchronization",
               icon: Workflow,
-              href: "#service-10",
+              href: "/#service-10",
             },
           ],
         },
@@ -133,33 +129,55 @@ export default function Navbar() {
     {
       id: 2,
       label: "Why Us",
+      footer: {
+        label: "Explore Why Choose Us",
+        description: "100% IP ownership, senior engineers & zero vendor lock-in",
+        href: "/#why-us",
+      },
       subMenus: [
         {
           title: "Core Principles",
           items: [
             {
-              label: "Engineering First",
-              description: "Type-safe mathematical precision over fragile shortcuts",
-              icon: Target,
-              href: "#why-us",
+              label: "100% IP & Code Ownership",
+              description: "Complete source code, repository & patent handoff",
+              icon: ShieldCheck,
+              href: "/#why-us",
             },
             {
-              label: "Business Driven",
-              description: "Quantified commercial ROI & speed over vanity code",
+              label: "Senior Engineers Only",
+              description: "Direct collaboration with senior architects, zero junior handoffs",
+              icon: Target,
+              href: "/#why-us",
+            },
+            {
+              label: "Fixed Milestone Scoping",
+              description: "Predictable budgets with zero surprise cost overruns",
+              icon: Workflow,
+              href: "/#why-us",
+            },
+            {
+              label: "Weekly Staging Builds",
+              description: "Continuous visibility with live interactive prototypes",
+              icon: Rocket,
+              href: "/#why-us",
+            },
+          ],
+        },
+        {
+          title: "Engineering Excellence",
+          items: [
+            {
+              label: "Business Driven ROI",
+              description: "Quantified commercial impact and speed over vanity code",
               icon: Sparkles,
-              href: "#why-us",
+              href: "/#why-us",
             },
             {
               label: "Built to Scale",
               description: "Maintainable TypeScript microservices for high throughput",
               icon: Layers,
-              href: "#why-us",
-            },
-            {
-              label: "100% Owned IP",
-              description: "Complete source code, database & cloud account handoff",
-              icon: ShieldCheck,
-              href: "#why-us",
+              href: "/#why-us",
             },
           ],
         },
@@ -167,51 +185,56 @@ export default function Navbar() {
     },
     {
       id: 3,
-      label: "Solutions",
+      label: "Our Work",
+      footer: {
+        label: "View All Case Studies",
+        description: "Explore our complete portfolio of engineered systems",
+        href: "/our-work",
+      },
       subMenus: [
         {
-          title: "Operational Friction Solved",
+          title: "Flagship Case Studies",
           items: [
             {
-              label: "Manual Data Entry",
-              description: "Eliminate 15+ hours/wk of human spreadsheet overhead",
+              label: "TransLogix Logistics Portal",
+              description: "Saved 22 hrs/wk per operator, 97% fewer billing errors",
               icon: Workflow,
-              href: "#problem-solution",
+              href: "/our-work#logistics-portal",
             },
             {
-              label: "Slow Invoicing & Audits",
-              description: "Turn 7-day backlog into 45-second verified approval",
-              icon: FileText,
-              href: "#problem-solution",
+              label: "Veritas Medical AI Engine",
+              description: "8-day backlog reduced to under 4 minutes",
+              icon: Bot,
+              href: "/our-work#ai-doc-engine",
             },
             {
-              label: "Commercial SaaS Bloat",
-              description: "Save $18k/yr in per-seat fees with custom-fit software",
-              icon: Scale,
-              href: "#problem-solution",
+              label: "AuraStudio Franchise SaaS",
+              description: "Multi-tenant booking & IoT access, $38.4k license savings",
+              icon: CalendarCheck,
+              href: "/our-work#saas-booking",
             },
             {
-              label: "Repetitive Browser Research",
-              description: "Cut registry verification from 20 mins to 30 seconds",
-              icon: Search,
-              href: "#problem-solution",
+              label: "Commercial Real Estate Tool",
+              description: "In-browser deal due diligence with instant municipal sync",
+              icon: Compass,
+              href: "/our-work#browser-tool",
             },
           ],
         },
         {
-          title: "Engineered Outcomes",
+          title: "Portfolio Categories",
           items: [
             {
-              label: "Deterministic Accuracy",
-              description: "ACID transactions & schema validation on every event",
-              icon: CheckCircle2,
-              href: "#problem-solution",
+              label: "Workflow Automation",
+              description: "Webhook pipelines & dispatch reconciliation engines",
+              icon: Workflow,
+              href: "/our-work",
             },
             {
-              label: "100% Enterprise Security",
-              description: "Mutual NDA, SOC2 standards & zero data sharing",
-              icon: ShieldCheck,
-              href: "#problem-solution",
+              label: "AI & Document Engines",
+              description: "HIPAA-compliant document parsing & LLM data extraction",
+              icon: Bot,
+              href: "/our-work",
             },
           ],
         },
@@ -220,6 +243,11 @@ export default function Navbar() {
     {
       id: 4,
       label: "Process",
+      footer: {
+        label: "View 6-Phase Engineering Roadmap",
+        description: "From discovery to launch and telemetry tuning",
+        href: "/#process",
+      },
       subMenus: [
         {
           title: "Engineering Roadmap",
@@ -228,19 +256,19 @@ export default function Navbar() {
               label: "Phase 01: Discover",
               description: "Deep operational audit, workflow breakdown & constraints",
               icon: Search,
-              href: "#process",
+              href: "/#process",
             },
             {
               label: "Phase 02: Plan",
               description: "Architecture blueprints, database schema & milestones",
               icon: FileText,
-              href: "#process",
+              href: "/#process",
             },
             {
               label: "Phase 03: Design",
               description: "Figma interactive clickable prototype & design tokens",
               icon: Layers,
-              href: "#process",
+              href: "/#process",
             },
           ],
         },
@@ -251,19 +279,19 @@ export default function Navbar() {
               label: "Phase 04: Build",
               description: "Modular full-stack TypeScript & automated test suites",
               icon: Cpu,
-              href: "#process",
+              href: "/#process",
             },
             {
               label: "Phase 05: Launch",
               description: "Load testing, CI/CD pipeline & zero-downtime cutover",
               icon: Rocket,
-              href: "#process",
+              href: "/#process",
             },
             {
               label: "Phase 06: Improve",
               description: "Real-time error telemetry & query performance tuning",
               icon: Activity,
-              href: "#process",
+              href: "/#process",
             },
           ],
         },
@@ -271,43 +299,8 @@ export default function Navbar() {
     },
     {
       id: 5,
-      label: "Work",
-      subMenus: [
-        {
-          title: "Flagship Case Studies",
-          items: [
-            {
-              label: "TransLogix Logistics Portal",
-              description: "Saved 22 hrs/wk per operator, 97% fewer billing errors",
-              icon: Workflow,
-              href: "#work",
-            },
-            {
-              label: "Veritas Medical AI Engine",
-              description: "8-day backlog reduced to 4 minutes with 99.6% accuracy",
-              icon: Bot,
-              href: "#work",
-            },
-            {
-              label: "AuraStudio Franchise SaaS",
-              description: "Multi-tenant booking & IoT access, $38.4k license savings",
-              icon: CalendarCheck,
-              href: "#work",
-            },
-            {
-              label: "Commercial Real Estate Tool",
-              description: "In-browser 90s deal due diligence with instant municipal sync",
-              icon: Compass,
-              href: "#work",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 6,
       label: "Inquiry",
-      link: "#inquiry",
+      link: "/#inquiry",
     },
   ];
 
@@ -336,7 +329,7 @@ export default function Navbar() {
         >
           {/* Brand Logo - WhiteSea Labs */}
           <a
-            href="#hero"
+            href="/"
             className="flex items-center gap-2 sm:gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-black rounded-full shrink-0 pl-1"
             aria-label="WhiteSea Labs Home"
           >
@@ -377,7 +370,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 pr-1">
             {/* Circular Search Button */}
             <a
-              href="#problem-solution"
+              href="/#problem-solution"
               aria-label="Search solutions"
               className={`hidden sm:flex rounded-full bg-neutral-100/90 hover:bg-neutral-200/80 items-center justify-center text-neutral-700 hover:text-black transition-all hover:scale-105 cursor-pointer ${
                 isSqueezed ? "w-8.5 h-8.5 sm:w-9 sm:h-9" : "w-9 h-9 sm:w-10 sm:h-10"
@@ -388,7 +381,7 @@ export default function Navbar() {
 
             {/* Get Started Pill Button */}
             <a
-              href="#inquiry"
+              href="/#inquiry"
               className={`group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] border border-white/20 text-white font-medium tracking-[-0.01em] shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.35),0_4px_12px_-2px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_8px_18px_-2px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 cursor-pointer ${
                 isSqueezed
                   ? "px-3.5 sm:px-4 py-1.5 sm:py-2 text-[12px] sm:text-[12.5px]"
@@ -422,9 +415,13 @@ export default function Navbar() {
                   {item.subMenus ? (
                     <div className="py-1">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600 block">
+                        <a
+                          href={item.footer?.href || "#"}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600 hover:text-black block"
+                        >
                           {item.label}
-                        </span>
+                        </a>
                         {item.footer && (
                           <a
                             href={item.footer.href}
@@ -471,7 +468,7 @@ export default function Navbar() {
 
               <div className="pt-3">
                 <a
-                  href="#inquiry"
+                  href="/#inquiry"
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center justify-center gap-2 w-full py-3 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] text-white text-[14px] font-medium shadow-md"
                 >
