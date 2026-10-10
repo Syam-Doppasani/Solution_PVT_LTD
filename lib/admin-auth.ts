@@ -1,66 +1,138 @@
 "use client";
 
-const AUTH_KEY = "whitesea_admin_session";
-const BIOMETRIC_CREDENTIAL_KEY = "whitesea_admin_webauthn_cred";
-const ADMIN_CONFIG_KEY = "whitesea_admin_credentials";
+export interface BiometricCredential {
+  id: string;
+  rawId: number[];
+  deviceName: string;
+  registeredAt: string;
+}
 
-export interface AdminCredentials {
+export interface AdminUser {
+  id: string;
   username: string;
-  passwordHash: string; // Plain/simple comparison for client admin auth
+  fullName: string;
+  email: string;
+  passwordHash: string;
+  role: "Super Admin" | "CRM Admin" | "Sales Manager";
+  createdAt: string;
+  biometrics: BiometricCredential[];
 }
 
-const DEFAULT_ADMIN: AdminCredentials = {
-  username: "admin",
-  passwordHash: "admin123", // Default credentials: admin / admin123
-};
+const AUTH_SESSION_KEY = "whitesea_admin_current_session";
+const ADMIN_USERS_LIST_KEY = "whitesea_admin_users_list";
 
-// Check if user is currently logged in
-export function isAuthenticated(): boolean {
-  if (typeof window === "undefined") return false;
+const INITIAL_ADMINS: AdminUser[] = [
+  {
+    id: "admin_101",
+    username: "admin",
+    fullName: "Primary Super Admin",
+    email: "admin@whitesealabs.com",
+    passwordHash: "admin123",
+    role: "Super Admin",
+    createdAt: "2026-10-10",
+    biometrics: [],
+  },
+  {
+    id: "admin_102",
+    username: "sarah",
+    fullName: "Sarah Jenkins",
+    email: "sarah@whitesealabs.com",
+    passwordHash: "sarah2026",
+    role: "CRM Admin",
+    createdAt: "2026-10-10",
+    biometrics: [],
+  },
+];
+
+export function getAdminUsers(): AdminUser[] {
+  if (typeof window === "undefined") return INITIAL_ADMINS;
   try {
-    const session = localStorage.getItem(AUTH_KEY);
-    return session === "authenticated";
+    const raw = localStorage.getItem(ADMIN_USERS_LIST_KEY);
+    if (!raw) {
+      localStorage.setItem(ADMIN_USERS_LIST_KEY, JSON.stringify(INITIAL_ADMINS));
+      return INITIAL_ADMINS;
+    }
+    return JSON.parse(raw);
   } catch {
-    return false;
+    return INITIAL_ADMINS;
   }
 }
 
-// Log in with Username and Password
-export function loginWithPassword(user: string, pass: string): boolean {
-  if (typeof window === "undefined") return false;
-  
-  const savedConfigRaw = localStorage.getItem(ADMIN_CONFIG_KEY);
-  const currentConfig: AdminCredentials = savedConfigRaw
-    ? JSON.parse(savedConfigRaw)
-    : DEFAULT_ADMIN;
-
-  if (
-    user.trim().toLowerCase() === currentConfig.username.toLowerCase() &&
-    pass === currentConfig.passwordHash
-  ) {
-    localStorage.setItem(AUTH_KEY, "authenticated");
-    return true;
+export function getCurrentAdmin(): AdminUser | null {
+  if (typeof window === "undefined") return null;
+  try {
+    const currentId = localStorage.getItem(AUTH_SESSION_KEY);
+    if (!currentId) return null;
+    const users = getAdminUsers();
+    return users.find((u) => u.id === currentId) || null;
+  } catch {
+    return null;
   }
-  return false;
 }
 
-// Log out admin
+export function isAuthenticated(): boolean {
+  return getCurrentAdmin() !== null;
+}
+
+export function loginWithPassword(
+  user: string,
+  pass: string
+): { success: boolean; admin?: AdminUser; error?: string } {
+  if (typeof window === "undefined") return { success: false, error: "Browser required" };
+  const users = getAdminUsers();
+  const found = users.find(
+    (u) => u.username.toLowerCase() === user.trim().toLowerCase() && u.passwordHash === pass
+  );
+
+  if (found) {
+    localStorage.setItem(AUTH_SESSION_KEY, found.id);
+    return { success: true, admin: found };
+  }
+  return { success: false, error: "Invalid username or password" };
+}
+
 export function logoutAdmin(): void {
   if (typeof window === "undefined") return;
-  localStorage.removeItem(AUTH_KEY);
+  localStorage.removeItem(AUTH_SESSION_KEY);
 }
 
-// Update Admin Credentials
-export function updateAdminCredentials(newUsername: string, newPassword: string): void {
-  if (typeof window === "undefined") return;
-  const config: AdminCredentials = {
-    username: newUsername,
-    passwordHash: newPassword,
+export function addAdminUser(
+  data: Omit<AdminUser, "id" | "createdAt" | "biometrics">
+): AdminUser {
+  const current = getAdminUsers();
+  const newAdmin: AdminUser = {
+    id: `admin_${Date.now().toString().slice(-6)}`,
+    ...data,
+    createdAt: new Date().toISOString().slice(0, 10),
+    biometrics: [],
   };
-  localStorage.setItem(ADMIN_CONFIG_KEY, JSON.stringify(config));
+  const updated = [...current, newAdmin];
+  if (typeof window !== "undefined") {
+    localStorage.setItem(ADMIN_USERS_LIST_KEY, JSON.stringify(updated));
+  }
+  return newAdmin;
 }
 
-// WebAuthn / Biometric Helper Functions
+export function deleteAdminUser(adminId: string): boolean {
+  const current = getAdminUsers();
+  if (current.length <= 1) return false; // Prevent deleting last admin
+  const updated = current.filter((u) => u.id !== adminId);
+  if (typeof window !== "undefined") {
+    localStorage.setItem(ADMIN_USERS_LIST_KEY, JSON.stringify(updated));
+  }
+  return true;
+}
+
+export function updateAdminUser(adminId: string, updates: Partial<AdminUser>): AdminUser[] {
+  const current = getAdminUsers();
+  const updated = current.map((u) => (u.id === adminId ? { ...u, ...updates } : u));
+  if (typeof window !== "undefined") {
+    localStorage.setItem(ADMIN_USERS_LIST_KEY, JSON.stringify(updated));
+  }
+  return updated;
+}
+
+// WebAuthn / Biometric Functions for Multi-Admin
 export function isBiometricSupported(): boolean {
   if (typeof window === "undefined") return false;
   return !!(
@@ -69,16 +141,25 @@ export function isBiometricSupported(): boolean {
   );
 }
 
-// Check if biometric credential is already registered on this device
-export function hasRegisteredBiometric(): boolean {
-  if (typeof window === "undefined") return false;
-  return !!localStorage.getItem(BIOMETRIC_CREDENTIAL_KEY);
+// Total number of registered fingerprints across all admin users
+export function getTotalRegisteredBiometrics(): number {
+  const users = getAdminUsers();
+  return users.reduce((acc, user) => acc + (user.biometrics?.length || 0), 0);
 }
 
-// Register Fingerprint / Biometric Passkey on device
-export async function registerBiometricPasskey(): Promise<{ success: boolean; message: string }> {
+// Register Fingerprint for a specific Admin user
+export async function registerBiometricForAdmin(
+  adminId: string,
+  deviceName: string = "Mobile Fingerprint Scanner"
+): Promise<{ success: boolean; message: string }> {
   if (!isBiometricSupported()) {
-    return { success: false, message: "Biometric authentication is not supported on this device/browser." };
+    return { success: false, message: "Biometric authentication is not supported on this device." };
+  }
+
+  const users = getAdminUsers();
+  const targetAdmin = users.find((u) => u.id === adminId);
+  if (!targetAdmin) {
+    return { success: false, message: "Admin user not found." };
   }
 
   try {
@@ -91,20 +172,20 @@ export async function registerBiometricPasskey(): Promise<{ success: boolean; me
     const publicKeyCredentialCreationOptions: PublicKeyCredentialCreationOptions = {
       challenge,
       rp: {
-        name: "WhiteSea Labs CRM Admin",
+        name: "WhiteSea CRM Admin",
         id: window.location.hostname === "localhost" ? "localhost" : window.location.hostname,
       },
       user: {
         id: userId,
-        name: "admin@whitesealabs.com",
-        displayName: "CRM Admin",
+        name: targetAdmin.email,
+        displayName: `${targetAdmin.fullName} (${targetAdmin.username})`,
       },
       pubKeyCredParams: [
-        { alg: -7, type: "public-key" },  // ES256
-        { alg: -257, type: "public-key" } // RS256
+        { alg: -7, type: "public-key" },
+        { alg: -257, type: "public-key" },
       ],
       authenticatorSelection: {
-        authenticatorAttachment: "platform", // Use device fingerprint / FaceID sensor
+        authenticatorAttachment: "platform",
         userVerification: "required",
       },
       timeout: 60000,
@@ -116,16 +197,22 @@ export async function registerBiometricPasskey(): Promise<{ success: boolean; me
     })) as PublicKeyCredential | null;
 
     if (credential) {
-      // Save registration marker
-      const credData = {
+      const newBiometric: BiometricCredential = {
         id: credential.id,
         rawId: Array.from(new Uint8Array(credential.rawId)),
-        registeredAt: new Date().toISOString(),
+        deviceName: deviceName || "Mobile Device Fingerprint",
+        registeredAt: new Date().toISOString().slice(0, 16).replace("T", " "),
       };
-      localStorage.setItem(BIOMETRIC_CREDENTIAL_KEY, JSON.stringify(credData));
-      return { success: true, message: "Fingerprint / Biometric registered successfully!" };
+
+      const updatedBiometrics = [...(targetAdmin.biometrics || []), newBiometric];
+      updateAdminUser(adminId, { biometrics: updatedBiometrics });
+
+      return {
+        success: true,
+        message: `Fingerprint linked successfully for ${targetAdmin.fullName}!`,
+      };
     }
-    return { success: false, message: "Failed to register biometric credential." };
+    return { success: false, message: "Failed to register fingerprint." };
   } catch (err: any) {
     console.error("Biometric registration error:", err);
     return {
@@ -135,22 +222,34 @@ export async function registerBiometricPasskey(): Promise<{ success: boolean; me
   }
 }
 
-// Authenticate using Fingerprint / Biometric Passkey
-export async function loginWithBiometric(): Promise<{ success: boolean; message: string }> {
+// Authenticate using WebAuthn Fingerprint across all Admin users
+export async function loginWithBiometric(): Promise<{
+  success: boolean;
+  admin?: AdminUser;
+  message: string;
+}> {
   if (!isBiometricSupported()) {
     return { success: false, message: "Biometrics not supported on this device." };
   }
 
-  const registeredData = localStorage.getItem(BIOMETRIC_CREDENTIAL_KEY);
-  if (!registeredData) {
+  const users = getAdminUsers();
+  const allCreds: { rawId: number[]; admin: AdminUser }[] = [];
+
+  users.forEach((user) => {
+    (user.biometrics || []).forEach((b) => {
+      allCreds.push({ rawId: b.rawId, admin: user });
+    });
+  });
+
+  if (allCreds.length === 0) {
     return {
       success: false,
-      message: "No fingerprint registered yet. Please log in with Username & Password first to enable fingerprint login.",
+      message:
+        "No fingerprints registered yet. Please log in with Username & Password first to link your phone's fingerprint scanner.",
     };
   }
 
   try {
-    const credObj = JSON.parse(registeredData);
     const challenge = new Uint8Array(32);
     window.crypto.getRandomValues(challenge);
 
@@ -158,13 +257,11 @@ export async function loginWithBiometric(): Promise<{ success: boolean; message:
       challenge,
       timeout: 60000,
       rpId: window.location.hostname === "localhost" ? "localhost" : window.location.hostname,
-      allowCredentials: [
-        {
-          id: new Uint8Array(credObj.rawId),
-          type: "public-key",
-          transports: ["internal"],
-        },
-      ],
+      allowCredentials: allCreds.map((c) => ({
+        id: new Uint8Array(c.rawId),
+        type: "public-key",
+        transports: ["internal"],
+      })),
       userVerification: "required",
     };
 
@@ -173,8 +270,20 @@ export async function loginWithBiometric(): Promise<{ success: boolean; message:
     })) as PublicKeyCredential | null;
 
     if (assertion) {
-      localStorage.setItem(AUTH_KEY, "authenticated");
-      return { success: true, message: "Fingerprint verified successfully!" };
+      // Find matching admin user
+      const assertionRawId = Array.from(new Uint8Array(assertion.rawId));
+      const matched = allCreds.find((c) =>
+        c.rawId.every((val, index) => val === assertionRawId[index])
+      ) || allCreds[0];
+
+      if (matched && matched.admin) {
+        localStorage.setItem(AUTH_SESSION_KEY, matched.admin.id);
+        return {
+          success: true,
+          admin: matched.admin,
+          message: `Fingerprint verified! Welcome back, ${matched.admin.fullName}.`,
+        };
+      }
     }
     return { success: false, message: "Fingerprint verification failed." };
   } catch (err: any) {

@@ -33,7 +33,10 @@ import {
   AlertCircle,
   Eye,
   EyeOff,
-  Smartphone
+  Smartphone,
+  UserCheck,
+  ShieldAlert,
+  Crown
 } from "lucide-react";
 import {
   BookCallSubmission,
@@ -44,14 +47,19 @@ import {
   addSubmission,
 } from "@/lib/crm-store";
 import {
+  AdminUser,
+  getAdminUsers,
+  getCurrentAdmin,
   isAuthenticated,
   loginWithPassword,
   logoutAdmin,
+  addAdminUser,
+  deleteAdminUser,
+  updateAdminUser,
   isBiometricSupported,
-  hasRegisteredBiometric,
-  registerBiometricPasskey,
+  getTotalRegisteredBiometrics,
+  registerBiometricForAdmin,
   loginWithBiometric,
-  updateAdminCredentials,
 } from "@/lib/admin-auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -59,20 +67,31 @@ import { Label } from "@/components/ui/label";
 
 export default function AdminCRMPage() {
   // Auth state
-  const [authenticated, setAuthenticated] = useState(false);
+  const [currentAdmin, setCurrentAdmin] = useState<AdminUser | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
   const [usernameInput, setUsernameInput] = useState("admin");
   const [passwordInput, setPasswordInput] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
   const [biometricAvailable, setBiometricAvailable] = useState(false);
-  const [biometricRegistered, setBiometricRegistered] = useState(false);
+  const [totalBiometrics, setTotalBiometrics] = useState(0);
   const [biometricLoading, setBiometricLoading] = useState(false);
 
-  // Settings Modal state
+  // Multi-Admin Management Modal state
+  const [isAdminManagerOpen, setIsAdminManagerOpen] = useState(false);
+  const [adminUsers, setAdminUsers] = useState<AdminUser[]>([]);
+  const [isNewAdminFormOpen, setIsNewAdminFormOpen] = useState(false);
+  const [newAdminData, setNewAdminData] = useState({
+    username: "",
+    fullName: "",
+    email: "",
+    passwordHash: "",
+    role: "CRM Admin" as AdminUser["role"],
+  });
+
+  // Settings / Profile Modal state
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [newUsername, setNewUsername] = useState("admin");
-  const [newPassword, setNewPassword] = useState("");
+  const [editPassword, setEditPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [settingsMsg, setSettingsMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
 
@@ -96,16 +115,22 @@ export default function AdminCRMPage() {
     source: "LinkedIn",
   });
 
+  const refreshAdminList = () => {
+    const users = getAdminUsers();
+    setAdminUsers(users);
+    setTotalBiometrics(getTotalRegisteredBiometrics());
+    const active = getCurrentAdmin();
+    setCurrentAdmin(active);
+  };
+
   useEffect(() => {
-    const isAuth = isAuthenticated();
-    setAuthenticated(isAuth);
+    refreshAdminList();
     setAuthChecked(true);
 
     const isBioSupported = isBiometricSupported();
     setBiometricAvailable(isBioSupported);
-    setBiometricRegistered(hasRegisteredBiometric());
 
-    if (isAuth) {
+    if (isAuthenticated()) {
       setSubmissions(getSubmissions());
     }
   }, []);
@@ -120,19 +145,19 @@ export default function AdminCRMPage() {
     setTimeout(() => setToastMessage(null), 3500);
   };
 
-  // Login handler with username & password
+  // Password Login handler
   const handlePasswordLogin = (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError(null);
 
-    const success = loginWithPassword(usernameInput, passwordInput);
-    if (success) {
-      setAuthenticated(true);
+    const res = loginWithPassword(usernameInput, passwordInput);
+    if (res.success && res.admin) {
+      setCurrentAdmin(res.admin);
       setSubmissions(getSubmissions());
       setPasswordInput("");
-      showToast("Welcome to WhiteSea Admin CRM!");
+      showToast(`Welcome back, ${res.admin.fullName}!`);
     } else {
-      setAuthError("Invalid username or password. Default is admin / admin123");
+      setAuthError(res.error || "Invalid username or password.");
     }
   };
 
@@ -141,8 +166,8 @@ export default function AdminCRMPage() {
     setAuthError(null);
     setBiometricLoading(true);
 
-    if (!biometricRegistered) {
-      setAuthError("No fingerprint registered yet. Please log in with Username & Password first to pair your phone sensor.");
+    if (totalBiometrics === 0) {
+      setAuthError("No fingerprints registered yet. Log in with password first to pair your phone sensor.");
       setBiometricLoading(false);
       return;
     }
@@ -150,46 +175,83 @@ export default function AdminCRMPage() {
     const res = await loginWithBiometric();
     setBiometricLoading(false);
 
-    if (res.success) {
-      setAuthenticated(true);
+    if (res.success && res.admin) {
+      setCurrentAdmin(res.admin);
       setSubmissions(getSubmissions());
-      showToast("Fingerprint verified! Access granted.");
+      showToast(res.message);
     } else {
       setAuthError(res.message);
     }
   };
 
-  // Pair / Register Fingerprint on Current Device
-  const handleRegisterBiometric = async () => {
+  // Register Fingerprint for Current Admin or Selected Admin
+  const handleRegisterBiometricForUser = async (targetAdminId: string) => {
     setBiometricLoading(true);
     setSettingsMsg(null);
-    const res = await registerBiometricPasskey();
+    const res = await registerBiometricForAdmin(targetAdminId);
     setBiometricLoading(false);
 
     if (res.success) {
-      setBiometricRegistered(true);
-      setSettingsMsg({ type: "success", text: "Phone Fingerprint registered successfully! You can now log in using your fingerprint." });
-      showToast("Biometric fingerprint linked!");
+      refreshAdminList();
+      setSettingsMsg({ type: "success", text: res.message });
+      showToast("Fingerprint paired successfully!");
     } else {
       setSettingsMsg({ type: "error", text: res.message });
     }
   };
 
+  // Add New Admin Account
+  const handleCreateNewAdmin = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newAdminData.username || !newAdminData.passwordHash || !newAdminData.fullName) return;
+
+    addAdminUser(newAdminData);
+    refreshAdminList();
+    setIsNewAdminFormOpen(false);
+    setNewAdminData({
+      username: "",
+      fullName: "",
+      email: "",
+      passwordHash: "",
+      role: "CRM Admin",
+    });
+    showToast("New admin created successfully!");
+  };
+
+  // Delete Admin Account
+  const handleDeleteAdmin = (adminId: string, name: string) => {
+    if (adminId === currentAdmin?.id) {
+      alert("You cannot delete your own active admin account.");
+      return;
+    }
+    if (confirm(`Are you sure you want to remove admin access for ${name}?`)) {
+      const ok = deleteAdminUser(adminId);
+      if (ok) {
+        refreshAdminList();
+        showToast(`Admin ${name} removed.`);
+      } else {
+        alert("Cannot delete the last remaining admin account.");
+      }
+    }
+  };
+
   const handleLogout = () => {
     logoutAdmin();
-    setAuthenticated(false);
+    setCurrentAdmin(null);
     showToast("Logged out of Admin CRM.");
   };
 
   const handleUpdatePassword = (e: React.FormEvent) => {
     e.preventDefault();
-    if (newPassword && newPassword !== confirmPassword) {
+    if (!currentAdmin) return;
+    if (editPassword && editPassword !== confirmPassword) {
       setSettingsMsg({ type: "error", text: "Passwords do not match!" });
       return;
     }
-    updateAdminCredentials(newUsername, newPassword || "admin123");
-    setSettingsMsg({ type: "success", text: "Admin credentials updated successfully!" });
-    setNewPassword("");
+    updateAdminUser(currentAdmin.id, { passwordHash: editPassword });
+    refreshAdminList();
+    setSettingsMsg({ type: "success", text: "Password updated successfully!" });
+    setEditPassword("");
     setConfirmPassword("");
   };
 
@@ -202,7 +264,7 @@ export default function AdminCRMPage() {
     showToast(`Status updated to "${newStatus}"`);
   };
 
-  const handleDelete = (id: string, name: string) => {
+  const handleDeleteSub = (id: string, name: string) => {
     if (confirm(`Are you sure you want to delete lead submission for ${name}?`)) {
       const updated = deleteSubmission(id);
       setSubmissions(updated);
@@ -291,7 +353,7 @@ export default function AdminCRMPage() {
   }
 
   // UNAUTHENTICATED LOGIN SCREEN
-  if (!authenticated) {
+  if (!currentAdmin) {
     return (
       <div className="min-h-screen bg-[#090A0F] text-white font-ui relative flex items-center justify-center p-4 overflow-hidden selection:bg-amber-500 selection:text-black">
         {/* Background Ambient Glows */}
@@ -308,7 +370,7 @@ export default function AdminCRMPage() {
               WhiteSea Admin CRM
             </h1>
             <p className="text-sm text-neutral-400 max-w-xs mx-auto">
-              Secure administrator portal for Book a Call lead submissions
+              Multi-Admin Security Portal for Book a Call form submissions
             </p>
           </div>
 
@@ -326,12 +388,12 @@ export default function AdminCRMPage() {
               <div className="p-4 rounded-2xl bg-gradient-to-b from-amber-500/10 to-amber-500/5 border border-amber-500/20 text-center space-y-3">
                 <div className="flex items-center justify-center gap-2 text-amber-400 text-xs font-semibold uppercase tracking-wider">
                   <Fingerprint className="w-4 h-4" />
-                  <span>Biometric Sensor Detected</span>
+                  <span>Biometric Sensor Active</span>
                 </div>
                 <p className="text-xs text-neutral-300">
-                  {biometricRegistered
-                    ? "Log in instantly using your mobile fingerprint sensor or Touch ID."
-                    : "Mobile fingerprint login is supported! Log in with password below once to pair your phone."}
+                  {totalBiometrics > 0
+                    ? `Scan fingerprint to auto-login to your admin account (${totalBiometrics} fingerprint linked).`
+                    : "Mobile fingerprint scanner detected! Log in with password once to link your phone."}
                 </p>
                 <Button
                   onClick={handleBiometricLogin}
@@ -341,8 +403,8 @@ export default function AdminCRMPage() {
                   <Fingerprint className="w-4 h-4" />
                   <span>
                     {biometricLoading
-                      ? "Verifying Fingerprint..."
-                      : biometricRegistered
+                      ? "Scanning Fingerprint..."
+                      : totalBiometrics > 0
                       ? "Touch Sensor / Scan Fingerprint"
                       : "Login with Mobile Fingerprint"}
                   </span>
@@ -355,7 +417,7 @@ export default function AdminCRMPage() {
               <div className="relative flex items-center justify-center">
                 <div className="w-full border-t border-neutral-800" />
                 <span className="bg-neutral-900 px-3 text-[11px] uppercase tracking-widest text-neutral-500 font-semibold absolute">
-                  Or enter credentials
+                  Or sign in as Admin
                 </span>
               </div>
             )}
@@ -364,7 +426,7 @@ export default function AdminCRMPage() {
             <form onSubmit={handlePasswordLogin} className="space-y-4 text-left">
               <div>
                 <Label htmlFor="username" className="text-xs font-semibold text-neutral-300">
-                  Admin Username
+                  Select or Enter Admin Username
                 </Label>
                 <div className="relative mt-1">
                   <Input
@@ -376,6 +438,22 @@ export default function AdminCRMPage() {
                     placeholder="admin"
                     className="bg-neutral-950/80 border-neutral-800 text-white placeholder:text-neutral-600 rounded-xl h-11 text-sm focus:ring-amber-500"
                   />
+                </div>
+                <div className="flex items-center gap-2 mt-2 overflow-x-auto pb-1">
+                  {adminUsers.map((u) => (
+                    <button
+                      key={u.id}
+                      type="button"
+                      onClick={() => setUsernameInput(u.username)}
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors shrink-0 ${
+                        usernameInput === u.username
+                          ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
+                          : "bg-neutral-800/60 text-neutral-400 border-neutral-700 hover:text-white"
+                      }`}
+                    >
+                      👤 {u.username}
+                    </button>
+                  ))}
                 </div>
               </div>
 
@@ -402,7 +480,7 @@ export default function AdminCRMPage() {
                   </button>
                 </div>
                 <p className="text-[11px] text-neutral-500 mt-1">
-                  Default credentials: <code className="text-amber-400">admin</code> / <code className="text-amber-400">admin123</code>
+                  Default: <code className="text-amber-400">admin</code> / <code className="text-amber-400">admin123</code> | <code className="text-amber-400">sarah</code> / <code className="text-amber-400">sarah2026</code>
                 </p>
               </div>
 
@@ -451,8 +529,9 @@ export default function AdminCRMPage() {
                 <h1 className="text-xl font-bold font-brand tracking-tight text-slate-900">
                   WhiteSea CRM
                 </h1>
-                <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 text-[10px] font-semibold uppercase tracking-wider">
-                  Logged In
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 text-[10px] font-semibold uppercase tracking-wider flex items-center gap-1">
+                  <UserCheck className="w-3 h-3 text-emerald-600" />
+                  <span>{currentAdmin.fullName} ({currentAdmin.role})</span>
                 </span>
               </div>
               <p className="text-xs text-slate-500">
@@ -489,12 +568,21 @@ export default function AdminCRMPage() {
             </Button>
 
             <Button
+              onClick={() => setIsAdminManagerOpen(true)}
+              variant="outline"
+              className="rounded-xl border-amber-300 bg-amber-50 text-amber-900 hover:bg-amber-100 text-xs font-semibold py-1.5 px-3"
+            >
+              <ShieldCheck className="w-3.5 h-3.5 mr-1.5 text-amber-600" />
+              Manage Admins ({adminUsers.length})
+            </Button>
+
+            <Button
               onClick={() => setIsSettingsOpen(true)}
               variant="outline"
               className="rounded-xl border-slate-300 hover:bg-slate-100 text-xs font-semibold py-1.5 px-3"
             >
               <Settings className="w-3.5 h-3.5 mr-1.5 text-slate-600" />
-              Settings
+              Profile
             </Button>
 
             <Button
@@ -782,7 +870,7 @@ export default function AdminCRMPage() {
                               <ArrowUpRight className="w-4 h-4" />
                             </button>
                             <button
-                              onClick={() => handleDelete(sub.id, sub.fullName)}
+                              onClick={() => handleDeleteSub(sub.id, sub.fullName)}
                               className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                               title="Delete submission"
                             >
@@ -853,7 +941,7 @@ export default function AdminCRMPage() {
                           View
                         </button>
                         <button
-                          onClick={() => handleDelete(sub.id, sub.fullName)}
+                          onClick={() => handleDeleteSub(sub.id, sub.fullName)}
                           className="p-1 text-red-500 hover:bg-red-50 rounded-lg"
                         >
                           <Trash2 className="w-4 h-4" />
@@ -868,7 +956,194 @@ export default function AdminCRMPage() {
         </div>
       </main>
 
-      {/* Admin Settings Modal */}
+      {/* MULTI-ADMIN MANAGEMENT MODAL */}
+      {isAdminManagerOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-2xl w-full p-6 sm:p-8 space-y-6 relative max-h-[90vh] overflow-y-auto">
+            <button
+              onClick={() => setIsAdminManagerOpen(false)}
+              className="absolute top-5 right-5 p-1.5 text-slate-400 hover:text-slate-900 rounded-full hover:bg-slate-100 transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-xl font-bold font-brand text-slate-900 flex items-center gap-2">
+                  <ShieldCheck className="w-6 h-6 text-amber-600" />
+                  <span>Admin User Directory & Fingerprint Controls</span>
+                </h3>
+                <p className="text-xs text-slate-500">
+                  Manage admin accounts and link mobile fingerprints for each admin user
+                </p>
+              </div>
+              <Button
+                onClick={() => setIsNewAdminFormOpen(!isNewAdminFormOpen)}
+                className="bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold py-1.5 px-3 rounded-xl"
+              >
+                <Plus className="w-3.5 h-3.5 mr-1" />
+                Add Admin
+              </Button>
+            </div>
+
+            {/* Add New Admin Form */}
+            {isNewAdminFormOpen && (
+              <form
+                onSubmit={handleCreateNewAdmin}
+                className="p-5 rounded-2xl bg-amber-50/70 border border-amber-200/80 space-y-4 animate-in slide-in-from-top-2"
+              >
+                <h4 className="text-xs font-bold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
+                  <UserPlus className="w-4 h-4 text-amber-600" />
+                  Create New Admin Account
+                </h4>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <Label htmlFor="na_name" className="text-xs text-slate-700">Full Name *</Label>
+                    <Input
+                      id="na_name"
+                      required
+                      placeholder="e.g. Alex Rivera"
+                      value={newAdminData.fullName}
+                      onChange={(e) => setNewAdminData({ ...newAdminData, fullName: e.target.value })}
+                      className="bg-white h-9 text-xs"
+                    />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="na_user" className="text-xs text-slate-700">Username *</Label>
+                    <Input
+                      id="na_user"
+                      required
+                      placeholder="arivera"
+                      value={newAdminData.username}
+                      onChange={(e) => setNewAdminData({ ...newAdminData, username: e.target.value })}
+                      className="bg-white h-9 text-xs"
+                    />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="na_email" className="text-xs text-slate-700">Work Email</Label>
+                    <Input
+                      id="na_email"
+                      type="email"
+                      placeholder="alex@whitesealabs.com"
+                      value={newAdminData.email}
+                      onChange={(e) => setNewAdminData({ ...newAdminData, email: e.target.value })}
+                      className="bg-white h-9 text-xs"
+                    />
+                  </div>
+
+                  <div>
+                    <Label htmlFor="na_pass" className="text-xs text-slate-700">Password *</Label>
+                    <Input
+                      id="na_pass"
+                      type="password"
+                      required
+                      placeholder="Set password..."
+                      value={newAdminData.passwordHash}
+                      onChange={(e) => setNewAdminData({ ...newAdminData, passwordHash: e.target.value })}
+                      className="bg-white h-9 text-xs"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <Label htmlFor="na_role" className="text-xs text-slate-700">Role</Label>
+                    <select
+                      id="na_role"
+                      value={newAdminData.role}
+                      onChange={(e) =>
+                        setNewAdminData({ ...newAdminData, role: e.target.value as AdminUser["role"] })
+                      }
+                      className="w-full h-9 px-3 rounded-xl border border-slate-200 bg-white text-xs text-slate-800"
+                    >
+                      <option value="CRM Admin">CRM Admin</option>
+                      <option value="Super Admin">Super Admin</option>
+                      <option value="Sales Manager">Sales Manager</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="flex justify-end gap-2 pt-1">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={() => setIsNewAdminFormOpen(false)}
+                    className="rounded-xl text-xs py-1 px-3"
+                  >
+                    Cancel
+                  </Button>
+                  <Button type="submit" className="rounded-xl text-xs py-1 px-3 bg-amber-600 text-white">
+                    Save New Admin
+                  </Button>
+                </div>
+              </form>
+            )}
+
+            {/* List of Active Admins */}
+            <div className="space-y-3">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Active Admin Accounts</h4>
+
+              <div className="divide-y divide-slate-100 border border-slate-200 rounded-2xl overflow-hidden">
+                {adminUsers.map((admin) => (
+                  <div key={admin.id} className="p-4 bg-white hover:bg-slate-50/80 transition-colors flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div className="space-y-1">
+                      <div className="flex items-center gap-2">
+                        <span className="font-bold text-slate-900 text-sm">{admin.fullName}</span>
+                        <span className="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 text-[10px] font-semibold border border-slate-200">
+                          @{admin.username}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-800 text-[10px] font-bold border border-amber-500/20">
+                          {admin.role}
+                        </span>
+                      </div>
+                      <div className="flex items-center gap-3 text-xs text-slate-500">
+                        <span>{admin.email || "No email"}</span>
+                        <span>•</span>
+                        <span className="flex items-center gap-1 text-emerald-700 font-medium">
+                          <Fingerprint className="w-3.5 h-3.5 text-emerald-600" />
+                          {admin.biometrics?.length || 0} Fingerprint(s) Linked
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2 w-full sm:w-auto justify-end">
+                      <Button
+                        onClick={() => handleRegisterBiometricForUser(admin.id)}
+                        disabled={biometricLoading}
+                        variant="outline"
+                        className="rounded-xl text-[11px] font-semibold py-1 px-2.5 border-slate-300 hover:bg-emerald-50 hover:text-emerald-700"
+                        title="Link mobile fingerprint sensor"
+                      >
+                        <Fingerprint className="w-3.5 h-3.5 mr-1 text-emerald-600" />
+                        <span>Pair Fingerprint</span>
+                      </Button>
+
+                      {adminUsers.length > 1 && admin.id !== currentAdmin?.id && (
+                        <button
+                          onClick={() => handleDeleteAdmin(admin.id, admin.fullName)}
+                          className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                          title="Remove admin"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-2 text-right">
+              <Button onClick={() => setIsAdminManagerOpen(false)} className="rounded-xl px-5 text-xs py-1.5">
+                Done
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Profile Settings Modal */}
       {isSettingsOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
           <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-8 space-y-5 relative">
@@ -880,8 +1155,8 @@ export default function AdminCRMPage() {
             </button>
 
             <div>
-              <h3 className="text-xl font-bold font-brand text-slate-900">Admin Security Settings</h3>
-              <p className="text-xs text-slate-500">Configure credentials & biometric fingerprint pairing</p>
+              <h3 className="text-xl font-bold font-brand text-slate-900">Admin Account Profile</h3>
+              <p className="text-xs text-slate-500">Currently logged in as <strong className="text-slate-900">{currentAdmin.fullName}</strong> (@{currentAdmin.username})</p>
             </div>
 
             {settingsMsg && (
@@ -902,15 +1177,15 @@ export default function AdminCRMPage() {
               <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200/80 space-y-3">
                 <div className="flex items-center gap-2 text-amber-900 font-bold text-xs">
                   <Fingerprint className="w-4 h-4 text-amber-600" />
-                  <span>Mobile Fingerprint Sensor Status</span>
+                  <span>Mobile Fingerprint Sensor for {currentAdmin.username}</span>
                 </div>
                 <p className="text-xs text-amber-800">
-                  {biometricRegistered
-                    ? "✅ Fingerprint is linked to this device. You can log in directly with your fingerprint scanner."
-                    : "Pair your phone's fingerprint sensor now for 1-touch login!"}
+                  {currentAdmin.biometrics?.length
+                    ? `✅ ${currentAdmin.biometrics.length} Fingerprint scanner linked to your account. You can log in directly with your mobile fingerprint.`
+                    : "Pair your phone's fingerprint sensor now to enable 1-touch login!"}
                 </p>
                 <Button
-                  onClick={handleRegisterBiometric}
+                  onClick={() => handleRegisterBiometricForUser(currentAdmin.id)}
                   disabled={biometricLoading}
                   className="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs py-2.5 rounded-xl shadow-xs"
                 >
@@ -918,8 +1193,8 @@ export default function AdminCRMPage() {
                   <span>
                     {biometricLoading
                       ? "Scanning Fingerprint..."
-                      : biometricRegistered
-                      ? "Re-register Fingerprint"
+                      : currentAdmin.biometrics?.length
+                      ? "Link Another Fingerprint"
                       : "Pair Phone Fingerprint Sensor"}
                   </span>
                 </Button>
@@ -933,27 +1208,15 @@ export default function AdminCRMPage() {
 
             {/* Change Password Form */}
             <form onSubmit={handleUpdatePassword} className="space-y-3.5 pt-2 border-t border-slate-100">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Change Admin Credentials</h4>
-
-              <div>
-                <Label htmlFor="s_user" className="text-xs">Username</Label>
-                <Input
-                  id="s_user"
-                  type="text"
-                  required
-                  value={newUsername}
-                  onChange={(e) => setNewUsername(e.target.value)}
-                  className="mt-1 h-9 text-xs"
-                />
-              </div>
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Update Password</h4>
 
               <div>
                 <Label htmlFor="s_pass" className="text-xs">New Password</Label>
                 <Input
                   id="s_pass"
                   type="password"
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
+                  value={editPassword}
+                  onChange={(e) => setEditPassword(e.target.value)}
                   placeholder="Enter new password..."
                   className="mt-1 h-9 text-xs"
                 />
@@ -981,7 +1244,7 @@ export default function AdminCRMPage() {
                   Close
                 </Button>
                 <Button type="submit" className="rounded-xl text-xs py-1.5 px-3 bg-slate-900 text-white">
-                  Save Credentials
+                  Save Password
                 </Button>
               </div>
             </form>
@@ -1064,7 +1327,7 @@ export default function AdminCRMPage() {
 
             <div className="flex items-center justify-between pt-2">
               <button
-                onClick={() => handleDelete(selectedSub.id, selectedSub.fullName)}
+                onClick={() => handleDeleteSub(selectedSub.id, selectedSub.fullName)}
                 className="text-xs text-red-600 hover:text-red-700 font-semibold flex items-center gap-1"
               >
                 <Trash2 className="w-3.5 h-3.5" />
