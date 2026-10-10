@@ -5,6 +5,7 @@ import { Check, ArrowRight, CheckCircle2, Sparkles, PartyPopper } from "lucide-r
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { addSubmission } from "@/lib/crm-store";
 
 const Bookademo4 = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -22,6 +23,16 @@ const Bookademo4 = () => {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.fullName || !formData.email || !formData.service) return;
+
+    addSubmission({
+      fullName: formData.fullName,
+      email: formData.email,
+      phone: formData.phone,
+      businessName: formData.businessName,
+      service: formData.service,
+      source: formData.source === "Other" ? (formData.customSource || "Other") : formData.source,
+    });
+
     setSubmitted(true);
   };
 

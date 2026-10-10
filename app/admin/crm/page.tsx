@@ -1,0 +1,770 @@
+"use client";
+
+import React, { useState, useEffect, useMemo } from "react";
+import Link from "next/link";
+import {
+  Users,
+  Search,
+  Download,
+  Filter,
+  RefreshCw,
+  Phone,
+  Mail,
+  Building2,
+  Calendar,
+  Sparkles,
+  Trash2,
+  Plus,
+  ArrowUpRight,
+  ShieldCheck,
+  CheckCircle2,
+  Clock,
+  Briefcase,
+  Share2,
+  ChevronDown,
+  X,
+  UserPlus,
+  ExternalLink
+} from "lucide-react";
+import {
+  BookCallSubmission,
+  getSubmissions,
+  updateSubmissionStatus,
+  deleteSubmission,
+  exportSubmissionsCSV,
+  addSubmission,
+} from "@/lib/crm-store";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+export default function AdminCRMPage() {
+  const [submissions, setSubmissions] = useState<BookCallSubmission[]>([]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<string>("ALL");
+  const [serviceFilter, setServiceFilter] = useState<string>("ALL");
+  const [sourceFilter, setSourceFilter] = useState<string>("ALL");
+  const [selectedSub, setSelectedSub] = useState<BookCallSubmission | null>(null);
+  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  // New Lead Form state
+  const [newLead, setNewLead] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    businessName: "",
+    service: "Web Application Development",
+    source: "LinkedIn",
+  });
+
+  const reloadData = () => {
+    const data = getSubmissions();
+    setSubmissions(data);
+  };
+
+  useEffect(() => {
+    reloadData();
+  }, []);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    setTimeout(() => setToastMessage(null), 3500);
+  };
+
+  const handleStatusChange = (id: string, newStatus: BookCallSubmission["status"]) => {
+    const updated = updateSubmissionStatus(id, newStatus);
+    setSubmissions(updated);
+    if (selectedSub && selectedSub.id === id) {
+      setSelectedSub({ ...selectedSub, status: newStatus });
+    }
+    showToast(`Status updated to "${newStatus}"`);
+  };
+
+  const handleDelete = (id: string, name: string) => {
+    if (confirm(`Are you sure you want to delete lead submission for ${name}?`)) {
+      const updated = deleteSubmission(id);
+      setSubmissions(updated);
+      if (selectedSub?.id === id) setSelectedSub(null);
+      showToast(`Lead submission deleted.`);
+    }
+  };
+
+  const handleAddManualLead = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newLead.fullName || !newLead.email) return;
+
+    addSubmission(newLead);
+    reloadData();
+    setIsAddModalOpen(false);
+    setNewLead({
+      fullName: "",
+      email: "",
+      phone: "",
+      businessName: "",
+      service: "Web Application Development",
+      source: "LinkedIn",
+    });
+    showToast("New manual lead added successfully!");
+  };
+
+  // Filtered dataset
+  const filteredSubmissions = useMemo(() => {
+    return submissions.filter((sub) => {
+      const matchesSearch =
+        sub.fullName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        sub.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        sub.phone.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        sub.businessName.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        sub.service.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        sub.source.toLowerCase().includes(searchQuery.toLowerCase());
+
+      const matchesStatus = statusFilter === "ALL" || sub.status === statusFilter;
+      const matchesService = serviceFilter === "ALL" || sub.service === serviceFilter;
+      const matchesSource = sourceFilter === "ALL" || sub.source === sourceFilter;
+
+      return matchesSearch && matchesStatus && matchesService && matchesSource;
+    });
+  }, [submissions, searchQuery, statusFilter, serviceFilter, sourceFilter]);
+
+  // Statistics
+  const stats = useMemo(() => {
+    const total = submissions.length;
+    const newLeads = submissions.filter((s) => s.status === "New").length;
+    const contacted = submissions.filter((s) => s.status === "Contacted").length;
+    const scheduled = submissions.filter((s) => s.status === "Scheduled").length;
+    return { total, newLeads, contacted, scheduled };
+  }, [submissions]);
+
+  // Unique services and sources for filters
+  const uniqueServices = useMemo(() => {
+    return Array.from(new Set(submissions.map((s) => s.service))).filter(Boolean);
+  }, [submissions]);
+
+  const uniqueSources = useMemo(() => {
+    return Array.from(new Set(submissions.map((s) => s.source))).filter(Boolean);
+  }, [submissions]);
+
+  const getStatusBadgeStyle = (status: BookCallSubmission["status"]) => {
+    switch (status) {
+      case "New":
+        return "bg-emerald-500/10 text-emerald-600 border-emerald-500/20";
+      case "Contacted":
+        return "bg-amber-500/10 text-amber-600 border-amber-500/20";
+      case "Scheduled":
+        return "bg-sky-500/10 text-sky-600 border-sky-500/20";
+      case "Archived":
+        return "bg-neutral-500/10 text-neutral-600 border-neutral-500/20";
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-ui selection:bg-slate-900 selection:text-white">
+      {/* Toast Notification */}
+      {toastMessage && (
+        <div className="fixed top-5 right-5 z-50 flex items-center gap-3 px-4 py-3 bg-slate-900 text-white rounded-xl shadow-2xl border border-slate-800 animate-in fade-in slide-in-from-top-3">
+          <CheckCircle2 className="w-5 h-5 text-emerald-400" />
+          <span className="text-sm font-medium">{toastMessage}</span>
+        </div>
+      )}
+
+      {/* Admin CRM Top Navigation */}
+      <header className="sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-slate-200/80 px-4 sm:px-8 py-4">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-slate-900 text-white flex items-center justify-center font-bold text-lg shadow-md shadow-slate-900/10">
+              W
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <h1 className="text-xl font-bold font-brand tracking-tight text-slate-900">
+                  WhiteSea CRM
+                </h1>
+                <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 border border-amber-500/20 text-[10px] font-semibold uppercase tracking-wider">
+                  Admin Portal
+                </span>
+              </div>
+              <p className="text-xs text-slate-500">
+                Book a Call Submissions & Discovery Lead Pipeline
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2.5 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
+            <Button
+              onClick={reloadData}
+              variant="outline"
+              className="rounded-xl border-slate-300 hover:bg-slate-100 text-xs font-semibold py-1.5 px-3"
+            >
+              <RefreshCw className="w-3.5 h-3.5 mr-1.5" />
+              Refresh
+            </Button>
+
+            <Button
+              onClick={() => exportSubmissionsCSV(filteredSubmissions)}
+              variant="outline"
+              className="rounded-xl border-slate-300 hover:bg-slate-100 text-xs font-semibold py-1.5 px-3"
+            >
+              <Download className="w-3.5 h-3.5 mr-1.5" />
+              Export CSV
+            </Button>
+
+            <Button
+              onClick={() => setIsAddModalOpen(true)}
+              className="rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold py-1.5 px-3"
+            >
+              <UserPlus className="w-3.5 h-3.5 mr-1.5" />
+              Add Lead
+            </Button>
+
+            <Link
+              href="/"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors ml-1"
+            >
+              <span>View Main Site</span>
+              <ExternalLink className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      {/* Main Content Area */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-8 py-8 space-y-8">
+        {/* Metric KPI Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-between">
+            <div>
+              <p className="text-xs font-medium text-slate-500 uppercase tracking-wider">
+                Total Submissions
+              </p>
+              <h3 className="text-3xl font-extrabold font-brand text-slate-900 mt-1">
+                {stats.total}
+              </h3>
+              <p className="text-[11px] text-slate-400 mt-1">All time book-a-call requests</p>
+            </div>
+            <div className="w-12 h-12 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+              <Users className="w-6 h-6" />
+            </div>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-between">
+            <div>
+              <p className="text-xs font-medium text-emerald-600 uppercase tracking-wider">
+                New Leads
+              </p>
+              <h3 className="text-3xl font-extrabold font-brand text-emerald-600 mt-1">
+                {stats.newLeads}
+              </h3>
+              <p className="text-[11px] text-slate-400 mt-1">Awaiting initial response</p>
+            </div>
+            <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <Sparkles className="w-6 h-6" />
+            </div>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-between">
+            <div>
+              <p className="text-xs font-medium text-amber-600 uppercase tracking-wider">
+                Contacted
+              </p>
+              <h3 className="text-3xl font-extrabold font-brand text-amber-600 mt-1">
+                {stats.contacted}
+              </h3>
+              <p className="text-[11px] text-slate-400 mt-1">In communication</p>
+            </div>
+            <div className="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+              <Clock className="w-6 h-6" />
+            </div>
+          </div>
+
+          <div className="p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs flex items-center justify-between">
+            <div>
+              <p className="text-xs font-medium text-sky-600 uppercase tracking-wider">
+                Calls Scheduled
+              </p>
+              <h3 className="text-3xl font-extrabold font-brand text-sky-600 mt-1">
+                {stats.scheduled}
+              </h3>
+              <p className="text-[11px] text-slate-400 mt-1">Discovery calls confirmed</p>
+            </div>
+            <div className="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center">
+              <Calendar className="w-6 h-6" />
+            </div>
+          </div>
+        </div>
+
+        {/* Filter and Search Bar */}
+        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+            {/* Search Input */}
+            <div className="relative md:col-span-1">
+              <Search className="w-4 h-4 absolute left-3.5 top-3 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Search name, email, company..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900 transition-all font-ui"
+              />
+            </div>
+
+            {/* Status Filter */}
+            <div>
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900 font-ui cursor-pointer"
+              >
+                <option value="ALL">All Statuses</option>
+                <option value="New">New</option>
+                <option value="Contacted">Contacted</option>
+                <option value="Scheduled">Scheduled</option>
+                <option value="Archived">Archived</option>
+              </select>
+            </div>
+
+            {/* Service Filter */}
+            <div>
+              <select
+                value={serviceFilter}
+                onChange={(e) => setServiceFilter(e.target.value)}
+                className="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900 font-ui cursor-pointer"
+              >
+                <option value="ALL">All Services</option>
+                {uniqueServices.map((svc) => (
+                  <option key={svc} value={svc}>
+                    {svc}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Source Filter */}
+            <div>
+              <select
+                value={sourceFilter}
+                onChange={(e) => setSourceFilter(e.target.value)}
+                className="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900 font-ui cursor-pointer"
+              >
+                <option value="ALL">All Lead Sources</option>
+                {uniqueSources.map((src) => (
+                  <option key={src} value={src}>
+                    {src}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
+            <span>
+              Showing <strong className="text-slate-900">{filteredSubmissions.length}</strong> of{" "}
+              {submissions.length} lead submissions
+            </span>
+            {(searchQuery ||
+              statusFilter !== "ALL" ||
+              serviceFilter !== "ALL" ||
+              sourceFilter !== "ALL") && (
+              <button
+                onClick={() => {
+                  setSearchQuery("");
+                  setStatusFilter("ALL");
+                  setServiceFilter("ALL");
+                  setSourceFilter("ALL");
+                }}
+                className="text-amber-600 hover:text-amber-700 font-medium underline"
+              >
+                Reset Filters
+              </button>
+            )}
+          </div>
+        </div>
+
+        {/* Submissions Data Display */}
+        <div className="rounded-2xl bg-white border border-slate-200/80 shadow-xs overflow-hidden">
+          {filteredSubmissions.length === 0 ? (
+            <div className="py-16 text-center space-y-3">
+              <div className="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto">
+                <Users className="w-6 h-6" />
+              </div>
+              <h4 className="text-base font-semibold text-slate-700">No submissions found</h4>
+              <p className="text-xs text-slate-400 max-w-sm mx-auto">
+                Try clearing your search query or selecting a different status filter to view entries.
+              </p>
+            </div>
+          ) : (
+            <>
+              {/* Desktop Table View */}
+              <div className="hidden lg:block overflow-x-auto">
+                <table className="w-full text-left border-collapse">
+                  <thead>
+                    <tr className="bg-slate-50/75 border-b border-slate-200 text-[11px] uppercase tracking-wider font-semibold text-slate-500">
+                      <th className="py-3.5 px-5">Lead & Contact</th>
+                      <th className="py-3.5 px-4">Business</th>
+                      <th className="py-3.5 px-4">Service Required</th>
+                      <th className="py-3.5 px-4">Lead Source</th>
+                      <th className="py-3.5 px-4">Date Submitted</th>
+                      <th className="py-3.5 px-4">Status</th>
+                      <th className="py-3.5 px-5 text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-100 text-xs text-slate-700">
+                    {filteredSubmissions.map((sub) => (
+                      <tr
+                        key={sub.id}
+                        className="hover:bg-slate-50/60 transition-colors group cursor-pointer"
+                        onClick={() => setSelectedSub(sub)}
+                      >
+                        <td className="py-4 px-5">
+                          <div className="font-bold text-slate-900 text-sm">{sub.fullName}</div>
+                          <div className="flex items-center gap-3 text-slate-500 mt-1">
+                            <a
+                              href={`mailto:${sub.email}`}
+                              onClick={(e) => e.stopPropagation()}
+                              className="hover:text-slate-900 flex items-center gap-1"
+                            >
+                              <Mail className="w-3 h-3 text-slate-400" />
+                              <span>{sub.email}</span>
+                            </a>
+                            {sub.phone && (
+                              <a
+                                href={`tel:${sub.phone}`}
+                                onClick={(e) => e.stopPropagation()}
+                                className="hover:text-slate-900 flex items-center gap-1"
+                              >
+                                <Phone className="w-3 h-3 text-slate-400" />
+                                <span>{sub.phone}</span>
+                              </a>
+                            )}
+                          </div>
+                        </td>
+
+                        <td className="py-4 px-4">
+                          <div className="font-semibold text-slate-900 flex items-center gap-1.5">
+                            <Building2 className="w-3.5 h-3.5 text-slate-400" />
+                            <span>{sub.businessName || "N/A"}</span>
+                          </div>
+                        </td>
+
+                        <td className="py-4 px-4">
+                          <span className="inline-flex px-2.5 py-1 rounded-lg bg-slate-100 font-medium text-slate-800 text-[11px]">
+                            {sub.service}
+                          </span>
+                        </td>
+
+                        <td className="py-4 px-4">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-800 font-semibold text-[11px]">
+                            <Share2 className="w-3 h-3 text-amber-600" />
+                            {sub.source}
+                          </span>
+                        </td>
+
+                        <td className="py-4 px-4 text-slate-500 font-mono text-[11px]">
+                          {sub.submittedAt}
+                        </td>
+
+                        <td className="py-4 px-4" onClick={(e) => e.stopPropagation()}>
+                          <select
+                            value={sub.status}
+                            onChange={(e) =>
+                              handleStatusChange(
+                                sub.id,
+                                e.target.value as BookCallSubmission["status"]
+                              )
+                            }
+                            className={`px-3 py-1 rounded-full text-[11px] font-semibold border cursor-pointer focus:outline-none transition-all ${getStatusBadgeStyle(
+                              sub.status
+                            )}`}
+                          >
+                            <option value="New">🟢 New</option>
+                            <option value="Contacted">🟡 Contacted</option>
+                            <option value="Scheduled">🔵 Scheduled</option>
+                            <option value="Archived">⚪ Archived</option>
+                          </select>
+                        </td>
+
+                        <td className="py-4 px-5 text-right" onClick={(e) => e.stopPropagation()}>
+                          <div className="flex items-center justify-end gap-2">
+                            <button
+                              onClick={() => setSelectedSub(sub)}
+                              className="p-1.5 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition-colors"
+                              title="View details"
+                            >
+                              <ArrowUpRight className="w-4 h-4" />
+                            </button>
+                            <button
+                              onClick={() => handleDelete(sub.id, sub.fullName)}
+                              className="p-1.5 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
+                              title="Delete submission"
+                            >
+                              <Trash2 className="w-4 h-4" />
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              {/* Mobile Cards Grid View */}
+              <div className="block lg:hidden divide-y divide-slate-100">
+                {filteredSubmissions.map((sub) => (
+                  <div
+                    key={sub.id}
+                    className="p-4 sm:p-5 space-y-3 hover:bg-slate-50/50 transition-colors"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div>
+                        <h4 className="font-bold text-slate-900 text-base">{sub.fullName}</h4>
+                        <p className="text-xs text-slate-500">{sub.businessName}</p>
+                      </div>
+                      <select
+                        value={sub.status}
+                        onChange={(e) =>
+                          handleStatusChange(
+                            sub.id,
+                            e.target.value as BookCallSubmission["status"]
+                          )
+                        }
+                        className={`px-2.5 py-1 rounded-full text-[10px] font-bold border ${getStatusBadgeStyle(
+                          sub.status
+                        )}`}
+                      >
+                        <option value="New">New</option>
+                        <option value="Contacted">Contacted</option>
+                        <option value="Scheduled">Scheduled</option>
+                        <option value="Archived">Archived</option>
+                      </select>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2 text-xs py-2 bg-slate-50 rounded-xl p-3 border border-slate-100">
+                      <div>
+                        <span className="text-slate-400 block text-[10px] uppercase">Service</span>
+                        <span className="font-semibold text-slate-800">{sub.service}</span>
+                      </div>
+                      <div>
+                        <span className="text-slate-400 block text-[10px] uppercase">Source</span>
+                        <span className="font-semibold text-amber-700">{sub.source}</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between text-xs text-slate-500 pt-1">
+                      <div className="flex items-center gap-3">
+                        <a href={`mailto:${sub.email}`} className="hover:text-slate-900">
+                          <Mail className="w-3.5 h-3.5 inline mr-1 text-slate-400" />
+                          {sub.email}
+                        </a>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <button
+                          onClick={() => setSelectedSub(sub)}
+                          className="px-2.5 py-1 bg-slate-900 text-white rounded-lg text-[11px] font-semibold"
+                        >
+                          View
+                        </button>
+                        <button
+                          onClick={() => handleDelete(sub.id, sub.fullName)}
+                          className="p-1 text-red-500 hover:bg-red-50 rounded-lg"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      </main>
+
+      {/* Lead Detail Modal */}
+      {selectedSub && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden space-y-6 p-6 sm:p-8 relative">
+            <button
+              onClick={() => setSelectedSub(null)}
+              className="absolute top-5 right-5 p-1.5 text-slate-400 hover:text-slate-900 rounded-full hover:bg-slate-100 transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-800 flex items-center justify-center font-bold text-xl">
+                {selectedSub.fullName.charAt(0)}
+              </div>
+              <div>
+                <h3 className="text-xl font-bold font-brand text-slate-900">
+                  {selectedSub.fullName}
+                </h3>
+                <p className="text-xs text-slate-500">ID: {selectedSub.id}</p>
+              </div>
+            </div>
+
+            <div className="space-y-3 bg-slate-50 p-4 rounded-2xl border border-slate-100 text-xs">
+              <div className="flex justify-between py-1 border-b border-slate-200/60">
+                <span className="text-slate-500">Email</span>
+                <a href={`mailto:${selectedSub.email}`} className="font-semibold text-slate-900 underline">
+                  {selectedSub.email}
+                </a>
+              </div>
+              <div className="flex justify-between py-1 border-b border-slate-200/60">
+                <span className="text-slate-500">Phone</span>
+                <a href={`tel:${selectedSub.phone}`} className="font-semibold text-slate-900 underline">
+                  {selectedSub.phone || "Not provided"}
+                </a>
+              </div>
+              <div className="flex justify-between py-1 border-b border-slate-200/60">
+                <span className="text-slate-500">Company / Business</span>
+                <span className="font-semibold text-slate-900">{selectedSub.businessName}</span>
+              </div>
+              <div className="flex justify-between py-1 border-b border-slate-200/60">
+                <span className="text-slate-500">Requested Service</span>
+                <span className="font-semibold text-slate-900">{selectedSub.service}</span>
+              </div>
+              <div className="flex justify-between py-1 border-b border-slate-200/60">
+                <span className="text-slate-500">Lead Source</span>
+                <span className="font-semibold text-amber-700">{selectedSub.source}</span>
+              </div>
+              <div className="flex justify-between py-1">
+                <span className="text-slate-500">Submitted At</span>
+                <span className="font-mono text-slate-700">{selectedSub.submittedAt}</span>
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <Label className="text-xs font-semibold text-slate-600">Update Lead Status</Label>
+              <div className="grid grid-cols-2 gap-2">
+                {(["New", "Contacted", "Scheduled", "Archived"] as const).map((st) => (
+                  <button
+                    key={st}
+                    onClick={() => handleStatusChange(selectedSub.id, st)}
+                    className={`py-2 px-3 rounded-xl text-xs font-semibold border transition-all ${
+                      selectedSub.status === st
+                        ? "bg-slate-900 text-white border-slate-900 shadow-xs"
+                        : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"
+                    }`}
+                  >
+                    {st}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-2">
+              <button
+                onClick={() => handleDelete(selectedSub.id, selectedSub.fullName)}
+                className="text-xs text-red-600 hover:text-red-700 font-semibold flex items-center gap-1"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                Delete Lead
+              </button>
+              <Button
+                onClick={() => setSelectedSub(null)}
+                className="rounded-xl px-5 text-xs font-semibold"
+              >
+                Close
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Add Manual Lead Modal */}
+      {isAddModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-8 space-y-5 relative">
+            <button
+              onClick={() => setIsAddModalOpen(false)}
+              className="absolute top-5 right-5 p-1.5 text-slate-400 hover:text-slate-900 rounded-full hover:bg-slate-100 transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div>
+              <h3 className="text-xl font-bold font-brand text-slate-900">Add New Lead</h3>
+              <p className="text-xs text-slate-500">Manually insert a client inquiry into CRM</p>
+            </div>
+
+            <form onSubmit={handleAddManualLead} className="space-y-4 text-left">
+              <div>
+                <Label htmlFor="m_name">Full Name *</Label>
+                <Input
+                  id="m_name"
+                  required
+                  placeholder="John Doe"
+                  value={newLead.fullName}
+                  onChange={(e) => setNewLead({ ...newLead, fullName: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="m_email">Email *</Label>
+                <Input
+                  id="m_email"
+                  type="email"
+                  required
+                  placeholder="john@company.com"
+                  value={newLead.email}
+                  onChange={(e) => setNewLead({ ...newLead, email: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="m_phone">Phone Number</Label>
+                <Input
+                  id="m_phone"
+                  placeholder="+1 (555) 019-2834"
+                  value={newLead.phone}
+                  onChange={(e) => setNewLead({ ...newLead, phone: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="m_company">Business / Company Name</Label>
+                <Input
+                  id="m_company"
+                  placeholder="Acme Global Inc"
+                  value={newLead.businessName}
+                  onChange={(e) => setNewLead({ ...newLead, businessName: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="m_service">Service</Label>
+                <select
+                  id="m_service"
+                  value={newLead.service}
+                  onChange={(e) => setNewLead({ ...newLead, service: e.target.value })}
+                  className="flex h-10 w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-slate-900"
+                >
+                  <option value="Web Application Development">Web Application Development</option>
+                  <option value="Mobile App Engineering (iOS & Android)">Mobile App Engineering (iOS & Android)</option>
+                  <option value="AI & Workflow Automation">AI & Workflow Automation</option>
+                  <option value="Custom SaaS & Cloud Infrastructure">Custom SaaS & Cloud Infrastructure</option>
+                  <option value="UI/UX & Product Design">UI/UX & Product Design</option>
+                  <option value="Other Custom Solution">Other Custom Solution</option>
+                </select>
+              </div>
+
+              <div className="pt-2 flex items-center justify-end gap-3">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setIsAddModalOpen(false)}
+                  className="rounded-xl text-xs font-semibold"
+                >
+                  Cancel
+                </Button>
+                <Button type="submit" className="rounded-xl text-xs font-semibold bg-slate-900 text-white">
+                  Save Lead
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
