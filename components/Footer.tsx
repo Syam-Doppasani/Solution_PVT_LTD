@@ -36,10 +36,10 @@ export default function Footer() {
   ];
 
   const socialLinks = [
-    { icon: <FaInstagram className="size-5" />, href: "#", label: "Instagram" },
+    { icon: <FaInstagram className="size-5" />, href: "https://www.instagram.com/whitesealabs/", label: "Instagram" },
     { icon: <FaFacebook className="size-5" />, href: "#", label: "Facebook" },
     { icon: <FaTwitter className="size-5" />, href: "#", label: "Twitter" },
-    { icon: <FaLinkedin className="size-5" />, href: "#", label: "LinkedIn" },
+    { icon: <FaLinkedin className="size-5" />, href: "https://www.linkedin.com/company/whitesealabs", label: "LinkedIn" },
   ];
 
   const legalLinks = [

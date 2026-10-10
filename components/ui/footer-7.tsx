@@ -125,7 +125,13 @@ export const Footer7 = ({
                   key={idx}
                   className="font-medium hover:text-white transition-colors duration-200"
                 >
-                  <a href={social.href} aria-label={social.label} className="p-1 inline-block">
+                  <a
+                    href={social.href}
+                    aria-label={social.label}
+                    target={social.href.startsWith("http") ? "_blank" : undefined}
+                    rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="p-1 inline-block hover:scale-110 transition-transform duration-200"
+                  >
                     {social.icon}
                   </a>
                 </li>
