@@ -300,16 +300,18 @@ export default function ServicesSection() {
               }}
             >
               <video
-                key={activeService.videoUrl + "-" + activeIndex}
+                key={activeService.videoUrl}
                 src={activeService.videoUrl}
                 autoPlay
                 loop
                 muted
                 playsInline
-                preload="metadata"
+                preload="auto"
                 className="w-full h-full object-cover pointer-events-none"
                 style={{
                   mixBlendMode: "multiply",
+                  transform: "translateZ(0)",
+                  willChange: "transform",
                 }}
               />
             </div>
@@ -420,16 +422,18 @@ export default function ServicesSection() {
               }}
             >
               <video
-                key={"reflect-" + activeService.videoUrl + "-" + activeIndex}
+                key={"reflect-" + activeService.videoUrl}
                 src={activeService.videoUrl}
                 autoPlay
                 loop
                 muted
                 playsInline
-                preload="metadata"
+                preload="auto"
                 className="w-full h-full object-cover"
                 style={{
                   mixBlendMode: "multiply",
+                  transform: "translateZ(0)",
+                  willChange: "transform",
                 }}
                 aria-hidden
               />

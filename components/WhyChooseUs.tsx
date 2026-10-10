@@ -155,10 +155,13 @@ export default function WhyChooseUs() {
                   muted
                   playsInline
                   loop
+                  preload="auto"
                   aria-label="Why Choose Us visual animation"
                   className="w-full h-auto object-contain pointer-events-none select-none"
                   style={{
                     mixBlendMode: "multiply",
+                    transform: "translateZ(0)",
+                    willChange: "transform",
                   }}
                 />
               </div>
@@ -193,11 +196,14 @@ export default function WhyChooseUs() {
                     muted
                     playsInline
                     loop
+                    preload="auto"
                     tabIndex={-1}
                     aria-hidden="true"
                     className="w-full h-auto object-contain blur-[1px]"
                     style={{
                       mixBlendMode: "multiply",
+                      transform: "translateZ(0)",
+                      willChange: "transform",
                     }}
                   />
                 </div>
