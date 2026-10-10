@@ -11,7 +11,7 @@ import {
   Users,
   CheckCircle2,
 } from "lucide-react";
-import { WorksWheel, type WorksWheelItem } from "@/components/ui/works-wheel";
+import type { WorksWheelItem } from "@/components/ui/works-wheel";
 
 const WHY_US_WHEEL_ITEMS: WorksWheelItem[] = [
   {
@@ -211,14 +211,97 @@ export default function WhyChooseUs() {
             </div>
           </div>
 
-          {/* ── RIGHT COLUMN: Interactive 3D WorksWheel Component (Seamlessly Positioned Next To Video) ── */}
-          <div className="lg:col-span-7 relative h-[580px] sm:h-[650px] md:h-[720px] lg:h-[760px] w-full lg:-ml-6 xl:-ml-10 z-20">
-            <WorksWheel
-              items={WHY_US_WHEEL_ITEMS}
-              label="Why Choose Us"
-              action="Explore"
-              className="bg-transparent h-full w-full"
-            />
+          {/* ── RIGHT COLUMN: Clean Normal Grid of Why Choose Us Cards ── */}
+          <div className="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5.5 z-20">
+            {WHY_US_WHEEL_ITEMS.map((item) => {
+              const IconComponent = item.icon;
+
+              return (
+                <a
+                  key={item.number}
+                  href={item.href || "#inquiry"}
+                  className="group relative flex flex-col justify-between rounded-2xl sm:rounded-3xl p-5 sm:p-6 bg-white/[0.58] hover:bg-white/[0.78] backdrop-blur-2xl backdrop-saturate-[180%] border border-white/85 hover:border-white shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(255,255,255,0.3),0_10px_30px_-6px_rgba(15,23,42,0.06)] hover:shadow-[inset_0_2px_3px_rgba(255,255,255,1),0_16px_36px_-8px_rgba(15,23,42,0.09)] hover:-translate-y-1 transition-all duration-300 overflow-hidden select-none cursor-pointer"
+                >
+                  {/* Diagonal Water Glass Gloss Sheen */}
+                  <div
+                    className="absolute inset-0 bg-gradient-to-br from-white/65 via-white/15 to-transparent pointer-events-none rounded-2xl sm:rounded-3xl"
+                    aria-hidden="true"
+                  />
+
+                  {/* Top Specular Water Glint */}
+                  <div
+                    className="absolute top-0 inset-x-6 sm:inset-x-8 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none"
+                    aria-hidden="true"
+                  />
+
+                  <div className="relative z-10 flex flex-col h-full justify-between">
+                    <div>
+                      {/* Top: Icon Bubble & Number Pill */}
+                      <div className="flex items-center justify-between gap-2">
+                        {IconComponent ? (
+                          <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/65 group-hover:bg-white/90 backdrop-blur-xl border border-white/90 shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),0_4px_12px_rgba(0,0,0,0.04)] flex items-center justify-center text-[#0A0A0C] group-hover:scale-105 transition-all duration-300">
+                            <IconComponent className="w-5 h-5 text-[#0A0A0C] transition-transform duration-300 group-hover:scale-110" />
+                          </div>
+                        ) : null}
+
+                        {item.number ? (
+                          <div className="inline-flex items-center px-3 py-1 rounded-full bg-white/55 backdrop-blur-md border border-white/75 shadow-[inset_0_0.8px_1px_rgba(255,255,255,0.8)]">
+                            <span className="font-mono text-xs font-bold text-neutral-800 tracking-wider">
+                              {item.number}
+                            </span>
+                          </div>
+                        ) : null}
+                      </div>
+
+                      {/* Category Tagline */}
+                      {item.category ? (
+                        <div className="mt-3.5 sm:mt-4">
+                          <span className="font-ui text-[11px] sm:text-[12px] font-semibold tracking-wider uppercase text-neutral-500 line-clamp-1 block">
+                            {item.category}
+                          </span>
+                        </div>
+                      ) : null}
+
+                      {/* Question Title */}
+                      <h3 className="font-brand text-[17px] sm:text-[19px] font-bold text-[#0A0A0C] tracking-[-0.025em] leading-[1.25] mt-1.5 group-hover:text-black transition-colors">
+                        {item.title}
+                      </h3>
+
+                      {/* Answer / Description */}
+                      {item.description ? (
+                        <p className="font-ui text-[13px] sm:text-[14px] leading-[1.55] text-neutral-600 font-normal mt-2">
+                          {item.description}
+                        </p>
+                      ) : null}
+
+                      {/* Deliverables / Capabilities Tags */}
+                      {item.tags && item.tags.length > 0 ? (
+                        <div className="flex flex-wrap gap-1.5 mt-3 sm:mt-4">
+                          {item.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="inline-flex items-center px-2.5 py-1 rounded-lg font-ui text-[10.5px] sm:text-[11px] font-medium bg-white/55 hover:bg-white/75 backdrop-blur-md text-neutral-700 border border-white/75 shadow-[inset_0_0.8px_1px_rgba(255,255,255,0.8)] transition-colors"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
+
+                    {/* Bottom Action CTA */}
+                    <div className="mt-4 pt-3 border-t border-black/[0.06] flex items-center justify-between">
+                      <span className="font-ui text-[12px] sm:text-[13px] font-semibold text-neutral-800 group-hover:text-[#0A0A0C] transition-colors">
+                        Explore
+                      </span>
+                      <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] border border-white/20 text-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.3),0_4px_12px_rgba(0,0,0,0.2)] group-hover:scale-105 transition-all duration-200">
+                        <ArrowRight className="w-3.5 h-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
+                      </div>
+                    </div>
+                  </div>
+                </a>
+              );
+            })}
           </div>
         </div>
       </div>
