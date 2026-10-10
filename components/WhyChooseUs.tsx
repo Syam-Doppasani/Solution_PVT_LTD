@@ -282,11 +282,11 @@ export default function WhyChooseUs() {
           {/* CTA Action Button */}
           <div className="mt-5 sm:mt-6 flex items-center justify-center">
             <a
-              href="#inquiry"
+              href="/book-a-call"
               id="whyus-cta-primary"
               className="group relative inline-flex items-center justify-center gap-2 h-11 sm:h-12 px-6 sm:px-7 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] border border-white/20 text-white font-medium text-[14px] sm:text-[15px] tracking-[-0.01em] shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.4),0_10px_20px_-4px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_16px_28px_-4px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
             >
-              <span>Get Started</span>
+              <span>Book A Call</span>
               <ArrowRight
                 className="w-4 h-4 text-white ml-0.5 transition-transform duration-200 group-hover:translate-x-1"
                 aria-hidden="true"

@@ -96,10 +96,10 @@ export default function OurWorkPage() {
 
               <div className="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-3">
                 <a
-                  href="/#inquiry"
+                  href="/book-a-call"
                   className="group relative inline-flex items-center justify-center gap-2 h-12 px-7 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] border border-white/20 text-white font-medium text-[15px] shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:scale-[0.98] transition-all cursor-pointer"
                 >
-                  <span>Schedule Engineering Discovery</span>
+                  <span>Book A Call</span>
                   <ArrowRight className="w-4 h-4 text-white transition-transform group-hover:translate-x-1" />
                 </a>
               </div>

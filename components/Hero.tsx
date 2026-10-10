@@ -303,13 +303,13 @@ export default function Hero() {
 
         {/* CTA Buttons */}
         <div className="mt-5 sm:mt-6 md:mt-7 flex flex-row items-center justify-center gap-3.5 sm:gap-4 w-full sm:w-auto">
-          {/* Primary CTA — Get Started → */}
+          {/* Primary CTA — Book A Call → */}
           <a
-            href="#inquiry"
+            href="/book-a-call"
             id="hero-cta-primary"
             className="group relative inline-flex items-center justify-center gap-2 h-12 sm:h-13 px-7 sm:px-8 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] border border-white/20 text-white font-medium text-[15px] sm:text-[16px] tracking-[-0.01em] shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.4),0_12px_24px_-4px_rgba(0,0,0,0.35)] hover:shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_18px_32px_-4px_rgba(0,0,0,0.45)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black"
           >
-            <span>Get Started</span>
+            <span>Book A Call</span>
             <ArrowRight className="w-4 h-4 text-white ml-0.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
           </a>
 

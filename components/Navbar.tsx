@@ -379,16 +379,16 @@ export default function Navbar() {
               <Search className={isSqueezed ? "w-3.5 h-3.5" : "w-4 h-4"} />
             </a>
 
-            {/* Get Started Pill Button */}
+            {/* Book A Call Pill Button */}
             <a
-              href="/#inquiry"
+              href="/book-a-call"
               className={`group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] border border-white/20 text-white font-medium tracking-[-0.01em] shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.35),0_4px_12px_-2px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_8px_18px_-2px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 cursor-pointer ${
                 isSqueezed
                   ? "px-3.5 sm:px-4 py-1.5 sm:py-2 text-[12px] sm:text-[12.5px]"
                   : "px-4 sm:px-5 py-2 sm:py-2.5 text-[12.5px] sm:text-[13px] md:text-[13.5px]"
               }`}
             >
-              <span>Get Started</span>
+              <span>Book A Call</span>
               <ArrowRight className="w-3.5 h-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
 
@@ -468,11 +468,11 @@ export default function Navbar() {
 
               <div className="pt-3">
                 <a
-                  href="/#inquiry"
+                  href="/book-a-call"
                   onClick={() => setMobileMenuOpen(false)}
                   className="flex items-center justify-center gap-2 w-full py-3 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] text-white text-[14px] font-medium shadow-md"
                 >
-                  <span>Schedule Engineering Discovery</span>
+                  <span>Book A Call</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
