@@ -68,10 +68,8 @@ export default function Home() {
         {/* 2. Core Services (Immediate Load) */}
         <ServicesSection />
 
-        {/* 3. Why Choose Us (Lazy Loaded on Scroll) */}
-        <LazySection id="why-us" minHeight="min-h-[600px]">
-          <WhyChooseUs />
-        </LazySection>
+        {/* 3. Why Choose Us (Sticky Pinning Scroll Wheel) */}
+        <WhyChooseUs />
 
         {/* 4. Problem -> Solution Transformation Matrix (Lazy Loaded on Scroll) */}
         <LazySection id="problem-solution" minHeight="min-h-[600px]">

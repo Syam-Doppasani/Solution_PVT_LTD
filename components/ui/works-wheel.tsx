@@ -7,7 +7,7 @@
 // Scroll or drag to turn the drum to the next Why Choose Us card.
 
 import * as React from "react";
-import { ArrowRight, ArrowDown } from "lucide-react";
+import { ArrowRight, ArrowDown, ArrowUp } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 
@@ -199,30 +199,28 @@ export function WorksWheel({
     return () => clearInterval(timer);
   }, [to, count]);
 
-  // Native Sticky Page Scroll Sync: Maps section scroll position smoothly to card progression (1 -> count)
+  // Optional mouse wheel step turn over card stage
   React.useEffect(() => {
-    const handleScroll = () => {
-      const section = stageRef.current?.closest("section");
-      if (!section) return;
+    const el = stageRef.current;
+    if (!el) return;
 
-      const rect = section.getBoundingClientRect();
-      const windowHeight = window.innerHeight;
-      const totalScrollable = rect.height - windowHeight;
-      if (totalScrollable <= 0) return;
+    const onWheel = (event: WheelEvent) => {
+      // Turn card wheel when mouse is hovering over the card stage
+      userInteractedAt.current = Date.now();
+      const isDown = event.deltaY > 0;
+      const isUp = event.deltaY < 0;
+      const currentCard = Math.round(target.current);
 
-      // Calculate scroll progress from 0 (top of section pinned) to 1 (bottom of section reached)
-      const currentScroll = -rect.top;
-      const progress = clamp(currentScroll / totalScrollable, 0, 1);
-
-      // Map progress (0 -> 1) to target card index (1 -> count)
-      const cardTarget = 1 + progress * (count - 1);
-      to(cardTarget);
+      if ((isDown && currentCard < count) || (isUp && currentCard > 1)) {
+        event.preventDefault();
+        const next = isDown ? currentCard + 1 : currentCard - 1;
+        to(next);
+      }
     };
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [count, to]);
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [to, count]);
 
   const drag = React.useRef<number | null>(null);
   const settling = React.useRef(0);
@@ -399,12 +397,41 @@ export function WorksWheel({
         </div>
       </div>
 
-      {/* Minimalist Floating Down Arrow Indicator */}
-      {active + 1 < count ? (
-        <div className="pointer-events-none absolute bottom-5 right-5 sm:bottom-7 sm:right-7 z-30 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/70 hover:bg-white/90 backdrop-blur-xl border border-white/85 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_4px_14px_rgba(0,0,0,0.08)] flex items-center justify-center text-[#0A0A0C] transition-all">
-          <ArrowDown className="w-4 h-4 sm:w-4.5 sm:h-4.5 text-[#0A0A0C] animate-bounce" />
+      {/* Sleek Interactive Up & Down Navigation Control Cluster */}
+      <div className="absolute bottom-4 right-4 sm:bottom-6 sm:right-6 z-30 flex items-center gap-2 select-none">
+        {/* Card Counter Pill */}
+        <div className="px-3 py-1.5 rounded-full bg-white/75 backdrop-blur-xl border border-white/90 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_4px_14px_rgba(0,0,0,0.06)] font-mono text-xs font-bold text-neutral-800">
+          {active + 1} / {count}
         </div>
-      ) : null}
+
+        {/* Up Arrow Button */}
+        <button
+          type="button"
+          onClick={() => {
+            userInteractedAt.current = Date.now();
+            to(Math.max(1, Math.round(target.current) - 1));
+          }}
+          disabled={active === 0}
+          aria-label="Previous card"
+          className="w-8.5 h-8.5 sm:w-9.5 sm:h-9.5 rounded-full bg-white/75 hover:bg-white/95 backdrop-blur-xl border border-white/90 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_4px_14px_rgba(0,0,0,0.08)] flex items-center justify-center text-[#0A0A0C] transition-all duration-200 active:scale-95 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <ArrowUp className="w-4 h-4 text-[#0A0A0C]" />
+        </button>
+
+        {/* Down Arrow Button */}
+        <button
+          type="button"
+          onClick={() => {
+            userInteractedAt.current = Date.now();
+            to(Math.min(count, Math.round(target.current) + 1));
+          }}
+          disabled={active === count - 1}
+          aria-label="Next card"
+          className="w-8.5 h-8.5 sm:w-9.5 sm:h-9.5 rounded-full bg-white/75 hover:bg-white/95 backdrop-blur-xl border border-white/90 shadow-[inset_0_1px_1px_rgba(255,255,255,0.95),0_4px_14px_rgba(0,0,0,0.08)] flex items-center justify-center text-[#0A0A0C] transition-all duration-200 active:scale-95 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          <ArrowDown className="w-4 h-4 text-[#0A0A0C]" />
+        </button>
+      </div>
     </section>
   );
 }
