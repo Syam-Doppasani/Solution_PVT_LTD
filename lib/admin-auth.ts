@@ -233,11 +233,11 @@ export async function loginWithBiometric(): Promise<{
   }
 
   const users = getAdminUsers();
-  const allCreds: { rawId: number[]; admin: AdminUser }[] = [];
+  const allCreds: { id: string; rawId: number[]; admin: AdminUser }[] = [];
 
   users.forEach((user) => {
     (user.biometrics || []).forEach((b) => {
-      allCreds.push({ rawId: b.rawId, admin: user });
+      allCreds.push({ id: b.id, rawId: b.rawId, admin: user });
     });
   });
 
@@ -270,11 +270,15 @@ export async function loginWithBiometric(): Promise<{
     })) as PublicKeyCredential | null;
 
     if (assertion) {
-      // Find matching admin user
       const assertionRawId = Array.from(new Uint8Array(assertion.rawId));
-      const matched = allCreds.find((c) =>
-        c.rawId.every((val, index) => val === assertionRawId[index])
-      ) || allCreds[0];
+
+      // Strict match by credential string ID or exact byte array match
+      const matched = allCreds.find(
+        (c) =>
+          c.id === assertion.id ||
+          (c.rawId.length === assertionRawId.length &&
+            c.rawId.every((val, index) => val === assertionRawId[index]))
+      );
 
       if (matched && matched.admin) {
         localStorage.setItem(AUTH_SESSION_KEY, matched.admin.id);
@@ -282,6 +286,11 @@ export async function loginWithBiometric(): Promise<{
           success: true,
           admin: matched.admin,
           message: `Fingerprint verified! Welcome back, ${matched.admin.fullName}.`,
+        };
+      } else {
+        return {
+          success: false,
+          message: "Fingerprint credential was not recognized for any registered admin account.",
         };
       }
     }
