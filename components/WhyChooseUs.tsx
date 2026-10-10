@@ -81,23 +81,25 @@ export default function WhyChooseUs() {
     <section
       id="why-us"
       aria-label="Why Choose Us"
-      className="relative w-full bg-[#F5F3EF] text-[#0A0A0C] scroll-mt-24 sm:scroll-mt-28 pt-16 sm:pt-20 md:pt-24 pb-16 sm:pb-20 md:pb-24 border-b border-black/[0.06] overflow-hidden select-none"
+      className="relative w-full h-[300vh] sm:h-[340vh] bg-[#F5F3EF] text-[#0A0A0C] border-b border-black/[0.06] select-none"
     >
-      {/* ── Background Layer: Subtle Warm Ambient Studio Lighting (Matching Hero) ── */}
-      <div
-        className="absolute top-[6%] left-[-6%] w-[520px] h-[520px] rounded-full bg-gradient-to-tr from-amber-100/20 via-orange-50/10 to-transparent blur-[140px] pointer-events-none z-0"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute top-[10%] right-[-6%] w-[520px] h-[520px] rounded-full bg-gradient-to-tl from-sky-100/15 via-indigo-50/10 to-transparent blur-[140px] pointer-events-none z-0"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute top-[18%] left-1/2 -translate-x-1/2 w-[650px] h-[360px] rounded-full bg-[#F5F3EF]/80 blur-[80px] pointer-events-none z-0"
-        aria-hidden="true"
-      />
+      {/* Sticky Full-Viewport Container for Card Wheel Scroll Pinning */}
+      <div className="sticky top-0 h-screen w-full flex flex-col justify-center overflow-hidden py-4 sm:py-6">
+        {/* ── Background Layer: Subtle Warm Ambient Studio Lighting (Matching Hero) ── */}
+        <div
+          className="absolute top-[6%] left-[-6%] w-[520px] h-[520px] rounded-full bg-gradient-to-tr from-amber-100/20 via-orange-50/10 to-transparent blur-[140px] pointer-events-none z-0"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute top-[10%] right-[-6%] w-[520px] h-[520px] rounded-full bg-gradient-to-tl from-sky-100/15 via-indigo-50/10 to-transparent blur-[140px] pointer-events-none z-0"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute top-[18%] left-1/2 -translate-x-1/2 w-[650px] h-[360px] rounded-full bg-[#F5F3EF]/80 blur-[80px] pointer-events-none z-0"
+          aria-hidden="true"
+        />
 
-      <div className="relative w-full max-w-[1700px] 2xl:max-w-[1850px] mx-auto px-4 sm:px-6 lg:px-8 z-10">
+        <div className="relative w-full max-w-[1700px] 2xl:max-w-[1850px] mx-auto px-4 sm:px-6 lg:px-8 z-10">
         {/* ================================================================= */}
         {/* 1. SECTION HEADER: Title & Tagline On Top (Matching Hero Style)   */}
         {/* ================================================================= */}
@@ -222,6 +224,7 @@ export default function WhyChooseUs() {
           </div>
         </div>
       </div>
-    </section>
-  );
+    </div>
+  </section>
+);
 }

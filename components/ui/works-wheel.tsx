@@ -199,41 +199,30 @@ export function WorksWheel({
     return () => clearInterval(timer);
   }, [to, count]);
 
+  // Native Sticky Page Scroll Sync: Maps section scroll position smoothly to card progression (1 -> count)
   React.useEffect(() => {
-    // Attach listener to entire section container so scrolling anywhere over Why Choose Us pins page until cards complete
-    const el = stageRef.current?.closest("section") || stageRef.current;
-    if (!el) return;
+    const handleScroll = () => {
+      const section = stageRef.current?.closest("section");
+      if (!section) return;
 
-    const onWheel = (event: WheelEvent) => {
-      const isDown = event.deltaY > 0;
-      const isUp = event.deltaY < 0;
+      const rect = section.getBoundingClientRect();
+      const windowHeight = window.innerHeight;
+      const totalScrollable = rect.height - windowHeight;
+      if (totalScrollable <= 0) return;
 
-      // Ensure cards complete full 1 -> count cycle on downward scroll
-      // and full count -> 1 cycle on upward scroll before allowing page scroll to release
-      const canScrollDown = target.current < count - 0.05;
-      const canScrollUp = target.current > 1.05;
+      // Calculate scroll progress from 0 (top of section pinned) to 1 (bottom of section reached)
+      const currentScroll = -rect.top;
+      const progress = clamp(currentScroll / totalScrollable, 0, 1);
 
-      if ((isDown && canScrollDown) || (isUp && canScrollUp)) {
-        event.preventDefault();
-        userInteractedAt.current = Date.now();
-        const next = target.current + event.deltaY / WHEEL_UNITS;
-        to(next);
-        window.clearTimeout(settling.current);
-        settling.current = window.setTimeout(
-          () => to(Math.round(target.current)),
-          SETTLE,
-        );
-      }
-      // When at Card count (on scroll down) or Card 1 (on scroll up), wheel does not intercept,
-      // allowing seamless page navigation to next or previous section!
+      // Map progress (0 -> 1) to target card index (1 -> count)
+      const cardTarget = 1 + progress * (count - 1);
+      to(cardTarget);
     };
 
-    el.addEventListener("wheel", onWheel, { passive: false });
-    return () => {
-      el.removeEventListener("wheel", onWheel);
-      window.clearTimeout(settling.current);
-    };
-  }, [to, count]);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [count, to]);
 
   const drag = React.useRef<number | null>(null);
   const settling = React.useRef(0);
