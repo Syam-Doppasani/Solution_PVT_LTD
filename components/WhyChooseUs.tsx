@@ -21,7 +21,7 @@ const WHY_US_WHEEL_ITEMS: WorksWheelItem[] = [
       "You own 100% of the source code, repository, patents, and intellectual property from day one. No vendor lock-in or hidden licensing fees.",
     icon: ShieldCheck,
     tags: ["100% IP Transfer", "Full Repo Access", "Zero Lock-In"],
-    href: "#inquiry",
+    href: "/book-a-call",
   },
   {
     number: "02",
@@ -31,7 +31,7 @@ const WHY_US_WHEEL_ITEMS: WorksWheelItem[] = [
       "We begin with a comprehensive workflow audit and fixed milestone scoping to eliminate ambiguity and prevent surprise cost overruns.",
     icon: Workflow,
     tags: ["Workflow Audit", "Fixed Milestones", "Transparent Costs"],
-    href: "#inquiry",
+    href: "/book-a-call",
   },
   {
     number: "03",
@@ -41,7 +41,7 @@ const WHY_US_WHEEL_ITEMS: WorksWheelItem[] = [
       "You receive weekly clickable staging builds and interactive prototypes, giving you full visibility and continuous feedback as features are built.",
     icon: Rocket,
     tags: ["Weekly Staging", "Interactive Demos", "Rapid Feedback"],
-    href: "#inquiry",
+    href: "/book-a-call",
   },
   {
     number: "04",
@@ -51,7 +51,7 @@ const WHY_US_WHEEL_ITEMS: WorksWheelItem[] = [
       "We are tech-agnostic and select the exact high-performance stack (Next.js, Python, Cloud, AI) tailored to your business needs and scalability.",
     icon: Code2,
     tags: ["Tech Agnostic", "Modern Frameworks", "Cloud Native"],
-    href: "#inquiry",
+    href: "/book-a-call",
   },
   {
     number: "05",
@@ -61,7 +61,7 @@ const WHY_US_WHEEL_ITEMS: WorksWheelItem[] = [
       "You collaborate directly with senior full-stack engineers and architects. Zero junior handoffs or opaque account management layers.",
     icon: Users,
     tags: ["Senior Engineers", "Direct Access", "No Junior Handoffs"],
-    href: "#inquiry",
+    href: "/book-a-call",
   },
   {
     number: "06",
@@ -71,7 +71,7 @@ const WHY_US_WHEEL_ITEMS: WorksWheelItem[] = [
       "We deliver 24/7 automated monitoring, cloud infrastructure scaling, and thorough team training for a seamless, hassle-free transition.",
     icon: CheckCircle2,
     tags: ["24/7 Monitoring", "Auto-Scaling", "Team Training"],
-    href: "#inquiry",
+    href: "/book-a-call",
   },
 ];
 
@@ -80,7 +80,7 @@ function WhyUsCard({ item }: { item: WorksWheelItem }) {
 
   return (
     <a
-      href={item.href || "#inquiry"}
+      href={item.href || "/book-a-call"}
       className="group relative flex flex-col justify-between rounded-xl sm:rounded-2xl lg:rounded-3xl p-3.5 sm:p-5 lg:p-5.5 xl:p-6 bg-white/[0.58] hover:bg-white/[0.78] backdrop-blur-2xl backdrop-saturate-[180%] border border-white/85 hover:border-white shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(255,255,255,0.3),0_10px_30px_-6px_rgba(15,23,42,0.06)] hover:shadow-[inset_0_2px_3px_rgba(255,255,255,1),0_16px_36px_-8px_rgba(15,23,42,0.09)] hover:-translate-y-1 transition-all duration-300 overflow-hidden select-none cursor-pointer h-full"
     >
       {/* Diagonal Water Glass Gloss Sheen */}

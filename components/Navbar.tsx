@@ -240,68 +240,6 @@ export default function Navbar() {
         },
       ],
     },
-    {
-      id: 4,
-      label: "Process",
-      footer: {
-        label: "View 6-Phase Engineering Roadmap",
-        description: "From discovery to launch and telemetry tuning",
-        href: "/#process",
-      },
-      subMenus: [
-        {
-          title: "Engineering Roadmap",
-          items: [
-            {
-              label: "Phase 01: Discover",
-              description: "Deep operational audit, workflow breakdown & constraints",
-              icon: Search,
-              href: "/#process",
-            },
-            {
-              label: "Phase 02: Plan",
-              description: "Architecture blueprints, database schema & milestones",
-              icon: FileText,
-              href: "/#process",
-            },
-            {
-              label: "Phase 03: Design",
-              description: "Figma interactive clickable prototype & design tokens",
-              icon: Layers,
-              href: "/#process",
-            },
-          ],
-        },
-        {
-          title: "Execution & Scale",
-          items: [
-            {
-              label: "Phase 04: Build",
-              description: "Modular full-stack TypeScript & automated test suites",
-              icon: Cpu,
-              href: "/#process",
-            },
-            {
-              label: "Phase 05: Launch",
-              description: "Load testing, CI/CD pipeline & zero-downtime cutover",
-              icon: Rocket,
-              href: "/#process",
-            },
-            {
-              label: "Phase 06: Improve",
-              description: "Real-time error telemetry & query performance tuning",
-              icon: Activity,
-              href: "/#process",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 5,
-      label: "Inquiry",
-      link: "/#inquiry",
-    },
   ];
 
   return (

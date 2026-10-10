@@ -18,10 +18,6 @@ const ProblemSolutionMatrix = dynamic(
   }
 );
 
-const ProcessSection = dynamic(() => import("../components/ProcessSection"), {
-  loading: () => <div className="min-h-[500px] w-full" />,
-});
-
 const CaseStudies = dynamic(() => import("../components/CaseStudies"), {
   loading: () => <div className="min-h-[500px] w-full" />,
 });
@@ -36,13 +32,6 @@ const TechStackSection = dynamic(
 const WhoWeServe = dynamic(() => import("../components/WhoWeServe"), {
   loading: () => <div className="min-h-[400px] w-full" />,
 });
-
-const ProjectInquiryForm = dynamic(
-  () => import("../components/ProjectInquiryForm"),
-  {
-    loading: () => <div className="min-h-[500px] w-full" />,
-  }
-);
 
 const Footer = dynamic(() => import("../components/Footer"), {
   loading: () => <div className="min-h-[300px] w-full bg-[#0A0A0C]" />,
@@ -68,7 +57,7 @@ export default function Home() {
         {/* 2. Core Services (Immediate Load) */}
         <ServicesSection />
 
-        {/* 3. Why Choose Us (Sticky Pinning Scroll Wheel) */}
+        {/* 3. Why Choose Us */}
         <WhyChooseUs />
 
         {/* 4. Problem -> Solution Transformation Matrix (Lazy Loaded on Scroll) */}
@@ -76,29 +65,19 @@ export default function Home() {
           <ProblemSolutionMatrix />
         </LazySection>
 
-        {/* 5. 6-Phase Engineering Process (Lazy Loaded on Scroll) */}
-        <LazySection id="process" minHeight="min-h-[600px]">
-          <ProcessSection />
-        </LazySection>
-
-        {/* 6. Selected Work & Case Studies (Lazy Loaded on Scroll) */}
+        {/* 5. Selected Work & Case Studies (Lazy Loaded on Scroll) */}
         <LazySection id="work" minHeight="min-h-[600px]">
           <CaseStudies />
         </LazySection>
 
-        {/* 7. Technology-Agnostic Stack Capabilities (Lazy Loaded on Scroll) */}
+        {/* 6. Technology-Agnostic Stack Capabilities (Lazy Loaded on Scroll) */}
         <LazySection id="tech-stack" minHeight="min-h-[500px]">
           <TechStackSection />
         </LazySection>
 
-        {/* 8. Who We Serve (Lazy Loaded on Scroll) */}
+        {/* 7. Who We Serve (Lazy Loaded on Scroll) */}
         <LazySection id="who-we-serve" minHeight="min-h-[500px]">
           <WhoWeServe />
-        </LazySection>
-
-        {/* 9. Interactive Project Inquiry System (Lazy Loaded on Scroll) */}
-        <LazySection id="inquiry" minHeight="min-h-[600px]">
-          <ProjectInquiryForm />
         </LazySection>
       </main>
 
