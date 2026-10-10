@@ -24,7 +24,16 @@ import {
   ChevronDown,
   X,
   UserPlus,
-  ExternalLink
+  ExternalLink,
+  Lock,
+  KeyRound,
+  Fingerprint,
+  LogOut,
+  Settings,
+  AlertCircle,
+  Eye,
+  EyeOff,
+  Smartphone
 } from "lucide-react";
 import {
   BookCallSubmission,
@@ -34,11 +43,40 @@ import {
   exportSubmissionsCSV,
   addSubmission,
 } from "@/lib/crm-store";
+import {
+  isAuthenticated,
+  loginWithPassword,
+  logoutAdmin,
+  isBiometricSupported,
+  hasRegisteredBiometric,
+  registerBiometricPasskey,
+  loginWithBiometric,
+  updateAdminCredentials,
+} from "@/lib/admin-auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
 export default function AdminCRMPage() {
+  // Auth state
+  const [authenticated, setAuthenticated] = useState(false);
+  const [authChecked, setAuthChecked] = useState(false);
+  const [usernameInput, setUsernameInput] = useState("admin");
+  const [passwordInput, setPasswordInput] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [authError, setAuthError] = useState<string | null>(null);
+  const [biometricAvailable, setBiometricAvailable] = useState(false);
+  const [biometricRegistered, setBiometricRegistered] = useState(false);
+  const [biometricLoading, setBiometricLoading] = useState(false);
+
+  // Settings Modal state
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [newUsername, setNewUsername] = useState("admin");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [settingsMsg, setSettingsMsg] = useState<{ type: "success" | "error"; text: string } | null>(null);
+
+  // CRM Data state
   const [submissions, setSubmissions] = useState<BookCallSubmission[]>([]);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<string>("ALL");
@@ -58,18 +96,101 @@ export default function AdminCRMPage() {
     source: "LinkedIn",
   });
 
+  useEffect(() => {
+    const isAuth = isAuthenticated();
+    setAuthenticated(isAuth);
+    setAuthChecked(true);
+
+    const isBioSupported = isBiometricSupported();
+    setBiometricAvailable(isBioSupported);
+    setBiometricRegistered(hasRegisteredBiometric());
+
+    if (isAuth) {
+      setSubmissions(getSubmissions());
+    }
+  }, []);
+
   const reloadData = () => {
     const data = getSubmissions();
     setSubmissions(data);
   };
 
-  useEffect(() => {
-    reloadData();
-  }, []);
-
   const showToast = (msg: string) => {
     setToastMessage(msg);
     setTimeout(() => setToastMessage(null), 3500);
+  };
+
+  // Login handler with username & password
+  const handlePasswordLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError(null);
+
+    const success = loginWithPassword(usernameInput, passwordInput);
+    if (success) {
+      setAuthenticated(true);
+      setSubmissions(getSubmissions());
+      setPasswordInput("");
+      showToast("Welcome to WhiteSea Admin CRM!");
+    } else {
+      setAuthError("Invalid username or password. Default is admin / admin123");
+    }
+  };
+
+  // Biometric / Fingerprint Login handler
+  const handleBiometricLogin = async () => {
+    setAuthError(null);
+    setBiometricLoading(true);
+
+    if (!biometricRegistered) {
+      setAuthError("No fingerprint registered yet. Please log in with Username & Password first to pair your phone sensor.");
+      setBiometricLoading(false);
+      return;
+    }
+
+    const res = await loginWithBiometric();
+    setBiometricLoading(false);
+
+    if (res.success) {
+      setAuthenticated(true);
+      setSubmissions(getSubmissions());
+      showToast("Fingerprint verified! Access granted.");
+    } else {
+      setAuthError(res.message);
+    }
+  };
+
+  // Pair / Register Fingerprint on Current Device
+  const handleRegisterBiometric = async () => {
+    setBiometricLoading(true);
+    setSettingsMsg(null);
+    const res = await registerBiometricPasskey();
+    setBiometricLoading(false);
+
+    if (res.success) {
+      setBiometricRegistered(true);
+      setSettingsMsg({ type: "success", text: "Phone Fingerprint registered successfully! You can now log in using your fingerprint." });
+      showToast("Biometric fingerprint linked!");
+    } else {
+      setSettingsMsg({ type: "error", text: res.message });
+    }
+  };
+
+  const handleLogout = () => {
+    logoutAdmin();
+    setAuthenticated(false);
+    showToast("Logged out of Admin CRM.");
+  };
+
+  const handleUpdatePassword = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (newPassword && newPassword !== confirmPassword) {
+      setSettingsMsg({ type: "error", text: "Passwords do not match!" });
+      return;
+    }
+    updateAdminCredentials(newUsername, newPassword || "admin123");
+    setSettingsMsg({ type: "success", text: "Admin credentials updated successfully!" });
+    setNewPassword("");
+    setConfirmPassword("");
   };
 
   const handleStatusChange = (id: string, newStatus: BookCallSubmission["status"]) => {
@@ -158,6 +279,156 @@ export default function AdminCRMPage() {
     }
   };
 
+  if (!authChecked) {
+    return (
+      <div className="min-h-screen bg-[#F8FAFC] flex items-center justify-center">
+        <div className="flex items-center gap-3 text-slate-500 font-ui text-sm">
+          <RefreshCw className="w-5 h-5 animate-spin text-slate-900" />
+          <span>Verifying Admin Session...</span>
+        </div>
+      </div>
+    );
+  }
+
+  // UNAUTHENTICATED LOGIN SCREEN
+  if (!authenticated) {
+    return (
+      <div className="min-h-screen bg-[#090A0F] text-white font-ui relative flex items-center justify-center p-4 overflow-hidden selection:bg-amber-500 selection:text-black">
+        {/* Background Ambient Glows */}
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-gradient-to-tr from-amber-500/15 via-indigo-500/10 to-transparent rounded-full blur-[150px] pointer-events-none" />
+        <div className="absolute bottom-10 right-10 w-[400px] h-[400px] bg-sky-500/10 rounded-full blur-[130px] pointer-events-none" />
+
+        <div className="max-w-md w-full relative z-10 space-y-6">
+          {/* Header Branding */}
+          <div className="text-center space-y-3">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-amber-400 via-amber-300 to-amber-500 text-black flex items-center justify-center font-bold text-2xl mx-auto shadow-xl shadow-amber-500/20">
+              W
+            </div>
+            <h1 className="text-3xl font-extrabold font-brand tracking-tight">
+              WhiteSea Admin CRM
+            </h1>
+            <p className="text-sm text-neutral-400 max-w-xs mx-auto">
+              Secure administrator portal for Book a Call lead submissions
+            </p>
+          </div>
+
+          {/* Login Card */}
+          <div className="p-6 sm:p-8 rounded-3xl bg-neutral-900/80 backdrop-blur-2xl border border-white/10 shadow-2xl space-y-6">
+            {authError && (
+              <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/20 text-red-400 text-xs flex items-start gap-2.5">
+                <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                <span>{authError}</span>
+              </div>
+            )}
+
+            {/* Fingerprint / Biometric Section */}
+            {biometricAvailable && (
+              <div className="p-4 rounded-2xl bg-gradient-to-b from-amber-500/10 to-amber-500/5 border border-amber-500/20 text-center space-y-3">
+                <div className="flex items-center justify-center gap-2 text-amber-400 text-xs font-semibold uppercase tracking-wider">
+                  <Fingerprint className="w-4 h-4" />
+                  <span>Biometric Sensor Detected</span>
+                </div>
+                <p className="text-xs text-neutral-300">
+                  {biometricRegistered
+                    ? "Log in instantly using your mobile fingerprint sensor or Touch ID."
+                    : "Mobile fingerprint login is supported! Log in with password below once to pair your phone."}
+                </p>
+                <Button
+                  onClick={handleBiometricLogin}
+                  disabled={biometricLoading}
+                  className="w-full bg-amber-400 hover:bg-amber-300 text-black font-bold text-xs py-3 rounded-xl transition-all shadow-md shadow-amber-500/20 flex items-center justify-center gap-2"
+                >
+                  <Fingerprint className="w-4 h-4" />
+                  <span>
+                    {biometricLoading
+                      ? "Verifying Fingerprint..."
+                      : biometricRegistered
+                      ? "Touch Sensor / Scan Fingerprint"
+                      : "Login with Mobile Fingerprint"}
+                  </span>
+                </Button>
+              </div>
+            )}
+
+            {/* Divider */}
+            {biometricAvailable && (
+              <div className="relative flex items-center justify-center">
+                <div className="w-full border-t border-neutral-800" />
+                <span className="bg-neutral-900 px-3 text-[11px] uppercase tracking-widest text-neutral-500 font-semibold absolute">
+                  Or enter credentials
+                </span>
+              </div>
+            )}
+
+            {/* Password Login Form */}
+            <form onSubmit={handlePasswordLogin} className="space-y-4 text-left">
+              <div>
+                <Label htmlFor="username" className="text-xs font-semibold text-neutral-300">
+                  Admin Username
+                </Label>
+                <div className="relative mt-1">
+                  <Input
+                    id="username"
+                    type="text"
+                    required
+                    value={usernameInput}
+                    onChange={(e) => setUsernameInput(e.target.value)}
+                    placeholder="admin"
+                    className="bg-neutral-950/80 border-neutral-800 text-white placeholder:text-neutral-600 rounded-xl h-11 text-sm focus:ring-amber-500"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <Label htmlFor="password" className="text-xs font-semibold text-neutral-300">
+                  Password
+                </Label>
+                <div className="relative mt-1">
+                  <Input
+                    id="password"
+                    type={showPassword ? "text" : "password"}
+                    required
+                    value={passwordInput}
+                    onChange={(e) => setPasswordInput(e.target.value)}
+                    placeholder="Enter password..."
+                    className="bg-neutral-950/80 border-neutral-800 text-white placeholder:text-neutral-600 rounded-xl h-11 text-sm pr-10 focus:ring-amber-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setShowPassword(!showPassword)}
+                    className="absolute right-3 top-3 text-neutral-500 hover:text-neutral-300"
+                  >
+                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                  </button>
+                </div>
+                <p className="text-[11px] text-neutral-500 mt-1">
+                  Default credentials: <code className="text-amber-400">admin</code> / <code className="text-amber-400">admin123</code>
+                </p>
+              </div>
+
+              <Button
+                type="submit"
+                className="w-full bg-white hover:bg-neutral-200 text-black font-bold py-3 rounded-xl transition-all shadow-md"
+              >
+                <span>Unlock CRM Dashboard</span>
+              </Button>
+            </form>
+          </div>
+
+          <div className="text-center">
+            <Link
+              href="/"
+              className="text-xs text-neutral-500 hover:text-neutral-300 inline-flex items-center gap-1 transition-colors"
+            >
+              <span>← Return to Public Website</span>
+            </Link>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // AUTHENTICATED ADMIN CRM DASHBOARD
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-slate-900 font-ui selection:bg-slate-900 selection:text-white">
       {/* Toast Notification */}
@@ -168,7 +439,7 @@ export default function AdminCRMPage() {
         </div>
       )}
 
-      {/* Admin CRM Top Navigation */}
+      {/* Admin CRM Top Navigation Header */}
       <header className="sticky top-0 z-30 bg-white/80 backdrop-blur-xl border-b border-slate-200/80 px-4 sm:px-8 py-4">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -180,8 +451,8 @@ export default function AdminCRMPage() {
                 <h1 className="text-xl font-bold font-brand tracking-tight text-slate-900">
                   WhiteSea CRM
                 </h1>
-                <span className="px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-700 border border-amber-500/20 text-[10px] font-semibold uppercase tracking-wider">
-                  Admin Portal
+                <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-700 border border-emerald-500/20 text-[10px] font-semibold uppercase tracking-wider">
+                  Logged In
                 </span>
               </div>
               <p className="text-xs text-slate-500">
@@ -190,7 +461,7 @@ export default function AdminCRMPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2.5 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
+          <div className="flex items-center gap-2 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
             <Button
               onClick={reloadData}
               variant="outline"
@@ -217,11 +488,29 @@ export default function AdminCRMPage() {
               Add Lead
             </Button>
 
+            <Button
+              onClick={() => setIsSettingsOpen(true)}
+              variant="outline"
+              className="rounded-xl border-slate-300 hover:bg-slate-100 text-xs font-semibold py-1.5 px-3"
+            >
+              <Settings className="w-3.5 h-3.5 mr-1.5 text-slate-600" />
+              Settings
+            </Button>
+
+            <Button
+              onClick={handleLogout}
+              variant="outline"
+              className="rounded-xl border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold py-1.5 px-3"
+            >
+              <LogOut className="w-3.5 h-3.5 mr-1.5" />
+              Logout
+            </Button>
+
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors ml-1"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition-colors ml-1 shrink-0"
             >
-              <span>View Main Site</span>
+              <span>Main Site</span>
               <ExternalLink className="w-3.5 h-3.5" />
             </Link>
           </div>
@@ -579,6 +868,127 @@ export default function AdminCRMPage() {
         </div>
       </main>
 
+      {/* Admin Settings Modal */}
+      {isSettingsOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
+          <div className="bg-white rounded-3xl border border-slate-200 shadow-2xl max-w-md w-full p-6 sm:p-8 space-y-5 relative">
+            <button
+              onClick={() => setIsSettingsOpen(false)}
+              className="absolute top-5 right-5 p-1.5 text-slate-400 hover:text-slate-900 rounded-full hover:bg-slate-100 transition-colors"
+            >
+              <X className="w-5 h-5" />
+            </button>
+
+            <div>
+              <h3 className="text-xl font-bold font-brand text-slate-900">Admin Security Settings</h3>
+              <p className="text-xs text-slate-500">Configure credentials & biometric fingerprint pairing</p>
+            </div>
+
+            {settingsMsg && (
+              <div
+                className={`p-3 rounded-xl text-xs flex items-center gap-2 ${
+                  settingsMsg.type === "success"
+                    ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                    : "bg-red-50 text-red-800 border border-red-200"
+                }`}
+              >
+                <CheckCircle2 className="w-4 h-4 shrink-0" />
+                <span>{settingsMsg.text}</span>
+              </div>
+            )}
+
+            {/* Mobile Fingerprint Pairing Box */}
+            {biometricAvailable ? (
+              <div className="p-4 rounded-2xl bg-amber-50 border border-amber-200/80 space-y-3">
+                <div className="flex items-center gap-2 text-amber-900 font-bold text-xs">
+                  <Fingerprint className="w-4 h-4 text-amber-600" />
+                  <span>Mobile Fingerprint Sensor Status</span>
+                </div>
+                <p className="text-xs text-amber-800">
+                  {biometricRegistered
+                    ? "✅ Fingerprint is linked to this device. You can log in directly with your fingerprint scanner."
+                    : "Pair your phone's fingerprint sensor now for 1-touch login!"}
+                </p>
+                <Button
+                  onClick={handleRegisterBiometric}
+                  disabled={biometricLoading}
+                  className="w-full bg-amber-500 hover:bg-amber-600 text-white font-semibold text-xs py-2.5 rounded-xl shadow-xs"
+                >
+                  <Fingerprint className="w-4 h-4 mr-1.5" />
+                  <span>
+                    {biometricLoading
+                      ? "Scanning Fingerprint..."
+                      : biometricRegistered
+                      ? "Re-register Fingerprint"
+                      : "Pair Phone Fingerprint Sensor"}
+                  </span>
+                </Button>
+              </div>
+            ) : (
+              <div className="p-3.5 rounded-2xl bg-slate-100 text-slate-600 text-xs flex items-center gap-2">
+                <Smartphone className="w-4 h-4 shrink-0 text-slate-400" />
+                <span>Biometric hardware sensor is not detected on this browser/device.</span>
+              </div>
+            )}
+
+            {/* Change Password Form */}
+            <form onSubmit={handleUpdatePassword} className="space-y-3.5 pt-2 border-t border-slate-100">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">Change Admin Credentials</h4>
+
+              <div>
+                <Label htmlFor="s_user" className="text-xs">Username</Label>
+                <Input
+                  id="s_user"
+                  type="text"
+                  required
+                  value={newUsername}
+                  onChange={(e) => setNewUsername(e.target.value)}
+                  className="mt-1 h-9 text-xs"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="s_pass" className="text-xs">New Password</Label>
+                <Input
+                  id="s_pass"
+                  type="password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  placeholder="Enter new password..."
+                  className="mt-1 h-9 text-xs"
+                />
+              </div>
+
+              <div>
+                <Label htmlFor="s_cpass" className="text-xs">Confirm New Password</Label>
+                <Input
+                  id="s_cpass"
+                  type="password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Confirm new password..."
+                  className="mt-1 h-9 text-xs"
+                />
+              </div>
+
+              <div className="pt-2 flex items-center justify-end gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setIsSettingsOpen(false)}
+                  className="rounded-xl text-xs py-1.5 px-3"
+                >
+                  Close
+                </Button>
+                <Button type="submit" className="rounded-xl text-xs py-1.5 px-3 bg-slate-900 text-white">
+                  Save Credentials
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
       {/* Lead Detail Modal */}
       {selectedSub && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs animate-in fade-in">
@@ -662,7 +1072,7 @@ export default function AdminCRMPage() {
               </button>
               <Button
                 onClick={() => setSelectedSub(null)}
-                className="rounded-xl px-5 text-xs font-semibold"
+                className="rounded-xl px-5 text-xs font-semibold py-1.5"
               >
                 Close
               </Button>
@@ -753,11 +1163,11 @@ export default function AdminCRMPage() {
                   type="button"
                   variant="outline"
                   onClick={() => setIsAddModalOpen(false)}
-                  className="rounded-xl text-xs font-semibold"
+                  className="rounded-xl text-xs font-semibold py-1.5 px-3"
                 >
                   Cancel
                 </Button>
-                <Button type="submit" className="rounded-xl text-xs font-semibold bg-slate-900 text-white">
+                <Button type="submit" className="rounded-xl text-xs font-semibold py-1.5 px-3 bg-slate-900 text-white">
                   Save Lead
                 </Button>
               </div>
