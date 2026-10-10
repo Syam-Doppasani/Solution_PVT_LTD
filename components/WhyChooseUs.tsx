@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import {
   ArrowRight,
   ShieldCheck,
@@ -76,6 +75,173 @@ const WHY_US_WHEEL_ITEMS: WorksWheelItem[] = [
   },
 ];
 
+function WhyUsCard({ item }: { item: WorksWheelItem }) {
+  const IconComponent = item.icon;
+
+  return (
+    <a
+      href={item.href || "#inquiry"}
+      className="group relative flex flex-col justify-between rounded-xl sm:rounded-2xl lg:rounded-3xl p-3.5 sm:p-5 lg:p-5.5 xl:p-6 bg-white/[0.58] hover:bg-white/[0.78] backdrop-blur-2xl backdrop-saturate-[180%] border border-white/85 hover:border-white shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(255,255,255,0.3),0_10px_30px_-6px_rgba(15,23,42,0.06)] hover:shadow-[inset_0_2px_3px_rgba(255,255,255,1),0_16px_36px_-8px_rgba(15,23,42,0.09)] hover:-translate-y-1 transition-all duration-300 overflow-hidden select-none cursor-pointer h-full"
+    >
+      {/* Diagonal Water Glass Gloss Sheen */}
+      <div
+        className="absolute inset-0 bg-gradient-to-br from-white/65 via-white/15 to-transparent pointer-events-none rounded-xl sm:rounded-2xl lg:rounded-3xl"
+        aria-hidden="true"
+      />
+
+      {/* Top Specular Water Glint */}
+      <div
+        className="absolute top-0 inset-x-4 sm:inset-x-8 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none"
+        aria-hidden="true"
+      />
+
+      <div className="relative z-10 flex flex-col h-full justify-between">
+        <div>
+          {/* Top: Icon Bubble & Number Pill */}
+          <div className="flex items-center justify-between gap-1.5">
+            {IconComponent ? (
+              <div className="w-8 h-8 sm:w-10 sm:h-10 lg:w-10 lg:h-10 rounded-xl sm:rounded-2xl bg-white/65 group-hover:bg-white/90 backdrop-blur-xl border border-white/90 shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),0_4px_12px_rgba(0,0,0,0.04)] flex items-center justify-center text-[#0A0A0C] group-hover:scale-105 transition-all duration-300 shrink-0">
+                <IconComponent className="w-4 h-4 sm:w-5 sm:h-5 text-[#0A0A0C] transition-transform duration-300 group-hover:scale-110" />
+              </div>
+            ) : null}
+
+            {item.number ? (
+              <div className="inline-flex items-center px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/55 backdrop-blur-md border border-white/75 shadow-[inset_0_0.8px_1px_rgba(255,255,255,0.8)] shrink-0">
+                <span className="font-mono text-[10px] sm:text-xs font-bold text-neutral-800 tracking-wider">
+                  {item.number}
+                </span>
+              </div>
+            ) : null}
+          </div>
+
+          {/* Category Tagline */}
+          {item.category ? (
+            <div className="mt-2.5 sm:mt-3.5">
+              <span className="font-ui text-[9.5px] sm:text-[11px] lg:text-[11.5px] font-semibold tracking-wider uppercase text-neutral-500 line-clamp-1 block">
+                {item.category}
+              </span>
+            </div>
+          ) : null}
+
+          {/* Question Title */}
+          <h3 className="font-brand text-[13.5px] sm:text-[17px] lg:text-[17px] xl:text-[18px] font-bold text-[#0A0A0C] tracking-[-0.025em] leading-[1.25] mt-1 group-hover:text-black transition-colors">
+            {item.title}
+          </h3>
+
+          {/* Answer / Description */}
+          {item.description ? (
+            <p className="font-ui text-[11.5px] sm:text-[13px] lg:text-[13.5px] leading-[1.48] text-neutral-600 font-normal mt-1.5 sm:mt-2">
+              {item.description}
+            </p>
+          ) : null}
+
+          {/* Deliverables / Capabilities Tags */}
+          {item.tags && item.tags.length > 0 ? (
+            <div className="flex flex-wrap gap-1 sm:gap-1.5 mt-2.5 sm:mt-3.5">
+              {item.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="inline-flex items-center px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg font-ui text-[9px] sm:text-[10.5px] font-medium bg-white/55 hover:bg-white/75 backdrop-blur-md text-neutral-700 border border-white/75 shadow-[inset_0_0.8px_1px_rgba(255,255,255,0.8)] transition-colors"
+                >
+                  {tag}
+                </span>
+              ))}
+            </div>
+          ) : null}
+        </div>
+
+        {/* Bottom Action CTA */}
+        <div className="mt-3 sm:mt-4 pt-2 sm:pt-3 border-t border-black/[0.06] flex items-center justify-between">
+          <span className="font-ui text-[11px] sm:text-[12.5px] font-semibold text-neutral-800 group-hover:text-[#0A0A0C] transition-colors">
+            Explore
+          </span>
+          <div className="w-6 h-6 sm:w-7.5 sm:h-7.5 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] border border-white/20 text-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.3),0_4px_12px_rgba(0,0,0,0.2)] group-hover:scale-105 transition-all duration-200">
+            <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
+          </div>
+        </div>
+      </div>
+    </a>
+  );
+}
+
+function WhyUsVideo() {
+  return (
+    <div className="relative w-full max-w-[260px] sm:max-w-[320px] md:max-w-[360px] lg:max-w-[400px] xl:max-w-[430px] flex flex-col items-center select-none mx-auto">
+      {/* Primary Video Container with Organic Bottom Melt */}
+      <div
+        className="relative w-full flex items-center justify-center pointer-events-none select-none z-10"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 3%, rgba(0,0,0,0.85) 10%, black 20%, black 72%, rgba(0,0,0,0.4) 88%, transparent 98%), linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 3%, rgba(0,0,0,0.55) 8%, rgba(0,0,0,0.82) 15%, black 22%, black 78%, rgba(0,0,0,0.82) 85%, rgba(0,0,0,0.55) 92%, rgba(0,0,0,0.25) 97%, transparent 100%)",
+          WebkitMaskComposite: "source-in",
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 3%, rgba(0,0,0,0.85) 10%, black 20%, black 72%, rgba(0,0,0,0.4) 88%, transparent 98%), linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 3%, rgba(0,0,0,0.55) 8%, rgba(0,0,0,0.82) 15%, black 22%, black 78%, rgba(0,0,0,0.82) 85%, rgba(0,0,0,0.55) 92%, rgba(0,0,0,0.25) 97%, transparent 100%)",
+          maskComposite: "intersect",
+        }}
+      >
+        <video
+          src="/WhyUs_section.webm"
+          autoPlay
+          muted
+          playsInline
+          loop
+          preload="auto"
+          aria-label="Why Choose Us visual animation"
+          className="w-full h-auto object-contain pointer-events-none select-none"
+          style={{
+            mixBlendMode: "multiply",
+            transform: "translateZ(0)",
+            willChange: "transform",
+          }}
+        />
+      </div>
+
+      {/* ── Realistic Studio Floor Grounding & Contact Shadow Platform ── */}
+      <div className="relative w-full -mt-8 sm:-mt-10 lg:-mt-12 z-20 pointer-events-none select-none flex flex-col items-center">
+        {/* Soft Warm Studio Spotlight Pool */}
+        <div className="w-[82%] h-7 sm:h-9 rounded-[100%] bg-gradient-to-r from-amber-200/20 via-orange-100/30 to-amber-200/20 blur-xl pointer-events-none" />
+
+        {/* Deep Ground Contact Elliptical Shadow */}
+        <div className="w-[80%] h-5 sm:h-6 rounded-[100%] bg-gradient-to-r from-transparent via-neutral-900/25 to-transparent blur-md transform scale-y-[0.32] -mt-6 sm:-mt-7 pointer-events-none" />
+
+        {/* Subtle Studio Floor Specular Line */}
+        <div className="w-[72%] h-[1px] bg-gradient-to-r from-transparent via-black/15 to-transparent -mt-2 pointer-events-none" />
+      </div>
+
+      {/* ── Polished Floor Mirror Surface Reflection ── */}
+      <div
+        className="absolute top-[82%] left-0 right-0 w-full flex items-center justify-center pointer-events-none select-none opacity-35 origin-top transform scale-y-[-1] overflow-hidden z-0"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 25%, transparent 70%)",
+          maskImage:
+            "linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 25%, transparent 70%)",
+        }}
+        aria-hidden="true"
+      >
+        <div className="w-full max-w-[260px] sm:max-w-[320px] md:max-w-[360px] lg:max-w-[400px] xl:max-w-[430px]">
+          <video
+            src="/WhyUs_section.webm"
+            autoPlay
+            muted
+            playsInline
+            loop
+            preload="auto"
+            tabIndex={-1}
+            aria-hidden="true"
+            className="w-full h-auto object-contain blur-[1px]"
+            style={{
+              mixBlendMode: "multiply",
+              transform: "translateZ(0)",
+              willChange: "transform",
+            }}
+          />
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function WhyChooseUs() {
   return (
     <section
@@ -99,7 +265,7 @@ export default function WhyChooseUs() {
 
       <div className="relative w-full max-w-[1700px] 2xl:max-w-[1850px] mx-auto px-4 sm:px-6 lg:px-8 z-10">
         {/* ================================================================= */}
-        {/* 1. SECTION HEADER: Title & Tagline On Top (Matching Hero Style)   */}
+        {/* 1. SECTION HEADER: Title & Tagline On Top                         */}
         {/* ================================================================= */}
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 flex flex-col items-center text-center mb-10 sm:mb-14 z-20">
           <h2 className="font-brand font-bold text-[38px] sm:text-[48px] md:text-[58px] lg:text-[64px] leading-[1.04] tracking-[-0.035em] text-[#0A0A0C]">
@@ -130,177 +296,42 @@ export default function WhyChooseUs() {
         </div>
 
         {/* ================================================================= */}
-        {/* 2. WebM VIDEO SHOWCASE (Centered Above Cards)                    */}
+        {/* 2. MOBILE LAYOUT (< lg): Video Centered + 2-Column Cards Grid    */}
         {/* ================================================================= */}
-        <div className="flex items-center justify-center -mt-4 sm:-mt-6 mb-8 sm:mb-12 z-10 relative">
-          <div className="relative w-full max-w-[260px] sm:max-w-[320px] md:max-w-[360px] lg:max-w-[390px] flex flex-col items-center select-none">
-            {/* Primary Video Container with Organic Bottom Melt */}
-            <div
-              className="relative w-full flex items-center justify-center pointer-events-none select-none z-10"
-              style={{
-                WebkitMaskImage:
-                  "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 3%, rgba(0,0,0,0.85) 10%, black 20%, black 72%, rgba(0,0,0,0.4) 88%, transparent 98%), linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 3%, rgba(0,0,0,0.55) 8%, rgba(0,0,0,0.82) 15%, black 22%, black 78%, rgba(0,0,0,0.82) 85%, rgba(0,0,0,0.55) 92%, rgba(0,0,0,0.25) 97%, transparent 100%)",
-                WebkitMaskComposite: "source-in",
-                maskImage:
-                  "linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.3) 3%, rgba(0,0,0,0.85) 10%, black 20%, black 72%, rgba(0,0,0,0.4) 88%, transparent 98%), linear-gradient(to right, transparent 0%, rgba(0,0,0,0.25) 3%, rgba(0,0,0,0.55) 8%, rgba(0,0,0,0.82) 15%, black 22%, black 78%, rgba(0,0,0,0.82) 85%, rgba(0,0,0,0.55) 92%, rgba(0,0,0,0.25) 97%, transparent 100%)",
-                maskComposite: "intersect",
-              }}
-            >
-              <video
-                src="/WhyUs_section.webm"
-                autoPlay
-                muted
-                playsInline
-                loop
-                preload="auto"
-                aria-label="Why Choose Us visual animation"
-                className="w-full h-auto object-contain pointer-events-none select-none"
-                style={{
-                  mixBlendMode: "multiply",
-                  transform: "translateZ(0)",
-                  willChange: "transform",
-                }}
-              />
-            </div>
+        <div className="block lg:hidden z-20">
+          <div className="flex items-center justify-center -mt-4 mb-8">
+            <WhyUsVideo />
+          </div>
 
-            {/* ── Realistic Studio Floor Grounding & Contact Shadow Platform ── */}
-            <div className="relative w-full -mt-8 sm:-mt-10 z-20 pointer-events-none select-none flex flex-col items-center">
-              {/* Soft Warm Studio Spotlight Pool */}
-              <div className="w-[82%] h-7 sm:h-9 rounded-[100%] bg-gradient-to-r from-amber-200/20 via-orange-100/30 to-amber-200/20 blur-xl pointer-events-none" />
-
-              {/* Deep Ground Contact Elliptical Shadow */}
-              <div className="w-[80%] h-5 sm:h-6 rounded-[100%] bg-gradient-to-r from-transparent via-neutral-900/25 to-transparent blur-md transform scale-y-[0.32] -mt-6 sm:-mt-7 pointer-events-none" />
-
-              {/* Subtle Studio Floor Specular Line */}
-              <div className="w-[72%] h-[1px] bg-gradient-to-r from-transparent via-black/15 to-transparent -mt-2 pointer-events-none" />
-            </div>
-
-            {/* ── Polished Floor Mirror Surface Reflection ── */}
-            <div
-              className="absolute top-[82%] left-0 right-0 w-full flex items-center justify-center pointer-events-none select-none opacity-35 origin-top transform scale-y-[-1] overflow-hidden z-0"
-              style={{
-                WebkitMaskImage:
-                  "linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 25%, transparent 70%)",
-                maskImage:
-                  "linear-gradient(to bottom, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.2) 25%, transparent 70%)",
-              }}
-              aria-hidden="true"
-            >
-              <div className="w-full max-w-[260px] sm:max-w-[320px] md:max-w-[360px] lg:max-w-[390px]">
-                <video
-                  src="/WhyUs_section.webm"
-                  autoPlay
-                  muted
-                  playsInline
-                  loop
-                  preload="auto"
-                  tabIndex={-1}
-                  aria-hidden="true"
-                  className="w-full h-auto object-contain blur-[1px]"
-                  style={{
-                    mixBlendMode: "multiply",
-                    transform: "translateZ(0)",
-                    willChange: "transform",
-                  }}
-                />
-              </div>
-            </div>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4.5">
+            {WHY_US_WHEEL_ITEMS.map((item) => (
+              <WhyUsCard key={item.number} item={item} />
+            ))}
           </div>
         </div>
 
         {/* ================================================================= */}
-        {/* 3. CARDS GRID: 2 Cards per Row on Mobile, 3 per Row on Desktop   */}
+        {/* 3. DESKTOP LAYOUT (lg+): 3 Cards LEFT | WebM Video | 3 Cards RIGHT*/}
         {/* ================================================================= */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4.5 lg:gap-6 z-20">
-          {WHY_US_WHEEL_ITEMS.map((item) => {
-            const IconComponent = item.icon;
+        <div className="hidden lg:grid lg:grid-cols-12 gap-5 xl:gap-7 items-center z-20">
+          {/* Left Column: Cards 01, 02, 03 */}
+          <div className="lg:col-span-4 flex flex-col gap-4.5 xl:gap-5">
+            {WHY_US_WHEEL_ITEMS.slice(0, 3).map((item) => (
+              <WhyUsCard key={item.number} item={item} />
+            ))}
+          </div>
 
-            return (
-              <a
-                key={item.number}
-                href={item.href || "#inquiry"}
-                className="group relative flex flex-col justify-between rounded-xl sm:rounded-3xl p-3.5 sm:p-5 lg:p-6 bg-white/[0.58] hover:bg-white/[0.78] backdrop-blur-2xl backdrop-saturate-[180%] border border-white/85 hover:border-white shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(255,255,255,0.3),0_10px_30px_-6px_rgba(15,23,42,0.06)] hover:shadow-[inset_0_2px_3px_rgba(255,255,255,1),0_16px_36px_-8px_rgba(15,23,42,0.09)] hover:-translate-y-1 transition-all duration-300 overflow-hidden select-none cursor-pointer"
-              >
-                {/* Diagonal Water Glass Gloss Sheen */}
-                <div
-                  className="absolute inset-0 bg-gradient-to-br from-white/65 via-white/15 to-transparent pointer-events-none rounded-xl sm:rounded-3xl"
-                  aria-hidden="true"
-                />
+          {/* Center Column: WebM Video */}
+          <div className="lg:col-span-4 flex items-center justify-center">
+            <WhyUsVideo />
+          </div>
 
-                {/* Top Specular Water Glint */}
-                <div
-                  className="absolute top-0 inset-x-4 sm:inset-x-8 h-[1.5px] bg-gradient-to-r from-transparent via-white to-transparent pointer-events-none"
-                  aria-hidden="true"
-                />
-
-                <div className="relative z-10 flex flex-col h-full justify-between">
-                  <div>
-                    {/* Top: Icon Bubble & Number Pill */}
-                    <div className="flex items-center justify-between gap-1.5">
-                      {IconComponent ? (
-                        <div className="w-8 h-8 sm:w-10 sm:h-11 rounded-xl sm:rounded-2xl bg-white/65 group-hover:bg-white/90 backdrop-blur-xl border border-white/90 shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),0_4px_12px_rgba(0,0,0,0.04)] flex items-center justify-center text-[#0A0A0C] group-hover:scale-105 transition-all duration-300 shrink-0">
-                          <IconComponent className="w-4 h-4 sm:w-5 sm:h-5 text-[#0A0A0C] transition-transform duration-300 group-hover:scale-110" />
-                        </div>
-                      ) : null}
-
-                      {item.number ? (
-                        <div className="inline-flex items-center px-2 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/55 backdrop-blur-md border border-white/75 shadow-[inset_0_0.8px_1px_rgba(255,255,255,0.8)] shrink-0">
-                          <span className="font-mono text-[10px] sm:text-xs font-bold text-neutral-800 tracking-wider">
-                            {item.number}
-                          </span>
-                        </div>
-                      ) : null}
-                    </div>
-
-                    {/* Category Tagline */}
-                    {item.category ? (
-                      <div className="mt-2.5 sm:mt-4">
-                        <span className="font-ui text-[9.5px] sm:text-[11.5px] font-semibold tracking-wider uppercase text-neutral-500 line-clamp-1 block">
-                          {item.category}
-                        </span>
-                      </div>
-                    ) : null}
-
-                    {/* Question Title */}
-                    <h3 className="font-brand text-[13.5px] sm:text-[18px] font-bold text-[#0A0A0C] tracking-[-0.025em] leading-[1.25] mt-1 group-hover:text-black transition-colors">
-                      {item.title}
-                    </h3>
-
-                    {/* Answer / Description */}
-                    {item.description ? (
-                      <p className="font-ui text-[11.5px] sm:text-[13.5px] leading-[1.48] text-neutral-600 font-normal mt-1.5 sm:mt-2">
-                        {item.description}
-                      </p>
-                    ) : null}
-
-                    {/* Deliverables / Capabilities Tags */}
-                    {item.tags && item.tags.length > 0 ? (
-                      <div className="flex flex-wrap gap-1 sm:gap-1.5 mt-2.5 sm:mt-4">
-                        {item.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="inline-flex items-center px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded-md sm:rounded-lg font-ui text-[9px] sm:text-[11px] font-medium bg-white/55 hover:bg-white/75 backdrop-blur-md text-neutral-700 border border-white/75 shadow-[inset_0_0.8px_1px_rgba(255,255,255,0.8)] transition-colors"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    ) : null}
-                  </div>
-
-                  {/* Bottom Action CTA */}
-                  <div className="mt-3 sm:mt-4 pt-2 sm:pt-3 border-t border-black/[0.06] flex items-center justify-between">
-                    <span className="font-ui text-[11px] sm:text-[13px] font-semibold text-neutral-800 group-hover:text-[#0A0A0C] transition-colors">
-                      Explore
-                    </span>
-                    <div className="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] border border-white/20 text-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.3),0_4px_12px_rgba(0,0,0,0.2)] group-hover:scale-105 transition-all duration-200">
-                      <ArrowRight className="w-3 h-3 sm:w-3.5 sm:h-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
-                    </div>
-                  </div>
-                </div>
-              </a>
-            );
-          })}
+          {/* Right Column: Cards 04, 05, 06 */}
+          <div className="lg:col-span-4 flex flex-col gap-4.5 xl:gap-5">
+            {WHY_US_WHEEL_ITEMS.slice(3, 6).map((item) => (
+              <WhyUsCard key={item.number} item={item} />
+            ))}
+          </div>
         </div>
       </div>
     </section>
