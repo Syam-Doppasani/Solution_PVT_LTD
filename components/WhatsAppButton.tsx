@@ -10,8 +10,8 @@ interface WhatsAppButtonProps {
 }
 
 export default function WhatsAppButton({
-  phoneNumber = "916300050907",
-  message = "Hello WhiteSea Labs, I would like to discuss a software project.",
+  phoneNumber = "919493344485",
+  message = "Hello WhiteSea Labs, I would like to discuss about a software development  for my business.",
 }: WhatsAppButtonProps) {
   const [isHovered, setIsHovered] = useState(false);
 
