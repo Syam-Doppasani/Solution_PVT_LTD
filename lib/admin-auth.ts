@@ -294,3 +294,21 @@ export async function loginWithBiometric(): Promise<{
     };
   }
 }
+
+// Backward Compatibility Aliases for Next.js Fast Refresh
+export function hasRegisteredBiometric(): boolean {
+  return getTotalRegisteredBiometrics() > 0;
+}
+
+export async function registerBiometricPasskey(): Promise<{ success: boolean; message: string }> {
+  const current = getCurrentAdmin();
+  const targetId = current ? current.id : "admin_101";
+  return registerBiometricForAdmin(targetId);
+}
+
+export function updateAdminCredentials(newUsername: string, newPassword: string): void {
+  const current = getCurrentAdmin();
+  const targetId = current ? current.id : "admin_101";
+  updateAdminUser(targetId, { username: newUsername, passwordHash: newPassword });
+}
+

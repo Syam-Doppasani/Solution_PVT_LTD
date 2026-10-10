@@ -69,7 +69,7 @@ export default function AdminCRMPage() {
   // Auth state
   const [currentAdmin, setCurrentAdmin] = useState<AdminUser | null>(null);
   const [authChecked, setAuthChecked] = useState(false);
-  const [usernameInput, setUsernameInput] = useState("admin");
+  const [usernameInput, setUsernameInput] = useState("");
   const [passwordInput, setPasswordInput] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -426,7 +426,7 @@ export default function AdminCRMPage() {
             <form onSubmit={handlePasswordLogin} className="space-y-4 text-left">
               <div>
                 <Label htmlFor="username" className="text-xs font-semibold text-neutral-300">
-                  Select or Enter Admin Username
+                  Admin Username
                 </Label>
                 <div className="relative mt-1">
                   <Input
@@ -435,25 +435,9 @@ export default function AdminCRMPage() {
                     required
                     value={usernameInput}
                     onChange={(e) => setUsernameInput(e.target.value)}
-                    placeholder="admin"
+                    placeholder="Enter username..."
                     className="bg-neutral-950/80 border-neutral-800 text-white placeholder:text-neutral-600 rounded-xl h-11 text-sm focus:ring-amber-500"
                   />
-                </div>
-                <div className="flex items-center gap-2 mt-2 overflow-x-auto pb-1">
-                  {adminUsers.map((u) => (
-                    <button
-                      key={u.id}
-                      type="button"
-                      onClick={() => setUsernameInput(u.username)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors shrink-0 ${
-                        usernameInput === u.username
-                          ? "bg-amber-500/20 text-amber-300 border-amber-500/40"
-                          : "bg-neutral-800/60 text-neutral-400 border-neutral-700 hover:text-white"
-                      }`}
-                    >
-                      👤 {u.username}
-                    </button>
-                  ))}
                 </div>
               </div>
 
@@ -479,9 +463,6 @@ export default function AdminCRMPage() {
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                   </button>
                 </div>
-                <p className="text-[11px] text-neutral-500 mt-1">
-                  Default: <code className="text-amber-400">admin</code> / <code className="text-amber-400">admin123</code> | <code className="text-amber-400">sarah</code> / <code className="text-amber-400">sarah2026</code>
-                </p>
               </div>
 
               <Button
