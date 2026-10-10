@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { Check, ArrowRight, CheckCircle2, Calendar, Clock, Sparkles } from "lucide-react";
+import { Check, ArrowRight, CheckCircle2, Sparkles, PartyPopper } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,13 +13,15 @@ const Bookademo4 = () => {
     email: "",
     phone: "",
     role: "",
-    studio: "",
-    source: "",
+    businessName: "",
+    service: "",
+    source: "LinkedIn",
+    customSource: "",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.fullName || !formData.email) return;
+    if (!formData.fullName || !formData.email || !formData.service) return;
     setSubmitted(true);
   };
 
@@ -37,14 +39,6 @@ const Bookademo4 = () => {
 
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 max-w-7xl relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-neutral-200/90 shadow-xs text-neutral-800 text-[11.5px] font-semibold tracking-wider uppercase mb-4">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
-            </span>
-            <span>ENGINEERING DISCOVERY CALL</span>
-          </div>
-
           <h2 className="w-full text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl font-brand text-[#0A0A0C]">
             Book A Call
           </h2>
@@ -132,30 +126,45 @@ const Bookademo4 = () => {
             </div>
           </div>
 
-          {/* Right Column: Interactive Booking Form */}
+          {/* Right Column: Interactive Booking Form / Celebration State */}
           <div className="relative bg-white/70 border-t lg:border-t-0 lg:border-l border-neutral-200/80 p-6 sm:p-10 xl:p-14 flex flex-col justify-center">
             {submitted ? (
-              <div className="py-12 px-4 text-center flex flex-col items-center justify-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-2 shadow-sm animate-bounce">
-                  <CheckCircle2 className="w-9 h-9" />
+              <div className="py-12 px-4 text-center flex flex-col items-center justify-center space-y-5">
+                {/* Celebration Icon with Animated Pulse */}
+                <div className="relative">
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-amber-400 via-amber-300 to-orange-400 text-white flex items-center justify-center shadow-lg animate-bounce">
+                    <PartyPopper className="w-10 h-10" />
+                  </div>
+                  <div className="absolute -top-1 -right-1 w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-sm">
+                    <CheckCircle2 className="w-5 h-5" />
+                  </div>
                 </div>
-                <h3 className="text-2xl font-bold font-brand text-[#0A0A0C]">
-                  Discovery Call Booked!
-                </h3>
-                <p className="text-sm text-neutral-600 max-w-md font-ui leading-relaxed">
-                  Thank you, <span className="font-semibold text-neutral-900">{formData.fullName}</span>. Our senior software architect will reach out to <span className="font-semibold text-neutral-900">{formData.email}</span> within 2 hours to confirm your calendar slot.
+
+                <div className="space-y-2">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold tracking-wide uppercase">
+                    <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+                    <span>Submission Received</span>
+                  </div>
+                  <h3 className="text-2xl sm:text-3xl font-bold font-brand text-[#0A0A0C]">
+                    🎉 Form Submitted Successfully!
+                  </h3>
+                </div>
+
+                <p className="text-sm sm:text-base text-neutral-600 max-w-md font-ui leading-relaxed">
+                  Thank you, <span className="font-semibold text-neutral-900">{formData.fullName}</span>! Your request for <span className="font-semibold text-neutral-900">{formData.service}</span> has been received. Our team will contact you shortly at <span className="font-semibold text-neutral-900">{formData.email}</span> to confirm your discovery call.
                 </p>
+
                 <div className="pt-4">
                   <Button
                     onClick={() => setSubmitted(false)}
-                    className="px-6 py-2.5 text-xs font-semibold uppercase tracking-wider"
+                    className="px-7 py-3 text-xs font-semibold uppercase tracking-wider"
                   >
-                    Book Another Call
+                    Submit Another Request
                   </Button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <div className="grid gap-4">
                   <div>
                     <Label htmlFor="fullName">Full name *</Label>
@@ -170,12 +179,13 @@ const Bookademo4 = () => {
                       required
                     />
                   </div>
+
                   <div>
-                    <Label htmlFor="email">Work Email *</Label>
+                    <Label htmlFor="email">Email *</Label>
                     <Input
                       id="email"
                       type="email"
-                      placeholder="alex@company.com"
+                      placeholder="alex@example.com"
                       value={formData.email}
                       onChange={(e) =>
                         setFormData({ ...formData, email: e.target.value })
@@ -183,6 +193,7 @@ const Bookademo4 = () => {
                       required
                     />
                   </div>
+
                   <div>
                     <Label htmlFor="phone">Phone Number *</Label>
                     <Input
@@ -196,50 +207,86 @@ const Bookademo4 = () => {
                       required
                     />
                   </div>
+
                   <div>
-                    <Label htmlFor="role">Role *</Label>
+                    <Label htmlFor="businessName">Company / Business name *</Label>
                     <Input
-                      id="role"
+                      id="businessName"
                       type="text"
-                      placeholder="CTO / VP of Product / Director"
-                      value={formData.role}
+                      placeholder="Acme Business Corp"
+                      value={formData.businessName}
                       onChange={(e) =>
-                        setFormData({ ...formData, role: e.target.value })
+                        setFormData({ ...formData, businessName: e.target.value })
                       }
                       required
                     />
                   </div>
+
+                  {/* Dropdown: Which service do you want? */}
                   <div>
-                    <Label htmlFor="studio">Company / Studio *</Label>
-                    <Input
-                      id="studio"
-                      type="text"
-                      placeholder="Acme Innovations"
-                      value={formData.studio}
+                    <Label htmlFor="service">Which service do you want? *</Label>
+                    <select
+                      id="service"
+                      value={formData.service}
                       onChange={(e) =>
-                        setFormData({ ...formData, studio: e.target.value })
+                        setFormData({ ...formData, service: e.target.value })
                       }
+                      className="flex h-11 w-full rounded-xl border border-neutral-300/80 bg-white/90 px-3.5 py-2 text-sm text-[#0A0A0C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shadow-2xs font-ui"
                       required
-                    />
+                    >
+                      <option value="" disabled>Select a service...</option>
+                      <option value="Web Application Development">Web Application Development</option>
+                      <option value="Mobile App Engineering (iOS & Android)">Mobile App Engineering (iOS & Android)</option>
+                      <option value="AI & Workflow Automation">AI & Workflow Automation</option>
+                      <option value="Custom SaaS & Cloud Infrastructure">Custom SaaS & Cloud Infrastructure</option>
+                      <option value="UI/UX & Product Design">UI/UX & Product Design</option>
+                      <option value="Cybersecurity & Technical Audit">Cybersecurity & Technical Audit</option>
+                      <option value="Other Custom Solution">Other Custom Solution</option>
+                    </select>
                   </div>
+
+                  {/* Dropdown: Where did you hear about us? */}
                   <div>
-                    <Label htmlFor="source">How did you hear about us? *</Label>
-                    <Input
+                    <Label htmlFor="source">Where did you hear about us? *</Label>
+                    <select
                       id="source"
-                      type="text"
-                      placeholder="LinkedIn, Referral, Search, Twitter"
                       value={formData.source}
                       onChange={(e) =>
                         setFormData({ ...formData, source: e.target.value })
                       }
+                      className="flex h-11 w-full rounded-xl border border-neutral-300/80 bg-white/90 px-3.5 py-2 text-sm text-[#0A0A0C] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black cursor-pointer shadow-2xs font-ui"
                       required
-                    />
+                    >
+                      <option value="LinkedIn">LinkedIn</option>
+                      <option value="Google Search">Google Search</option>
+                      <option value="Instagram">Instagram</option>
+                      <option value="Friend / Referral">Friend / Referral</option>
+                      <option value="Twitter / X">Twitter / X</option>
+                      <option value="Other">Other (Specify manually)</option>
+                    </select>
                   </div>
+
+                  {/* Manual entry if Other is selected */}
+                  {formData.source === "Other" && (
+                    <div className="mt-1">
+                      <Label htmlFor="customSource">Please specify where you heard about us *</Label>
+                      <Input
+                        id="customSource"
+                        type="text"
+                        placeholder="e.g. YouTube, Tech Blog, Podcast"
+                        value={formData.customSource}
+                        onChange={(e) =>
+                          setFormData({ ...formData, customSource: e.target.value })
+                        }
+                        required
+                      />
+                    </div>
+                  )}
                 </div>
 
                 <div>
                   <p className="text-neutral-500 text-xs font-ui leading-relaxed">
-                    By submitting this form, I agree that WhiteSea Labs will handle my contact details to schedule an engineering discovery call and share technical Insights. Your information is protected under our zero-data sharing policy.
+                    By submitting this form, I agree that WhiteSea Labs will handle my contact details to schedule an engineering discovery call. Your information is protected under our zero-data sharing policy.
                   </p>
                 </div>
 
