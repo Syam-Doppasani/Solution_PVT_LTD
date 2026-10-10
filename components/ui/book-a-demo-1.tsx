@@ -124,9 +124,9 @@ const Bookademo4 = () => {
               </h3>
               <div className="relative rounded-2xl border border-white/80 overflow-hidden shadow-sm bg-neutral-950/5 p-2">
                 <img
-                  src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80"
-                  alt="Software Architecture Dashboard"
-                  className="h-48 sm:h-56 w-full object-cover rounded-xl border border-white/60"
+                  src="/og-image.png"
+                  alt="WhiteSea Labs Software Architecture & AI Engineering Preview"
+                  className="h-48 sm:h-56 w-full object-cover rounded-xl border border-white/60 shadow-xs"
                 />
               </div>
             </div>
