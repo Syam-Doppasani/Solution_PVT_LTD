@@ -12,14 +12,16 @@ export default function SmoothScroll() {
 
     if (prefersReducedMotion) return;
 
+    // Initialize Lenis with buttery-smooth momentum physics
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.25,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
       wheelMultiplier: 1.0,
       touchMultiplier: 1.5,
+      infinite: false,
     });
 
     let rafId: number;
@@ -29,7 +31,10 @@ export default function SmoothScroll() {
     }
     rafId = requestAnimationFrame(raf);
 
-    // Smooth anchor navigation (#services, #process, #inquiry, etc.)
+    // Expose lenis globally for programmatic navigation
+    (window as unknown as { lenis?: Lenis }).lenis = lenis;
+
+    // Smooth anchor navigation (#services, #process, #inquiry, #why-us, etc.)
     const handleAnchorClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       const anchor = target?.closest('a[href^="#"]') as HTMLAnchorElement | null;
@@ -41,8 +46,9 @@ export default function SmoothScroll() {
         if (targetElement) {
           e.preventDefault();
           lenis.scrollTo(targetElement as HTMLElement, {
-            offset: -75, // Compensate for fixed header
-            duration: 1.2,
+            offset: -75, // Compensate for fixed header height
+            duration: 1.25,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           });
         }
       }
@@ -54,6 +60,7 @@ export default function SmoothScroll() {
       document.removeEventListener("click", handleAnchorClick);
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      delete (window as unknown as { lenis?: Lenis }).lenis;
     };
   }, []);
 

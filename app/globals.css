@@ -373,10 +373,11 @@ h1, h2, h3, h4, h5, h6, .font-brand {
   }
 }
 
-/* ── Lenis Smooth Scrolling Optimizations ── */
+/* ── Lenis Buttery Smooth Scrolling Optimizations ── */
 html.lenis,
 html.lenis body {
   height: auto;
+  overscroll-behavior-y: none;
 }
 
 .lenis.lenis-smooth {
@@ -393,6 +394,13 @@ html.lenis body {
 
 .lenis.lenis-smooth iframe {
   pointer-events: none;
+}
+
+/* GPU Hardware Acceleration for Smooth Scrolling Sections */
+section,
+main {
+  transform: translateZ(0);
+  will-change: auto;
 }
 
 
