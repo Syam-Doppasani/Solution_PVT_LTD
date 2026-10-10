@@ -4,33 +4,10 @@ import Preloader from "../components/Preloader";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import ServicesSection from "../components/ServicesSection";
-import LazySection from "../components/LazySection";
 
 // Dynamically lazy-load below-the-fold sections to minimize initial JS bundle & memory
 const WhyChooseUs = dynamic(() => import("../components/WhyChooseUs"), {
   loading: () => <div className="min-h-[500px] w-full" />,
-});
-
-const ProblemSolutionMatrix = dynamic(
-  () => import("../components/ProblemSolutionMatrix"),
-  {
-    loading: () => <div className="min-h-[500px] w-full" />,
-  }
-);
-
-const CaseStudies = dynamic(() => import("../components/CaseStudies"), {
-  loading: () => <div className="min-h-[500px] w-full" />,
-});
-
-const TechStackSection = dynamic(
-  () => import("../components/TechStackSection"),
-  {
-    loading: () => <div className="min-h-[400px] w-full" />,
-  }
-);
-
-const WhoWeServe = dynamic(() => import("../components/WhoWeServe"), {
-  loading: () => <div className="min-h-[400px] w-full" />,
 });
 
 const Footer = dynamic(() => import("../components/Footer"), {
@@ -59,32 +36,10 @@ export default function Home() {
 
         {/* 3. Why Choose Us */}
         <WhyChooseUs />
-
-        {/* 4. Problem -> Solution Transformation Matrix (Lazy Loaded on Scroll) */}
-        <LazySection id="problem-solution" minHeight="min-h-[600px]">
-          <ProblemSolutionMatrix />
-        </LazySection>
-
-        {/* 5. Selected Work & Case Studies (Lazy Loaded on Scroll) */}
-        <LazySection id="work" minHeight="min-h-[600px]">
-          <CaseStudies />
-        </LazySection>
-
-        {/* 6. Technology-Agnostic Stack Capabilities (Lazy Loaded on Scroll) */}
-        <LazySection id="tech-stack" minHeight="min-h-[500px]">
-          <TechStackSection />
-        </LazySection>
-
-        {/* 7. Who We Serve (Lazy Loaded on Scroll) */}
-        <LazySection id="who-we-serve" minHeight="min-h-[500px]">
-          <WhoWeServe />
-        </LazySection>
       </main>
 
-      {/* Footer (Lazy Loaded on Scroll) */}
-      <LazySection minHeight="min-h-[300px]">
-        <Footer />
-      </LazySection>
+      {/* Footer */}
+      <Footer />
     </div>
   );
 }

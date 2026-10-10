@@ -22,15 +22,13 @@ export default function Footer() {
       links: [
         { name: "Why Choose Us", href: "/#why-us" },
         { name: "Our Work & Case Studies", href: "/our-work" },
-        { name: "Who We Serve", href: "/#who-we-serve" },
-        { name: "Tech Stack", href: "/#tech-stack" },
+        { name: "100% IP Security", href: "/#why-us" },
       ],
     },
     {
       title: "Resources & Legal",
       links: [
         { name: "Book A Call", href: "/book-a-call" },
-        { name: "100% IP Security", href: "/#why-us" },
         { name: "Terms of Service", href: "#" },
         { name: "Privacy Policy", href: "#" },
       ],
