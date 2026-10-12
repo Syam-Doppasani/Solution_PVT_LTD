@@ -141,41 +141,25 @@ export default function CaseStudies() {
   return (
     <section
       id="work"
-      className="relative py-20 sm:py-28 md:py-32 bg-[#FAFAF9] border-b border-black/5 overflow-hidden"
+      className="relative py-20 sm:py-28 md:py-32 bg-[#F5F3EF] border-b border-black/5 overflow-hidden"
     >
-      {/* Background Ambient Studio Lighting (Matching Hero Theme) */}
+      {/* Background Ambient Studio Lighting (Matching Hero Section) */}
       <div
-        className="absolute top-[8%] left-[-10%] w-[520px] h-[520px] rounded-full bg-gradient-to-tr from-amber-100/25 via-orange-50/10 to-transparent blur-[140px] pointer-events-none -z-0"
+        className="absolute top-[6%] left-[-8%] w-[520px] h-[520px] rounded-full bg-gradient-to-tr from-amber-100/20 via-orange-50/10 to-transparent blur-[140px] pointer-events-none -z-0"
         aria-hidden="true"
       />
       <div
-        className="absolute bottom-[8%] right-[-10%] w-[540px] h-[540px] rounded-full bg-gradient-to-tl from-sky-100/20 via-blue-50/10 to-transparent blur-[140px] pointer-events-none -z-0"
+        className="absolute bottom-[6%] right-[-8%] w-[540px] h-[540px] rounded-full bg-gradient-to-tl from-sky-100/15 via-indigo-50/10 to-transparent blur-[140px] pointer-events-none -z-0"
+        aria-hidden="true"
+      />
+      <div
+        className="absolute top-[25%] left-1/2 -translate-x-1/2 w-[600px] h-[340px] rounded-full bg-[#F5F3EF]/80 blur-[80px] pointer-events-none -z-0"
         aria-hidden="true"
       />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-neutral-200/90 shadow-xs text-neutral-800 text-[11.5px] font-semibold tracking-wider uppercase mb-4">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
-            </span>
-            <span>SELECTED WORK</span>
-          </div>
-
-          <h2 className="font-brand text-3xl sm:text-4xl lg:text-[46px] font-bold tracking-tight text-[#0A0A0C] leading-[1.1] mb-4">
-            Ideas engineered into{" "}
-            <span className="text-transparent bg-clip-text bg-[length:250%_auto] animate-intelligence-shimmer bg-gradient-to-r from-neutral-500 via-neutral-800 via-neutral-950 to-neutral-500">
-              working products.
-            </span>
-          </h2>
-          <p className="text-base sm:text-lg text-neutral-600 leading-relaxed font-normal max-w-2xl">
-            Explore digital systems and operational tools we have designed and engineered. Every project addresses a specific operational bottleneck with measurable business outcomes.
-          </p>
-
-          {/* Filter Tabs Capsule */}
-          <div className="flex flex-wrap gap-2 mt-8">
+        {/* Filter Tabs Capsule */}
+        <div className="flex flex-wrap gap-2 mb-10 sm:mb-12">
             <div className="inline-flex flex-wrap items-center gap-1.5 p-1.5 rounded-2xl sm:rounded-full bg-white/80 backdrop-blur-md border border-neutral-200/80 shadow-xs">
               {filterTabs.map((f) => {
                 const isActive = activeFilter === f.id;
@@ -196,7 +180,6 @@ export default function CaseStudies() {
               })}
             </div>
           </div>
-        </div>
 
         {/* Case Studies Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">

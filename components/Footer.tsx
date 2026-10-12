@@ -21,7 +21,7 @@ export default function Footer() {
       title: "Company & Work",
       links: [
         { name: "Why Choose Us", href: "/#why-us" },
-        { name: "Our Work & Case Studies", href: "/our-work" },
+        { name: "Our Work", href: "/our-work" },
         { name: "100% IP Security", href: "/#why-us" },
       ],
     },
