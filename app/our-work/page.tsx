@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
+import WorkStageCarousel from "@/components/WorkStageCarousel";
 import CaseStudies from "@/components/CaseStudies";
 import Footer from "@/components/Footer";
 import { ArrowRight, Sparkles, ShieldCheck, Cpu } from "lucide-react";
@@ -24,15 +25,15 @@ export default function OurWorkPage() {
       {/* 2. Top Navigation */}
       <Navbar />
 
-      {/* 3. Page Header Hero */}
-      <section className="relative pt-32 sm:pt-36 md:pt-40 pb-16 sm:pb-20 bg-[#F5F3EF] border-b border-black/[0.06] overflow-hidden select-none">
+      {/* 3. Page Header Hero with Interactive Work Stage */}
+      <section className="relative pt-20 sm:pt-24 md:pt-28 pb-0 bg-[#F5F3EF] border-b border-black/[0.06] overflow-hidden select-none">
         {/* ── Background Layer 1: Ethereal Iridescent Soap Bubble (Matching Hero Section) ── */}
         <div
           className="absolute left-1/2 -translate-x-1/2 pointer-events-none select-none z-0"
           aria-hidden="true"
           style={{
-            top: '2%',
-            width: 'min(950px, 90vw)',
+            top: '0%',
+            width: 'min(1100px, 95vw)',
             aspectRatio: '1 / 1',
             WebkitMaskImage: 'radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 35%, rgba(0,0,0,0.7) 45%, rgba(0,0,0,0.4) 50%, transparent 56%)',
             maskImage: 'radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 0%, rgba(0,0,0,0.9) 35%, rgba(0,0,0,0.7) 45%, rgba(0,0,0,0.4) 50%, transparent 56%)',
@@ -42,8 +43,8 @@ export default function OurWorkPage() {
           <Image
             src="/machina-bubble.png"
             alt="Iridescent soap bubble background"
-            width={950}
-            height={950}
+            width={1100}
+            height={1100}
             priority
             className="w-full h-full object-contain pointer-events-none select-none"
           />
@@ -51,26 +52,29 @@ export default function OurWorkPage() {
 
         {/* ── Background Layer 2: Subtle Warm Ambient Studio Lighting (Matching Hero) ── */}
         <div
-          className="absolute top-[6%] left-[-6%] w-[480px] h-[480px] rounded-full bg-gradient-to-tr from-amber-100/20 via-orange-50/10 to-transparent blur-[140px] pointer-events-none z-0"
+          className="absolute top-[4%] left-[-6%] w-[520px] h-[520px] rounded-full bg-gradient-to-tr from-amber-100/20 via-orange-50/10 to-transparent blur-[140px] pointer-events-none z-0"
           aria-hidden="true"
         />
         <div
-          className="absolute top-[10%] right-[-6%] w-[480px] h-[480px] rounded-full bg-gradient-to-tl from-sky-100/15 via-indigo-50/10 to-transparent blur-[140px] pointer-events-none z-0"
+          className="absolute top-[6%] right-[-6%] w-[520px] h-[520px] rounded-full bg-gradient-to-tl from-sky-100/15 via-indigo-50/10 to-transparent blur-[140px] pointer-events-none z-0"
           aria-hidden="true"
         />
         <div
-          className="absolute top-[18%] left-1/2 -translate-x-1/2 w-[600px] h-[340px] rounded-full bg-[#F5F3EF]/80 blur-[80px] pointer-events-none z-0"
+          className="absolute top-[14%] left-1/2 -translate-x-1/2 w-[700px] h-[360px] rounded-full bg-[#F5F3EF]/80 blur-[90px] pointer-events-none z-0"
           aria-hidden="true"
         />
 
-        <div className="relative w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 z-10 text-center flex flex-col items-center pt-4 sm:pt-6">
-          <h1 className="font-brand font-bold text-[38px] sm:text-[52px] md:text-[62px] lg:text-[70px] leading-[1.04] tracking-[-0.035em] text-[#0A0A0C] max-w-4xl text-balance">
-            Ideas engineered into{" "}
+        <div className="relative w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 z-10 text-center flex flex-col items-center pt-1 sm:pt-2 mb-1 sm:mb-2">
+          <h1 className="font-brand font-bold text-[30px] sm:text-[42px] md:text-[50px] lg:text-[58px] leading-[1.08] tracking-[-0.035em] text-[#0A0A0C]">
+            What we made{" "}
             <span className="text-transparent bg-clip-text bg-[length:250%_auto] animate-intelligence-shimmer bg-gradient-to-r from-neutral-400 via-neutral-700 via-neutral-900 to-neutral-400">
-              working products.
+              until now.
             </span>
           </h1>
         </div>
+
+        {/* Full Screen Interactive Robot Hand Cloche Stage Carousel */}
+        <WorkStageCarousel />
       </section>
 
       {/* 4. Interactive Case Studies Component */}
