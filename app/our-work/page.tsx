@@ -63,8 +63,8 @@ export default function OurWorkPage() {
           aria-hidden="true"
         />
 
-        <div className="relative w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 z-10 text-center flex flex-col items-center pt-1 sm:pt-2 mb-1 sm:mb-2">
-          <h1 className="font-brand font-bold text-[34px] sm:text-[46px] md:text-[56px] lg:text-[64px] leading-[1.08] tracking-[-0.035em] text-[#0A0A0C]">
+        <div className="relative w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 z-10 text-center flex flex-col items-center pt-1 sm:pt-2 md:pt-3 lg:pt-4 mb-1 sm:mb-2 md:mb-12 lg:mb-16 xl:mb-20">
+          <h1 className="font-brand font-bold text-[34px] sm:text-[46px] md:text-[50px] lg:text-[56px] xl:text-[60px] leading-[1.08] tracking-[-0.035em] text-[#0A0A0C]">
             What We’ve{" "}
             <span className="text-transparent bg-clip-text bg-[length:250%_auto] animate-intelligence-shimmer bg-gradient-to-r from-neutral-400 via-neutral-700 via-neutral-900 to-neutral-400">
               Built to Date.
