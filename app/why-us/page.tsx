@@ -45,7 +45,7 @@ export default function WhyUsPage() {
           </h1>
 
           <p className="mt-5 text-neutral-600 font-ui text-base sm:text-lg md:text-xl max-w-2xl leading-relaxed">
-            We operate as your elite technical unit. Senior architects only, zero outsourced juniors, and production-grade code that ships to scale.
+            We provide mission-critical software engineering, autonomous AI pipelines, and cloud infrastructure for ambitious businesses all over the world — delivering senior architectural precision wherever you operate.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">

@@ -357,8 +357,8 @@ export default function WhyChooseUs() {
             </span>
           </h2>
 
-          <p className="mt-3 sm:mt-4 text-[15px] sm:text-[16px] md:text-[17px] leading-[1.58] text-neutral-600 font-normal font-ui max-w-[620px] mx-auto text-balance">
-            From 100% IP ownership and direct senior engineer collaboration to weekly clickable builds — we engineer technology around the way your business actually works.
+          <p className="mt-3 sm:mt-4 text-[15px] sm:text-[16px] md:text-[17px] leading-[1.58] text-neutral-600 font-normal font-ui max-w-[650px] mx-auto text-balance">
+            We provide world-class software engineering, autonomous AI systems, and scalable cloud solutions for businesses all over the world — delivering senior architectural precision, 100% IP ownership, and 24/7 reliability wherever you operate.
           </p>
 
           {/* CTA Action Button */}
