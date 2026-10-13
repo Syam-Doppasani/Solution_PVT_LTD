@@ -11,18 +11,18 @@ export default function Footer() {
     {
       title: "Services",
       links: [
-        { name: "Web Application Development", href: "/#services" },
-        { name: "Mobile App Development", href: "/#services" },
-        { name: "AI & Workflow Automation", href: "/#services" },
-        { name: "Cloud Architecture & DevOps", href: "/#services" },
+        { name: "Web Application Development", href: "/services#software-development" },
+        { name: "Mobile App Development", href: "/services#mobile-engineering" },
+        { name: "AI & Workflow Automation", href: "/services#ai-automation" },
+        { name: "Cloud Architecture & DevOps", href: "/services#cloud-devops" },
       ],
     },
     {
       title: "Company & Work",
       links: [
-        { name: "Why Choose Us", href: "/#why-us" },
+        { name: "Why Choose Us", href: "/why-us" },
         { name: "Our Work", href: "/our-work" },
-        { name: "100% IP Security", href: "/#why-us" },
+        { name: "100% IP Security", href: "/why-us" },
       ],
     },
     {
@@ -45,7 +45,7 @@ export default function Footer() {
   const legalLinks = [
     { name: "Terms & Conditions", href: "#" },
     { name: "Privacy Policy", href: "#" },
-    { name: "Security & IP Transfer", href: "/#why-us" },
+    { name: "Security & IP Transfer", href: "/why-us" },
   ];
 
   return (

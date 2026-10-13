@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import dynamic from "next/dynamic";
 import {
   ArrowRight,
   ShieldCheck,
@@ -11,6 +12,56 @@ import {
   CheckCircle2,
 } from "lucide-react";
 import type { WorksWheelItem } from "@/components/ui/works-wheel";
+import type { Marker, Arc } from "@/components/ui/cobe-globe";
+
+const Globe = dynamic(
+  () => import("@/components/ui/cobe-globe").then((m) => m.Globe),
+  { ssr: false }
+);
+
+const WHY_US_GLOBE_MARKERS: Marker[] = [
+  { id: "sf", location: [37.7595, -122.4367], label: "San Francisco" },
+  { id: "nyc", location: [40.7128, -74.006], label: "New York" },
+  { id: "london", location: [51.5074, -0.1278], label: "London" },
+  { id: "zurich", location: [47.3769, 8.5417], label: "Zurich" },
+  { id: "dubai", location: [25.2048, 55.2708], label: "Dubai" },
+  { id: "singapore", location: [1.3521, 103.8198], label: "Singapore" },
+  { id: "tokyo", location: [35.6762, 139.6503], label: "Tokyo" },
+  { id: "sydney", location: [-33.8688, 151.2093], label: "Sydney" },
+];
+
+const WHY_US_GLOBE_ARCS: Arc[] = [
+  {
+    id: "sf-tokyo",
+    from: [37.7595, -122.4367],
+    to: [35.6762, 139.6503],
+    label: "SF → Tokyo",
+  },
+  {
+    id: "nyc-london",
+    from: [40.7128, -74.006],
+    to: [51.5074, -0.1278],
+    label: "NYC → London",
+  },
+  {
+    id: "london-dubai",
+    from: [51.5074, -0.1278],
+    to: [25.2048, 55.2708],
+    label: "London → Dubai",
+  },
+  {
+    id: "dubai-singapore",
+    from: [25.2048, 55.2708],
+    to: [1.3521, 103.8198],
+    label: "Dubai → Singapore",
+  },
+  {
+    id: "singapore-sydney",
+    from: [1.3521, 103.8198],
+    to: [-33.8688, 151.2093],
+    label: "Singapore → Sydney",
+  },
+];
 
 const WHY_US_WHEEL_ITEMS: WorksWheelItem[] = [
   {
@@ -262,6 +313,37 @@ export default function WhyChooseUs() {
         className="absolute top-[18%] left-1/2 -translate-x-1/2 w-[650px] h-[360px] rounded-full bg-[#F5F3EF]/80 blur-[80px] pointer-events-none z-0"
         aria-hidden="true"
       />
+
+      {/* ── Background 3D Cobe Globe: Global Engineering Reach ── */}
+      <div
+        className="absolute left-1/2 top-[460px] sm:top-[500px] lg:top-[56%] -translate-x-1/2 -translate-y-1/2 w-[580px] sm:w-[740px] md:w-[960px] lg:w-[1360px] xl:w-[1480px] aspect-square pointer-events-none select-none z-0 flex items-center justify-center opacity-85 sm:opacity-80 lg:opacity-65 transition-opacity duration-700"
+        aria-hidden="true"
+        style={{
+          WebkitMaskImage:
+            "radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.9) 64%, rgba(0,0,0,0.35) 78%, transparent 88%)",
+          maskImage:
+            "radial-gradient(circle at 50% 50%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.9) 64%, rgba(0,0,0,0.35) 78%, transparent 88%)",
+        }}
+      >
+        <div className="w-full h-full relative">
+          <Globe
+            markers={WHY_US_GLOBE_MARKERS}
+            arcs={WHY_US_GLOBE_ARCS}
+            className="w-full h-full"
+            markerColor={[0.12, 0.2, 0.5]}
+            baseColor={[1, 1, 1]}
+            arcColor={[0.2, 0.45, 0.95]}
+            glowColor={[0.96, 0.95, 0.93]}
+            dark={0}
+            mapBrightness={10}
+            markerSize={0.028}
+            markerElevation={0.012}
+            arcWidth={0.75}
+            arcHeight={0.25}
+            speed={0.0024}
+          />
+        </div>
+      </div>
 
       <div className="relative w-full max-w-[1700px] 2xl:max-w-[1850px] mx-auto px-4 sm:px-6 lg:px-8 z-10">
         {/* ================================================================= */}

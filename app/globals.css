@@ -422,7 +422,7 @@ main {
   will-change: auto;
 }
 
-/* ── Work Stage Plate & Cloche Co-Axial Mobile Alignment ── */
+/* ── Work Stage Plate & Cloche Co-Axial Mobile Alignment (Preserved & Untouched) ── */
 @media (max-width: 767px) {
   .stage-robot-mobile {
     width: min(480px, 120vw) !important;
@@ -435,5 +435,46 @@ main {
     right: auto !important;
   }
 }
+
+/* ── Work Stage Plate & Cloche Co-Axial Desktop Alignment (>= 768px) ── */
+@media (min-width: 768px) {
+  .stage-robot-desktop {
+    width: min(1180px, 80vw) !important;
+    left: calc(50% - min(1180px, 80vw) * 0.184) !important;
+    right: auto !important;
+  }
+  .stage-plate-desktop {
+    width: min(1280px, 82vw) !important;
+    left: calc(50% - min(1280px, 82vw) * 0.661) !important;
+    right: auto !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .stage-robot-desktop {
+    width: min(1420px, 78vw) !important;
+    left: calc(50% - min(1420px, 78vw) * 0.184) !important;
+    right: auto !important;
+  }
+  .stage-plate-desktop {
+    width: min(1520px, 80vw) !important;
+    left: calc(50% - min(1520px, 80vw) * 0.661) !important;
+    right: auto !important;
+  }
+}
+
+@media (min-width: 1600px) {
+  .stage-robot-desktop {
+    width: min(1560px, 76vw) !important;
+    left: calc(50% - min(1560px, 76vw) * 0.184) !important;
+    right: auto !important;
+  }
+  .stage-plate-desktop {
+    width: min(1660px, 78vw) !important;
+    left: calc(50% - min(1660px, 78vw) * 0.661) !important;
+    right: auto !important;
+  }
+}
+
 
 

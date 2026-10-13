@@ -3,12 +3,11 @@ import Image from "next/image";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import WorkStageCarousel from "@/components/WorkStageCarousel";
-import CaseStudies from "@/components/CaseStudies";
 import Footer from "@/components/Footer";
 import { ArrowRight, Sparkles, ShieldCheck, Cpu } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Our Work & Flagship Case Studies | WhiteSea Labs",
+  title: "Our Products & Work | WhiteSea Labs",
   description:
     "Explore real-world software, AI automation engines, custom multi-tenant SaaS platforms, and browser intelligence tools engineered by WhiteSea Labs.",
   alternates: {
@@ -65,10 +64,10 @@ export default function OurWorkPage() {
         />
 
         <div className="relative w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 z-10 text-center flex flex-col items-center pt-1 sm:pt-2 mb-1 sm:mb-2">
-          <h1 className="font-brand font-bold text-[30px] sm:text-[42px] md:text-[50px] lg:text-[58px] leading-[1.08] tracking-[-0.035em] text-[#0A0A0C]">
-            What we made{" "}
+          <h1 className="font-brand font-bold text-[34px] sm:text-[46px] md:text-[56px] lg:text-[64px] leading-[1.08] tracking-[-0.035em] text-[#0A0A0C]">
+            Our{" "}
             <span className="text-transparent bg-clip-text bg-[length:250%_auto] animate-intelligence-shimmer bg-gradient-to-r from-neutral-400 via-neutral-700 via-neutral-900 to-neutral-400">
-              until now.
+              products.
             </span>
           </h1>
         </div>
@@ -77,12 +76,9 @@ export default function OurWorkPage() {
         <WorkStageCarousel />
       </section>
 
-      {/* 4. Interactive Case Studies Component */}
+      {/* 4. Project Inquiry CTA Banner */}
       <main className="flex-1 w-full">
-        <CaseStudies />
-
-        {/* Project Inquiry CTA Banner */}
-        <section className="relative py-16 sm:py-20 bg-[#F5F3EF] border-t border-b border-black/[0.06] overflow-hidden">
+        <section className="relative py-16 sm:py-20 bg-[#F5F3EF] border-b border-black/[0.06] overflow-hidden">
           <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 z-10 text-center">
             <div className="relative rounded-3xl p-8 sm:p-12 bg-white/[0.65] backdrop-blur-2xl border border-white/90 shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),0_20px_40px_-10px_rgba(0,0,0,0.06)] flex flex-col items-center">
               <div className="w-12 h-12 rounded-2xl bg-white/80 border border-white/90 shadow-xs flex items-center justify-center text-[#0A0A0C] mb-4">

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import React from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 
@@ -58,8 +59,8 @@ export function DropdownNavigation({
           onMouseEnter={() => handleHover(navItem.label)}
           onMouseLeave={() => handleHover(null)}
         >
-          {navItem.link && !navItem.subMenus ? (
-            <a
+          {navItem.link ? (
+            <Link
               href={navItem.link}
               onClick={() => {
                 setOpenMenu(null);
@@ -70,14 +71,21 @@ export function DropdownNavigation({
               onMouseLeave={() => setIsHover(null)}
             >
               <span className="relative z-10 whitespace-nowrap">{navItem.label}</span>
-              {isHover === navItem.id && (
+              {navItem.subMenus && (
+                <ChevronDown
+                  className={`h-3.5 w-3.5 shrink-0 relative z-10 text-neutral-500 group-hover:text-neutral-900 group-hover:rotate-180 duration-300 transition-transform ${
+                    openMenu === navItem.label ? "rotate-180 text-neutral-900" : ""
+                  }`}
+                />
+              )}
+              {(isHover === navItem.id || openMenu === navItem.label) && (
                 <motion.div
                   layoutId="hover-bg"
                   className="absolute inset-0 size-full bg-neutral-900/5 rounded-full"
                   transition={{ type: "spring", stiffness: 350, damping: 25 }}
                 />
               )}
-            </a>
+            </Link>
           ) : (
             <button
               type="button"
@@ -125,7 +133,7 @@ export function DropdownNavigation({
                             const Icon = item.icon;
                             return (
                               <li key={item.label}>
-                                <a
+                                <Link
                                   href={item.href || "#"}
                                   onClick={() => {
                                     setOpenMenu(null);
@@ -144,7 +152,7 @@ export function DropdownNavigation({
                                       {item.description}
                                     </p>
                                   </div>
-                                </a>
+                                </Link>
                               </li>
                             );
                           })}
@@ -158,7 +166,7 @@ export function DropdownNavigation({
                       <span className="text-[11.5px] text-neutral-500 font-medium">
                         {navItem.footer.description || "Looking for custom architecture?"}
                       </span>
-                      <a
+                      <Link
                         href={navItem.footer.href}
                         onClick={() => {
                           setOpenMenu(null);
@@ -168,7 +176,7 @@ export function DropdownNavigation({
                       >
                         <span>{navItem.footer.label}</span>
                         <ChevronDown className="w-3.5 h-3.5 -rotate-90 transition-transform duration-200 group-hover/foot:translate-x-0.5" />
-                      </a>
+                      </Link>
                     </div>
                   )}
                 </motion.div>

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import {
   Search,
   ArrowRight,
@@ -46,12 +47,59 @@ export default function Navbar() {
 
   const TITAN_NAV_ITEMS: NavItem[] = [
     {
+      id: 0,
+      label: "Home",
+      link: "/",
+    },
+    {
       id: 1,
-      label: "Services",
+      label: "Our Work",
+      link: "/our-work",
       footer: {
-        label: "View All 10 Services",
-        description: "Explore all architecture capabilities on page",
-        href: "/#services",
+        label: "View All 4 Products",
+        description: "Interactive 3D presentation stage & products showcase",
+        href: "/our-work",
+      },
+      subMenus: [
+        {
+          title: "Flagship Products",
+          items: [
+            {
+              label: "Aura Finance & AI Wallet",
+              description: "Cross-platform mobile banking & autonomous AI agent",
+              icon: Smartphone,
+              href: "/our-work",
+            },
+            {
+              label: "AnalyticsHQ SaaS Platform",
+              description: "Real-time analytics engine & multi-tenant SaaS dashboard",
+              icon: BarChart3,
+              href: "/our-work",
+            },
+            {
+              label: "CognitiveFlow AI Engine",
+              description: "Autonomous LLM pipelines & multi-agent workflow automations",
+              icon: Bot,
+              href: "/our-work",
+            },
+            {
+              label: "Vortex Telemetry & Cloud Mesh",
+              description: "Distributed telemetry, edge routing & zero-trust security",
+              icon: Cloud,
+              href: "/our-work",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: 2,
+      label: "Services",
+      link: "/services",
+      footer: {
+        label: "View All 10 Engineering Services",
+        description: "Full engineering capabilities, architectures & tech stack",
+        href: "/services",
       },
       subMenus: [
         {
@@ -61,123 +109,54 @@ export default function Navbar() {
               label: "Software Development",
               description: "High-performance web apps & scalable cloud platforms",
               icon: Code2,
-              href: "/#service-01",
+              href: "/services#software-development",
             },
             {
               label: "AI & Automation",
               description: "Autonomous agents, LLM pipelines & smart workflows",
               icon: Bot,
-              href: "/#service-02",
+              href: "/services#ai-automation",
             },
             {
               label: "Business Solutions",
               description: "Custom ERP/CRM systems, internal tools & data hubs",
               icon: Database,
-              href: "/#service-03",
+              href: "/services#business-solutions",
             },
             {
               label: "Digital Products",
               description: "Rapid MVPs, prototypes & scalable SaaS architectures",
               icon: Rocket,
-              href: "/#service-04",
-            },
-            {
-              label: "Cloud & DevOps",
-              description: "CI/CD pipelines, Kubernetes & high-availability infra",
-              icon: Cloud,
-              href: "/#service-05",
+              href: "/services#digital-products",
             },
           ],
         },
         {
-          title: "Platforms, Data & Security",
+          title: "Platforms & Systems",
           items: [
             {
               label: "Mobile App Engineering",
               description: "Fluid iOS & Android apps with offline-first sync",
               icon: Smartphone,
-              href: "/#service-06",
+              href: "/services#mobile-engineering",
+            },
+            {
+              label: "Cloud Architecture & DevOps",
+              description: "CI/CD pipelines, Kubernetes & high-availability infra",
+              icon: Cloud,
+              href: "/services#cloud-devops",
             },
             {
               label: "UI/UX & Product Design",
               description: "Interactive prototypes, design systems & polished UX",
               icon: Palette,
-              href: "/#service-07",
-            },
-            {
-              label: "Data Engineering",
-              description: "ETL data pipelines, warehousing & executive BI dashboards",
-              icon: BarChart3,
-              href: "/#service-08",
-            },
-            {
-              label: "Cybersecurity & Auditing",
-              description: "Vulnerability audits, SOC2 readiness & zero-trust security",
-              icon: ShieldCheck,
-              href: "/#service-09",
+              href: "/services#design-systems",
             },
             {
               label: "API & System Integration",
               description: "REST/GraphQL APIs, webhook hubs & data synchronization",
               icon: Workflow,
-              href: "/#service-10",
-            },
-          ],
-        },
-      ],
-    },
-    {
-      id: 2,
-      label: "Why Us",
-      footer: {
-        label: "Explore Why Choose Us",
-        description: "100% IP ownership, senior engineers & zero vendor lock-in",
-        href: "/#why-us",
-      },
-      subMenus: [
-        {
-          title: "Core Principles",
-          items: [
-            {
-              label: "100% IP & Code Ownership",
-              description: "Complete source code, repository & patent handoff",
-              icon: ShieldCheck,
-              href: "/#why-us",
-            },
-            {
-              label: "Senior Engineers Only",
-              description: "Direct collaboration with senior architects, zero junior handoffs",
-              icon: Target,
-              href: "/#why-us",
-            },
-            {
-              label: "Fixed Milestone Scoping",
-              description: "Predictable budgets with zero surprise cost overruns",
-              icon: Workflow,
-              href: "/#why-us",
-            },
-            {
-              label: "Weekly Staging Builds",
-              description: "Continuous visibility with live interactive prototypes",
-              icon: Rocket,
-              href: "/#why-us",
-            },
-          ],
-        },
-        {
-          title: "Engineering Excellence",
-          items: [
-            {
-              label: "Business Driven ROI",
-              description: "Quantified commercial impact and speed over vanity code",
-              icon: Sparkles,
-              href: "/#why-us",
-            },
-            {
-              label: "Built to Scale",
-              description: "Maintainable TypeScript microservices for high throughput",
-              icon: Layers,
-              href: "/#why-us",
+              href: "/services#api-integrations",
             },
           ],
         },
@@ -185,60 +164,8 @@ export default function Navbar() {
     },
     {
       id: 3,
-      label: "Our Work",
-      footer: {
-        label: "View All Case Studies",
-        description: "Explore our complete portfolio of engineered systems",
-        href: "/our-work",
-      },
-      subMenus: [
-        {
-          title: "Flagship Case Studies",
-          items: [
-            {
-              label: "TransLogix Logistics Portal",
-              description: "Saved 22 hrs/wk per operator, 97% fewer billing errors",
-              icon: Workflow,
-              href: "/our-work#logistics-portal",
-            },
-            {
-              label: "Veritas Medical AI Engine",
-              description: "8-day backlog reduced to under 4 minutes",
-              icon: Bot,
-              href: "/our-work#ai-doc-engine",
-            },
-            {
-              label: "AuraStudio Franchise SaaS",
-              description: "Multi-tenant booking & IoT access, $38.4k license savings",
-              icon: CalendarCheck,
-              href: "/our-work#saas-booking",
-            },
-            {
-              label: "Commercial Real Estate Tool",
-              description: "In-browser deal due diligence with instant municipal sync",
-              icon: Compass,
-              href: "/our-work#browser-tool",
-            },
-          ],
-        },
-        {
-          title: "Portfolio Categories",
-          items: [
-            {
-              label: "Workflow Automation",
-              description: "Webhook pipelines & dispatch reconciliation engines",
-              icon: Workflow,
-              href: "/our-work",
-            },
-            {
-              label: "AI & Document Engines",
-              description: "HIPAA-compliant document parsing & LLM data extraction",
-              icon: Bot,
-              href: "/our-work",
-            },
-          ],
-        },
-      ],
+      label: "Why Choose Us",
+      link: "/why-us",
     },
   ];
 
@@ -266,7 +193,7 @@ export default function Navbar() {
           }`}
         >
           {/* Brand Logo - WhiteSea Labs */}
-          <a
+          <Link
             href="/"
             className="flex items-center gap-2 sm:gap-2.5 group focus:outline-none focus-visible:ring-2 focus-visible:ring-black rounded-full shrink-0 pl-1"
             aria-label="WhiteSea Labs Home"
@@ -294,7 +221,7 @@ export default function Navbar() {
             >
               WhiteSea Labs
             </span>
-          </a>
+          </Link>
 
           {/* Desktop Dropdown Navigation Menu */}
           <div className="hidden lg:flex items-center shrink-0">
@@ -307,18 +234,18 @@ export default function Navbar() {
           {/* Right Action Buttons */}
           <div className="flex items-center gap-2 sm:gap-2.5 shrink-0 pr-1">
             {/* Circular Search Button */}
-            <a
-              href="/#problem-solution"
-              aria-label="Search solutions"
+            <Link
+              href="/services"
+              aria-label="Explore engineering services"
               className={`hidden sm:flex rounded-full bg-neutral-100/90 hover:bg-neutral-200/80 items-center justify-center text-neutral-700 hover:text-black transition-all hover:scale-105 cursor-pointer ${
                 isSqueezed ? "w-8.5 h-8.5 sm:w-9 sm:h-9" : "w-9 h-9 sm:w-10 sm:h-10"
               }`}
             >
               <Search className={isSqueezed ? "w-3.5 h-3.5" : "w-4 h-4"} />
-            </a>
+            </Link>
 
             {/* Book A Call Pill Button */}
-            <a
+            <Link
               href="/book-a-call"
               className={`group inline-flex items-center gap-1.5 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] border border-white/20 text-white font-medium tracking-[-0.01em] shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.35),0_4px_12px_-2px_rgba(0,0,0,0.3)] hover:shadow-[inset_0_1.5px_1px_rgba(255,255,255,0.5),0_8px_18px_-2px_rgba(0,0,0,0.4)] hover:-translate-y-0.5 active:scale-[0.98] transition-all duration-300 cursor-pointer ${
                 isSqueezed
@@ -328,7 +255,7 @@ export default function Navbar() {
             >
               <span>Book A Call</span>
               <ArrowRight className="w-3.5 h-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
-            </a>
+            </Link>
 
             {/* Mobile Menu Toggle Button */}
             <button
@@ -344,75 +271,134 @@ export default function Navbar() {
           </div>
         </motion.div>
 
-        {/* Mobile Drawer */}
+        {/* Mobile Drawer - Direct Page Navigation */}
         {mobileMenuOpen && (
-          <div className="lg:hidden pointer-events-auto mt-2 w-full max-w-[1340px] bg-white/95 backdrop-blur-2xl border border-neutral-200/90 rounded-3xl p-5 sm:p-6 space-y-4 shadow-2xl max-h-[80vh] overflow-y-auto">
-            <div className="flex flex-col space-y-2">
-              {TITAN_NAV_ITEMS.map((item) => (
-                <div key={item.id} className="border-b border-neutral-100 pb-2">
-                  {item.subMenus ? (
-                    <div className="py-1">
-                      <div className="flex items-center justify-between mb-2">
-                        <a
-                          href={item.footer?.href || "#"}
-                          onClick={() => setMobileMenuOpen(false)}
-                          className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600 hover:text-black block"
-                        >
-                          {item.label}
-                        </a>
-                        {item.footer && (
-                          <a
-                            href={item.footer.href}
-                            onClick={() => setMobileMenuOpen(false)}
-                            className="text-[11px] font-semibold text-neutral-600 hover:text-amber-600 inline-flex items-center gap-1 transition-colors"
-                          >
-                            <span>{item.footer.label}</span>
-                            <ArrowRight className="w-3 h-3" />
-                          </a>
-                        )}
-                      </div>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pl-2">
-                        {item.subMenus.flatMap((sub) => sub.items).map((subItem) => {
-                          const Icon = subItem.icon;
-                          return (
-                            <a
-                              key={subItem.label}
-                              href={subItem.href || "#"}
-                              onClick={() => setMobileMenuOpen(false)}
-                              className="flex items-center gap-2.5 py-1.5 px-2 rounded-lg text-neutral-800 hover:bg-neutral-100 transition-colors"
-                            >
-                              <div className="w-6 h-6 rounded-md bg-neutral-100 flex items-center justify-center shrink-0">
-                                <Icon className="w-3.5 h-3.5 text-neutral-700" />
-                              </div>
-                              <span className="text-xs font-medium truncate">
-                                {subItem.label}
-                              </span>
-                            </a>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  ) : (
-                    <a
-                      href={item.link || "#"}
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="block text-sm font-semibold text-neutral-900 py-1.5 hover:text-amber-600"
-                    >
-                      {item.label}
-                    </a>
-                  )}
-                </div>
-              ))}
+          <div className="lg:hidden pointer-events-auto mt-2 w-full max-w-[1340px] bg-white/98 backdrop-blur-2xl border border-neutral-200/90 rounded-3xl p-4 sm:p-6 shadow-2xl max-h-[85vh] overflow-y-auto">
+            <div className="flex flex-col space-y-2.5">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-neutral-400 px-2 pt-1">
+                Direct Pages
+              </span>
 
-              <div className="pt-3">
-                <a
+              {/* 1. Home Direct Page Link */}
+              <Link
+                href="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between p-3 rounded-2xl hover:bg-neutral-100/80 active:bg-neutral-200/70 transition-colors group"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-neutral-100 flex items-center justify-center text-neutral-900 group-hover:bg-[#0A0A0C] group-hover:text-white transition-colors">
+                    <Rocket className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <p className="text-[14px] font-semibold text-[#0A0A0C]">Home</p>
+                    <p className="text-[11.5px] text-neutral-500">Main portal & high-level overview</p>
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-black group-hover:translate-x-0.5 transition-all" />
+              </Link>
+
+              {/* 2. Our Work Direct Page Link */}
+              <Link
+                href="/our-work"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between p-3 rounded-2xl hover:bg-neutral-100/80 active:bg-neutral-200/70 transition-colors group"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                    <Sparkles className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <p className="text-[14px] font-semibold text-[#0A0A0C]">Our Work</p>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">
+                        4 Products
+                      </span>
+                    </div>
+                    <p className="text-[11.5px] text-neutral-500">Interactive 3D cloche presentation stage</p>
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-black group-hover:translate-x-0.5 transition-all" />
+              </Link>
+
+              {/* 3. Services Direct Page Link */}
+              <Link
+                href="/services"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between p-3 rounded-2xl hover:bg-neutral-100/80 active:bg-neutral-200/70 transition-colors group"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
+                    <Cpu className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <p className="text-[14px] font-semibold text-[#0A0A0C]">Services</p>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-semibold">
+                        10 Capabilities
+                      </span>
+                    </div>
+                    <p className="text-[11.5px] text-neutral-500">Full engineering disciplines & architectures</p>
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-black group-hover:translate-x-0.5 transition-all" />
+              </Link>
+
+              {/* 4. Why Choose Us Direct Page Link */}
+              <Link
+                href="/why-us"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between p-3 rounded-2xl hover:bg-neutral-100/80 active:bg-neutral-200/70 transition-colors group"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                    <ShieldCheck className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <p className="text-[14px] font-semibold text-[#0A0A0C]">Why Choose Us</p>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">
+                        Standard
+                      </span>
+                    </div>
+                    <p className="text-[11.5px] text-neutral-500">Global telemetry, metrics & senior standards</p>
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-black group-hover:translate-x-0.5 transition-all" />
+              </Link>
+
+              {/* 5. Book A Call Direct Page Link */}
+              <Link
+                href="/book-a-call"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between p-3 rounded-2xl hover:bg-neutral-100/80 active:bg-neutral-200/70 transition-colors group"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-violet-50 text-violet-700 flex items-center justify-center group-hover:bg-violet-600 group-hover:text-white transition-colors">
+                    <CalendarCheck className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <p className="text-[14px] font-semibold text-[#0A0A0C]">Book A Call</p>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 font-semibold">
+                        Discovery
+                      </span>
+                    </div>
+                    <p className="text-[11.5px] text-neutral-500">Schedule a direct engineering consultation</p>
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-black group-hover:translate-x-0.5 transition-all" />
+              </Link>
+
+              {/* Large CTA Button */}
+              <div className="pt-3 border-t border-neutral-100">
+                <Link
                   href="/book-a-call"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-center gap-2 w-full py-3 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] text-white text-[14px] font-medium shadow-md"
+                  className="flex items-center justify-center gap-2 w-full py-3.5 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] text-white text-[14px] font-medium shadow-md active:scale-[0.98] transition-all"
                 >
-                  <span>Book A Call</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
+                  <span>Schedule Discovery Call</span>
+                  <ArrowRight className="w-4 h-4" />
+                </Link>
               </div>
             </div>
           </div>
