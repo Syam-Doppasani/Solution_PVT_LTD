@@ -366,6 +366,27 @@ h1, h2, h3, h4, h5, h6, .font-brand {
   animation: heroTaglineFloat 5s ease-in-out infinite;
 }
 
+/* ── Seamless Infinite Logo Marquee ── */
+@keyframes logoMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-logo-marquee {
+  display: flex;
+  width: max-content;
+  animation: logoMarquee 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-logo-marquee:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-float-slow,
   .animate-visor-glow,

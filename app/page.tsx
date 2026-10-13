@@ -3,6 +3,7 @@ import SmoothScroll from "../components/SmoothScroll";
 import Preloader from "../components/Preloader";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
+import TrustedBy from "../components/TrustedBy";
 import ServicesSection from "../components/ServicesSection";
 
 // Dynamically lazy-load below-the-fold sections to minimize initial JS bundle & memory
@@ -31,7 +32,10 @@ export default function Home() {
         {/* 1. Hero Section (Immediate Above-The-Fold Load) */}
         <Hero />
 
-        {/* 2. Core Services (Immediate Load) */}
+        {/* 2. Trusted By Companies Ticker */}
+        <TrustedBy />
+
+        {/* 3. Core Services (Immediate Load) */}
         <ServicesSection />
 
         {/* 3. Why Choose Us */}
