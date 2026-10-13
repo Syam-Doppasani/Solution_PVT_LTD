@@ -7,9 +7,9 @@ import Footer from "@/components/Footer";
 import { ArrowRight, Sparkles, ShieldCheck, Cpu } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Our Products & Work | WhiteSea Labs",
+  title: "What We've Built to Date | WhiteSea Labs",
   description:
-    "Explore real-world software, AI automation engines, custom multi-tenant SaaS platforms, and browser intelligence tools engineered by WhiteSea Labs.",
+    "Explore real-world software, AI automation engines, custom multi-tenant SaaS platforms, and cloud systems engineered to date by WhiteSea Labs.",
   alternates: {
     canonical: "/our-work",
   },
@@ -65,9 +65,9 @@ export default function OurWorkPage() {
 
         <div className="relative w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 z-10 text-center flex flex-col items-center pt-1 sm:pt-2 mb-1 sm:mb-2">
           <h1 className="font-brand font-bold text-[34px] sm:text-[46px] md:text-[56px] lg:text-[64px] leading-[1.08] tracking-[-0.035em] text-[#0A0A0C]">
-            Our{" "}
+            What We’ve{" "}
             <span className="text-transparent bg-clip-text bg-[length:250%_auto] animate-intelligence-shimmer bg-gradient-to-r from-neutral-400 via-neutral-700 via-neutral-900 to-neutral-400">
-              products.
+              Built to Date.
             </span>
           </h1>
         </div>
