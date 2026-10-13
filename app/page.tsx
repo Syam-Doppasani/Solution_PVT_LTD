@@ -4,6 +4,7 @@ import Preloader from "../components/Preloader";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import TrustedBy from "../components/TrustedBy";
+import TestimonialSectionDemo from "@/components/ui/testimonials-demo";
 import ServicesSection from "../components/ServicesSection";
 
 // Dynamically lazy-load below-the-fold sections to minimize initial JS bundle & memory
@@ -35,7 +36,10 @@ export default function Home() {
         {/* 2. Trusted By Companies Ticker */}
         <TrustedBy />
 
-        {/* 3. Core Services (Immediate Load) */}
+        {/* 3. Verified Client Testimonials */}
+        <TestimonialSectionDemo />
+
+        {/* 4. Core Services (Immediate Load) */}
         <ServicesSection />
 
         {/* 3. Why Choose Us */}

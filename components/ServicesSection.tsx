@@ -161,6 +161,9 @@ export default function ServicesSection() {
       id="services"
       aria-label="Our Services"
       className="relative w-full bg-[#F5F3EF] text-[#0A0A0C] pt-14 sm:pt-18 md:pt-22 pb-16 sm:pb-24 md:pb-28 overflow-hidden select-none border-b border-black/[0.06]"
+      style={{
+        touchAction: "pan-y",
+      }}
     >
       {/* ── Background Layer 1: Ethereal Iridescent Soap Bubble (Matching Hero) ── */}
       <div
@@ -297,23 +300,25 @@ export default function ServicesSection() {
                   "radial-gradient(ellipse 72% 72% at 50% 50%, black 25%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,0.25) 65%, transparent 82%)",
                 maskImage:
                   "radial-gradient(ellipse 72% 72% at 50% 50%, black 25%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,0.25) 65%, transparent 82%)",
+                transform: "translateZ(0)",
               }}
             >
               <video
                 key={activeService.videoUrl}
-                src={activeService.videoUrl}
                 autoPlay
                 loop
                 muted
                 playsInline
-                preload="auto"
-                className="w-full h-full object-cover pointer-events-none"
+                preload="metadata"
+                className="w-full h-full object-cover pointer-events-none transform-gpu"
                 style={{
                   mixBlendMode: "multiply",
                   transform: "translateZ(0)",
-                  willChange: "transform",
                 }}
-              />
+              >
+                <source src="/mobile.mp4" type="video/mp4" />
+                <source src="/mobile.webm" type="video/webm" />
+              </video>
             </div>
           </div>
         </div>
@@ -410,34 +415,12 @@ export default function ServicesSection() {
             />
           </div>
 
-          {/* Center Video reflection */}
+          {/* Center Reflection: Soft Luminous Ambient Glow (Lightweight, Zero GPU Video Decoding Overhead) */}
           <div className="absolute inset-0 flex justify-center items-center pointer-events-none">
             <div
-              className="relative overflow-hidden opacity-15 blur-[0.8px] w-[170px] xs:w-[200px] sm:w-[280px] md:w-[340px] lg:w-[390px] aspect-[16/9] translate-x-[9%] sm:translate-x-0 -translate-y-[26%] sm:-translate-y-[20%]"
-              style={{
-                WebkitMaskImage:
-                  "radial-gradient(ellipse 72% 72% at 50% 50%, rgba(0,0,0,1) 25%, rgba(0,0,0,0.7) 45%, transparent 80%)",
-                maskImage:
-                  "radial-gradient(ellipse 72% 72% at 50% 50%, rgba(0,0,0,1) 25%, rgba(0,0,0,0.7) 45%, transparent 80%)",
-              }}
-            >
-              <video
-                key={"reflect-" + activeService.videoUrl}
-                src={activeService.videoUrl}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="auto"
-                className="w-full h-full object-cover"
-                style={{
-                  mixBlendMode: "multiply",
-                  transform: "translateZ(0)",
-                  willChange: "transform",
-                }}
-                aria-hidden
-              />
-            </div>
+              className="relative overflow-hidden opacity-25 w-[170px] xs:w-[200px] sm:w-[280px] md:w-[340px] lg:w-[390px] aspect-[16/9] translate-x-[9%] sm:translate-x-0 -translate-y-[26%] sm:-translate-y-[20%] rounded-full bg-gradient-to-b from-amber-300/25 via-sky-300/15 to-transparent blur-xl"
+              aria-hidden="true"
+            />
           </div>
 
           {/* Human reflection (also shifted right to match perfectly) */}
@@ -463,10 +446,10 @@ export default function ServicesSection() {
       </div>
 
       {/* ================================================================= */}
-      {/* 4. 10 SERVICE CARDS (3 In A Row On Mobile · Pure Water Glass)     */}
+      {/* 4. 10 SERVICE CARDS (2 In A Row On Mobile · Pure Liquid Glass)     */}
       {/* ================================================================= */}
-      <div className="relative max-w-7xl mx-auto px-2 xs:px-3 sm:px-6 lg:px-8 -mt-6 sm:-mt-8 md:-mt-10 lg:-mt-12 z-20">
-        <div className="grid grid-cols-3 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-4 md:gap-5 lg:gap-6">
+      <div className="relative max-w-7xl mx-auto px-2.5 xs:px-3 sm:px-6 lg:px-8 -mt-6 sm:-mt-8 md:-mt-10 lg:-mt-12 z-20">
+        <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-2.5 xs:gap-3.5 sm:gap-4 md:gap-5 lg:gap-6">
           {SERVICES_DATA.map((service, index) => {
             const IconComponent = service.icon;
             const isNinthCard = index === 8;
@@ -477,17 +460,29 @@ export default function ServicesSection() {
                 key={service.number}
                 id={`service-${service.number}`}
                 href={service.href}
-                onMouseEnter={() => setHoveredIndex(index)}
-                onMouseLeave={() => setHoveredIndex(null)}
-                className={`group relative flex flex-col justify-between rounded-xl sm:rounded-2xl md:rounded-[26px] p-2 xs:p-2.5 sm:p-5 md:p-6 lg:p-7 transition-all duration-300 cursor-pointer overflow-hidden select-none hover:-translate-y-1 sm:hover:-translate-y-2 scroll-mt-28 sm:scroll-mt-32 target:ring-2 target:ring-amber-500/50 target:ring-offset-2 target:ring-offset-[#F5F3EF] bg-white/[0.42] hover:bg-white/[0.65] backdrop-blur-2xl backdrop-saturate-[180%] border border-white/80 hover:border-white shadow-[inset_0_1.5px_2px_rgba(255,255,255,0.95),inset_0_-1px_2px_rgba(255,255,255,0.3),inset_1.5px_0_2px_rgba(255,255,255,0.5),0_6px_20px_-4px_rgba(15,23,42,0.05)] sm:shadow-[inset_0_2px_3px_rgba(255,255,255,0.95),inset_0_-2px_3px_rgba(255,255,255,0.3),inset_2px_0_3px_rgba(255,255,255,0.5),0_10px_30px_-6px_rgba(15,23,42,0.05),0_2px_8px_-2px_rgba(15,23,42,0.03)] hover:shadow-[inset_0_2px_3px_rgba(255,255,255,1),inset_0_-2px_3px_rgba(255,255,255,0.4),inset_2px_0_3px_rgba(255,255,255,0.6),0_14px_30px_-6px_rgba(15,23,42,0.08)] sm:hover:shadow-[inset_0_2.5px_4px_rgba(255,255,255,1),inset_0_-2px_4px_rgba(255,255,255,0.4),inset_2px_0_4px_rgba(255,255,255,0.6),0_22px_44px_-10px_rgba(15,23,42,0.08),0_6px_16px_-4px_rgba(15,23,42,0.04)] ${
+                onMouseEnter={() => {
+                  if (typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches) {
+                    setHoveredIndex(index);
+                  }
+                }}
+                onMouseLeave={() => {
+                  if (typeof window !== "undefined" && window.matchMedia("(hover: hover)").matches) {
+                    setHoveredIndex(null);
+                  }
+                }}
+                className={`group relative flex flex-col justify-between rounded-xl xs:rounded-2xl sm:rounded-2xl md:rounded-[26px] p-2.5 xs:p-3 sm:p-5 md:p-6 lg:p-7 transition-all duration-300 cursor-pointer overflow-hidden select-none hover:-translate-y-1 sm:hover:-translate-y-2 scroll-mt-28 sm:scroll-mt-32 target:ring-2 target:ring-amber-500/50 target:ring-offset-2 target:ring-offset-[#F5F3EF] bg-white/[0.68] hover:bg-white/[0.88] backdrop-blur-md border border-white/85 hover:border-white shadow-[inset_0_1px_1.5px_rgba(255,255,255,0.95),0_4px_16px_-4px_rgba(15,23,42,0.04)] sm:shadow-[inset_0_2px_3px_rgba(255,255,255,0.95),0_10px_30px_-6px_rgba(15,23,42,0.05)] hover:shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),0_12px_28px_-6px_rgba(15,23,42,0.08)] transform-gpu ${
                   isNinthCard ? "lg:col-start-2" : ""
                 } ${
-                  isTenthCard ? "col-start-2 lg:col-start-auto" : ""
+                  isTenthCard ? "lg:col-start-auto" : ""
                 }`}
+                style={{
+                  transform: "translateZ(0)",
+                  touchAction: "pan-y",
+                }}
               >
                 {/* Diagonal Water Glass Gloss Sheen */}
                 <div
-                  className="absolute inset-0 bg-gradient-to-br from-white/60 via-white/15 to-transparent pointer-events-none rounded-xl sm:rounded-2xl md:rounded-[26px]"
+                  className="absolute inset-0 bg-gradient-to-br from-white/60 via-white/15 to-transparent pointer-events-none rounded-xl xs:rounded-2xl sm:rounded-2xl md:rounded-[26px]"
                   aria-hidden="true"
                 />
 
@@ -501,41 +496,41 @@ export default function ServicesSection() {
                   <div>
                     {/* Top: Water Droplet Icon Bubble & Frosted Number Pill */}
                     <div className="flex items-center justify-between gap-1">
-                      <div className="w-6 h-6 xs:w-7 xs:h-7 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-lg sm:rounded-2xl bg-white/60 group-hover:bg-white/85 backdrop-blur-xl border border-white/90 shadow-[inset_0_1px_1.5px_rgba(255,255,255,1),0_2px_6px_rgba(0,0,0,0.03)] sm:shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),0_4px_12px_rgba(0,0,0,0.04)] flex items-center justify-center text-[#0A0A0C] group-hover:scale-105 transition-all duration-300">
-                        <IconComponent className="w-3 h-3 xs:w-3.5 xs:h-3.5 sm:w-5 sm:h-5 text-[#0A0A0C] transition-transform duration-300 group-hover:scale-110" />
+                      <div className="w-7 h-7 xs:w-8 xs:h-8 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-lg sm:rounded-2xl bg-white/80 group-hover:bg-white border border-white/95 shadow-[inset_0_1px_1.5px_rgba(255,255,255,1),0_2px_6px_rgba(0,0,0,0.03)] sm:shadow-[inset_0_1.5px_2px_rgba(255,255,255,1),0_4px_12px_rgba(0,0,0,0.04)] flex items-center justify-center text-[#0A0A0C] group-hover:scale-105 transition-all duration-300">
+                        <IconComponent className="w-3.5 h-3.5 xs:w-4 xs:h-4 sm:w-5 sm:h-5 text-[#0A0A0C] transition-transform duration-300 group-hover:scale-110" />
                       </div>
 
-                      <div className="inline-flex items-center px-1.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/50 backdrop-blur-md border border-white/70 shadow-[inset_0_0.8px_1px_rgba(255,255,255,0.8)]">
-                        <span className="font-mono text-[8px] xs:text-[8.5px] sm:text-[11px] font-bold text-neutral-800 tracking-wider">
+                      <div className="inline-flex items-center px-1.5 py-0.5 sm:px-3 sm:py-1 rounded-full bg-white/70 border border-white/85 shadow-[inset_0_0.8px_1px_rgba(255,255,255,0.8)]">
+                        <span className="font-mono text-[8.5px] xs:text-[9.5px] sm:text-[11px] font-bold text-neutral-800 tracking-wider">
                           {service.number}
                         </span>
                       </div>
                     </div>
 
                     {/* Category Label */}
-                    <div className="mt-1.5 sm:mt-4">
-                      <span className="font-ui text-[7px] xs:text-[8px] sm:text-[11px] font-semibold tracking-wider uppercase text-neutral-500 line-clamp-1 block">
+                    <div className="mt-2 sm:mt-4">
+                      <span className="font-ui text-[7.5px] xs:text-[8.5px] sm:text-[11px] font-semibold tracking-wider uppercase text-neutral-500 line-clamp-1 block">
                         {service.category}
                       </span>
                     </div>
 
                     {/* Service Title Matching Hero Brand Typography */}
-                    <h3 className="font-brand text-[10.5px] xs:text-[11.5px] sm:text-[18px] md:text-[20px] lg:text-[21px] font-bold text-[#0A0A0C] tracking-[-0.02em] sm:tracking-[-0.025em] leading-[1.18] mt-0.5 sm:mt-1.5 group-hover:text-black transition-colors line-clamp-2">
+                    <h3 className="font-brand text-[12px] xs:text-[13px] sm:text-[18px] md:text-[20px] lg:text-[21px] font-bold text-[#0A0A0C] tracking-tight leading-[1.2] mt-1 sm:mt-1.5 group-hover:text-black transition-colors line-clamp-2">
                       {service.title}
                     </h3>
 
                     {/* Service Description Matching Hero Subtitle Typography */}
-                    <p className="font-ui text-[8px] xs:text-[8.5px] sm:text-[13px] md:text-[13.5px] lg:text-[14px] leading-tight sm:leading-[1.6] text-neutral-600 font-normal mt-1 sm:mt-2.5 line-clamp-2 sm:line-clamp-none">
+                    <p className="font-ui text-[9px] xs:text-[10px] sm:text-[13px] md:text-[13.5px] lg:text-[14px] leading-snug sm:leading-[1.6] text-neutral-600 font-normal mt-1 sm:mt-2.5 line-clamp-2 sm:line-clamp-none">
                       {service.description}
                     </p>
 
                     {/* Deliverables / Capabilities Water Glass Tags */}
-                    <div className="flex flex-wrap gap-1 sm:gap-1.5 mt-1.5 sm:mt-5">
+                    <div className="flex flex-wrap gap-1 sm:gap-1.5 mt-2 sm:mt-5">
                       {service.tags.map((tag, tagIdx) => (
                         <span
                           key={tag}
-                          className={`inline-flex items-center px-1 py-0.5 sm:px-2.5 sm:py-1 rounded sm:rounded-lg font-ui text-[7px] xs:text-[7.5px] sm:text-[11px] font-medium bg-white/45 hover:bg-white/60 backdrop-blur-md text-neutral-700 border border-white/65 shadow-[inset_0_0.8px_1px_rgba(255,255,255,0.7)] transition-colors ${
-                            tagIdx > 0 ? "hidden sm:inline-flex" : ""
+                          className={`inline-flex items-center px-1.5 py-0.5 sm:px-2.5 sm:py-1 rounded sm:rounded-lg font-ui text-[7.5px] xs:text-[8.5px] sm:text-[11px] font-medium bg-white/60 hover:bg-white/80 text-neutral-700 border border-white/80 shadow-[inset_0_0.8px_1px_rgba(255,255,255,0.7)] transition-colors ${
+                            tagIdx > 1 ? "hidden sm:inline-flex" : ""
                           }`}
                         >
                           {tag}
@@ -545,11 +540,11 @@ export default function ServicesSection() {
                   </div>
 
                   {/* Bottom Action CTA Matching Hero Obsidian Circle Button */}
-                  <div className="mt-2 sm:mt-6 pt-1.5 sm:pt-4 border-t border-black/[0.05] flex items-center justify-between">
-                    <span className="font-ui text-[8px] xs:text-[9px] sm:text-[13px] font-semibold text-neutral-800 group-hover:text-[#0A0A0C] transition-colors hidden xs:inline">
+                  <div className="mt-2.5 sm:mt-6 pt-1.5 sm:pt-4 border-t border-black/[0.05] flex items-center justify-between">
+                    <span className="font-ui text-[9px] xs:text-[10px] sm:text-[13px] font-semibold text-neutral-800 group-hover:text-[#0A0A0C] transition-colors inline">
                       Explore
                     </span>
-                    <div className="w-5 h-5 xs:w-6 xs:h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] border border-white/20 text-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.3),0_2px_6px_rgba(0,0,0,0.2)] sm:shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.3),0_4px_10px_rgba(0,0,0,0.2)] group-hover:scale-105 sm:group-hover:scale-110 transition-all duration-200 ml-auto xs:ml-0">
+                    <div className="w-5.5 h-5.5 xs:w-6 xs:h-6 sm:w-8 sm:h-8 rounded-full bg-gradient-to-b from-[#2C2C31] via-[#1B1B1E] to-[#0A0A0C] border border-white/20 text-white flex items-center justify-center shrink-0 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.3),0_2px_6px_rgba(0,0,0,0.2)] sm:shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.3),0_4px_10px_rgba(0,0,0,0.2)] group-hover:scale-105 sm:group-hover:scale-110 transition-all duration-200">
                       <ArrowRight className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 text-white transition-transform duration-200 group-hover:translate-x-0.5" />
                     </div>
                   </div>
