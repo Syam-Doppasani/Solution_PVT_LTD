@@ -103,7 +103,7 @@ export const metadata: Metadata = {
       "Clear thinking. Precise engineering. Real business outcomes. Custom digital products tailored to business workflows.",
     images: [
       {
-        url: "/og-image.png",
+        url: "/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "WhiteSea Labs — Engineered Software & AI Solutions",
@@ -115,7 +115,7 @@ export const metadata: Metadata = {
     title: "WhiteSea Labs | Engineered Software & AI Solutions",
     description:
       "Custom software, AI, automation, web, and mobile solutions for modern business operations.",
-    images: ["/og-image.png"],
+    images: ["/og-image.jpg"],
   },
   verification: {
     google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
