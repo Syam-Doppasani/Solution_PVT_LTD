@@ -3,6 +3,7 @@ import Image from "next/image";
 import SmoothScroll from "@/components/SmoothScroll";
 import Navbar from "@/components/Navbar";
 import WorkStageCarousel from "@/components/WorkStageCarousel";
+import WorkGallerySection from "@/components/WorkGallerySection";
 import Footer from "@/components/Footer";
 import { ArrowRight, Sparkles, ShieldCheck, Cpu } from "lucide-react";
 
@@ -76,7 +77,10 @@ export default function OurWorkPage() {
         <WorkStageCarousel />
       </section>
 
-      {/* 4. Project Inquiry CTA Banner */}
+      {/* 4. Detailed Product & Systems Gallery */}
+      <WorkGallerySection />
+
+      {/* 5. Project Inquiry CTA Banner */}
       <main className="flex-1 w-full">
         <section className="relative py-16 sm:py-20 bg-[#F5F3EF] border-b border-black/[0.06] overflow-hidden">
           <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 z-10 text-center">
