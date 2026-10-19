@@ -181,12 +181,12 @@ export default function Preloader() {
             }}
             className="absolute inset-0 flex flex-col items-center justify-center px-6 text-center z-20 pointer-events-none"
           >
-            <h1 className="font-brand font-bold text-[28px] sm:text-[38px] md:text-[46px] lg:text-[52px] leading-[1.12] tracking-[-0.035em] text-[#0A0A0C] max-w-4xl text-balance">
+            <p className="font-brand font-bold text-[28px] sm:text-[38px] md:text-[46px] lg:text-[52px] leading-[1.12] tracking-[-0.035em] text-[#0A0A0C] max-w-4xl text-balance">
               Making Technology Work for{" "}
               <span className="text-transparent bg-clip-text bg-[length:250%_auto] animate-intelligence-shimmer bg-gradient-to-r from-amber-600 via-neutral-900 to-sky-600">
                 Humanity.
               </span>
-            </h1>
+            </p>
 
             {/* Subtle Accent Line */}
             <motion.div

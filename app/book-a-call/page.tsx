@@ -5,11 +5,18 @@ import { Bookademo4 } from "@/components/ui/book-a-demo-1";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Book A Call | Schedule Engineering Discovery | WhiteSea Labs",
+  title: "Schedule Architecture Discovery Call",
   description:
-    "Schedule a 30-minute discovery call with senior software architects at WhiteSea Labs to map your custom software development and AI automation roadmap.",
+    "Book a 30-minute discovery call with senior software architects at WhiteSea Labs to audit technical bottlenecks, review scope, and map a concrete software delivery roadmap.",
   alternates: {
     canonical: "/book-a-call",
+  },
+  openGraph: {
+    title: "Schedule Architecture Discovery Call | WhiteSea Labs",
+    description:
+      "Book a 30-minute discovery call with senior software architects at WhiteSea Labs to audit technical bottlenecks, review scope, and map a concrete software delivery roadmap.",
+    url: "/book-a-call",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "WhiteSea Labs Architecture Call" }],
   },
 };
 

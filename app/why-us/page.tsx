@@ -7,11 +7,25 @@ import WhyChooseUs from "@/components/WhyChooseUs";
 import { ArrowRight, ShieldCheck, Cpu, Sparkles, CheckCircle2 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Why Choose WhiteSea Labs | Enterprise Engineering Standards",
+  title: "Why Choose Us | Enterprise Engineering Standards",
   description:
     "Learn why enterprises and high-growth startups trust WhiteSea Labs for mission-critical software engineering, AI automation, and zero-compromise architectural precision.",
   alternates: {
     canonical: "/why-us",
+  },
+  openGraph: {
+    title: "Why Choose WhiteSea Labs | Enterprise Engineering Standards",
+    description:
+      "Learn why enterprises and high-growth startups trust WhiteSea Labs for mission-critical software engineering, AI automation, and zero-compromise architectural precision.",
+    url: "/why-us",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Why Choose WhiteSea Labs - Engineering Standards" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Why Choose WhiteSea Labs | Enterprise Engineering Standards",
+    description:
+      "Learn why enterprises and high-growth startups trust WhiteSea Labs for mission-critical software engineering, AI automation, and zero-compromise architectural precision.",
+    images: ["/og-image.jpg"],
   },
 };
 

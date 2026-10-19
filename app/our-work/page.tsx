@@ -8,11 +8,18 @@ import Footer from "@/components/Footer";
 import { ArrowRight, Sparkles, ShieldCheck, Cpu } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "What We've Built to Date | WhiteSea Labs",
+  title: "What We've Built to Date | Flagship Engineering Products",
   description:
     "Explore real-world software, AI automation engines, custom multi-tenant SaaS platforms, and cloud systems engineered to date by WhiteSea Labs.",
   alternates: {
     canonical: "/our-work",
+  },
+  openGraph: {
+    title: "What We've Built to Date | WhiteSea Labs",
+    description:
+      "Explore real-world software, AI automation engines, custom multi-tenant SaaS platforms, and cloud systems engineered to date by WhiteSea Labs.",
+    url: "/our-work",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "WhiteSea Labs Selected Work" }],
   },
 };
 

@@ -18,34 +18,35 @@ export default function Footer() {
       ],
     },
     {
-      title: "Company & Work",
+      title: "Company",
       links: [
+        { name: "About WhiteSea Labs", href: "/about" },
         { name: "Why Choose Us", href: "/why-us" },
-        { name: "Our Work", href: "/our-work" },
-        { name: "100% IP Security", href: "/why-us" },
+        { name: "Our Work & Case Studies", href: "/our-work" },
+        { name: "100% IP Ownership Guarantee", href: "/why-us" },
       ],
     },
     {
-      title: "Resources & Legal",
+      title: "Resources & Engagement",
       links: [
-        { name: "Book A Call", href: "/book-a-call" },
-        { name: "Terms of Service", href: "#" },
-        { name: "Privacy Policy", href: "#" },
+        { name: "Book An Engineering Call", href: "/book-a-call" },
+        { name: "Engineering Services", href: "/services" },
+        { name: "Client Confidentiality & NDA", href: "/why-us" },
+        { name: "Terms & Delivery Policy", href: "/why-us" },
       ],
     },
   ];
 
   const socialLinks = [
     { icon: <FaInstagram className="size-5" />, href: "https://www.instagram.com/whitesealabs/", label: "Instagram" },
-    { icon: <FaFacebook className="size-5" />, href: "#", label: "Facebook" },
-    { icon: <FaTwitter className="size-5" />, href: "#", label: "Twitter" },
     { icon: <FaLinkedin className="size-5" />, href: "https://www.linkedin.com/company/whitesealabs", label: "LinkedIn" },
+    { icon: <FaTwitter className="size-5" />, href: "https://twitter.com/whitesealabs", label: "Twitter" },
   ];
 
   const legalLinks = [
-    { name: "Terms & Conditions", href: "#" },
-    { name: "Privacy Policy", href: "#" },
-    { name: "Security & IP Transfer", href: "/why-us" },
+    { name: "Terms & Conditions", href: "/why-us" },
+    { name: "Privacy Policy", href: "/why-us" },
+    { name: "100% IP Transfer", href: "/why-us" },
   ];
 
   return (

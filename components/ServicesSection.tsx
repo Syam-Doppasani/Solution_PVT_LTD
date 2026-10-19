@@ -407,7 +407,7 @@ export default function ServicesSection() {
           >
             <Image
               src="/Robot part.png"
-              alt=""
+              alt="Futuristic cybernetic robotic hand reflection in puzzle interface"
               width={1364}
               height={1153}
               className="h-full w-auto max-w-[43vw] sm:max-w-[46vw] object-contain object-left-bottom"
@@ -435,7 +435,7 @@ export default function ServicesSection() {
           >
             <Image
               src="/human part.png"
-              alt=""
+              alt="Human developer hand reflection in puzzle interface"
               width={1536}
               height={1024}
               className="h-full w-auto max-w-[45vw] sm:max-w-[49vw] object-contain object-right-bottom"

@@ -23,11 +23,18 @@ import {
 } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Engineering Services & Architecture | WhiteSea Labs",
+  title: "Engineering Services & Architecture",
   description:
     "Enterprise-grade software development, AI automation pipelines, multi-tenant cloud platforms, and mobile apps engineered with production precision by WhiteSea Labs.",
   alternates: {
     canonical: "/services",
+  },
+  openGraph: {
+    title: "Engineering Services & Architecture | WhiteSea Labs",
+    description:
+      "Enterprise-grade software development, AI automation pipelines, multi-tenant cloud platforms, and mobile apps engineered with production precision by WhiteSea Labs.",
+    url: "/services",
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "WhiteSea Labs Engineering Services" }],
   },
 };
 

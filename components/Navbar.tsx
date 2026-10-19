@@ -164,6 +164,11 @@ export default function Navbar() {
     },
     {
       id: 3,
+      label: "About Us",
+      link: "/about",
+    },
+    {
+      id: 4,
       label: "Why Choose Us",
       link: "/why-us",
     },
@@ -343,7 +348,30 @@ export default function Navbar() {
                 <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-black group-hover:translate-x-0.5 transition-all" />
               </Link>
 
-              {/* 4. Why Choose Us Direct Page Link */}
+              {/* 4. About Us Direct Page Link */}
+              <Link
+                href="/about"
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex items-center justify-between p-3 rounded-2xl hover:bg-neutral-100/80 active:bg-neutral-200/70 transition-colors group"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                    <Compass className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <p className="text-[14px] font-semibold text-[#0A0A0C]">About Us</p>
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 font-semibold">
+                        Identity
+                      </span>
+                    </div>
+                    <p className="text-[11.5px] text-neutral-500">Corporate manifesto, studio & proven metrics</p>
+                  </div>
+                </div>
+                <ArrowRight className="w-4 h-4 text-neutral-400 group-hover:text-black group-hover:translate-x-0.5 transition-all" />
+              </Link>
+
+              {/* 5. Why Choose Us Direct Page Link */}
               <Link
                 href="/why-us"
                 onClick={() => setMobileMenuOpen(false)}
