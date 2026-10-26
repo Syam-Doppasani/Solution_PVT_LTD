@@ -26,50 +26,39 @@ interface ProductItem {
   originalSrc: string;
   highlights: string[];
   techStack: string[];
+  liveUrl?: string;
 }
 
 const PRODUCTS: ProductItem[] = [
   {
     id: "fixyt-canvas",
-    title: "Fixyt Workspace Manager",
+    title: "Fixyt — Visual Browser Workspace",
     category: "extensions",
-    categoryLabel: "Browser Extension & Workflow Engine",
+    categoryLabel: "Chrome Extension · Productivity",
     badgeIcon: "chrome",
-    headline: "Turn scattered tabs into visual, infinite canvas workspaces.",
+    headline: "Turn tab overload into a visual workspace you can return to.",
     description:
-      "A browser-native productivity engine that transforms chaotic browser windows into categorized, persistent canvas nodes. Features one-click workspace restore, tab flow grouping, and local-first memory sync.",
+      "Fixyt reimagines browser tabs as a spatial canvas. Save and restore workspaces, arrange related pages into visual groups, and connect tabs to map the context behind a task or research project—all without relying on a crowded horizontal tab strip.",
     imageSrc: "/works/fixyt-workspace-canvas.webp",
     originalSrc: "/our works/fixyt mockup two.png",
-    highlights: ["Infinite Visual Canvas", "1-Click Workspace Restore", "Zero Cloud Latency"],
-    techStack: ["Chrome Extension API", "React 19", "Tailwind CSS", "IndexedDB"],
-  },
-  {
-    id: "fixyt-hud",
-    title: "Fixyt In-Browser HUD Overlay",
-    category: "extensions",
-    categoryLabel: "Productivity & Extension Architecture",
-    badgeIcon: "chrome",
-    headline: "Seamless workspace management directly inside Google Chrome.",
-    description:
-      "Engineered with a floating high-performance HUD overlay, instant Omnibox shortcuts, and zero-flicker tab capture. Allows power users to switch contexts and project environments without context loss.",
-    imageSrc: "/works/fixyt-chrome-extension.webp",
-    originalSrc: "/our works/fixyt chrome extension.png",
-    highlights: ["Instant Omnibox Trigger", "Hardware-Accelerated UI", "Context Isolation"],
-    techStack: ["Manifest V3", "TypeScript", "Service Workers", "Web Storage"],
+    highlights: ["Spatial 2D Canvas", "Save & Restore Workspaces", "Visual Tab Connections"],
+    techStack: ["Chrome Extension", "Manifest V3", "Visual Workspaces"],
+    liveUrl: "https://fixyt.in/",
   },
   {
     id: "mytegen",
-    title: "Mytegen Learning & Tech Ecosystem",
+    title: "MyTeGen — Education & Engineering Website",
     category: "web",
-    categoryLabel: "Custom Web Applications",
+    categoryLabel: "EdTech · Training & Institutional Programs",
     badgeIcon: "web",
-    headline: "Responsive multi-device portal for student & enterprise engineering programs.",
+    headline: "A digital home for hands-on learning and engineering education.",
     description:
-      "An end-to-end digital training and institutional partnership platform. Built with fully responsive layouts across laptop, tablet, and mobile, featuring real-time program registrations and course showcases.",
+      "We built the MyTeGen website to present its education and engineering programs in one place—from technology training, internships and workshops to faculty development and academic partnerships. The experience helps students and institutions explore opportunities, understand the offerings, and take the next step.",
     imageSrc: "/works/mytegen-platform.webp",
     originalSrc: "/our works/Mytegen Website.png",
-    highlights: ["Cross-Device Responsive", "Interactive Program Portals", "High-Throughput Forms"],
-    techStack: ["Next.js", "Node.js", "PostgreSQL", "Cloudflare CDN"],
+    highlights: ["Training & Internship Programs", "Workshops & FDPs", "Institutional Partnerships"],
+    techStack: ["Responsive Web Design", "Program Discovery", "Contact & Enquiry Journeys"],
+    liveUrl: "https://mytegen.com/",
   },
   {
     id: "whitesealabs",
@@ -146,7 +135,7 @@ export default function WorkGallerySection() {
                   : "bg-white/70 hover:bg-white text-neutral-600 hover:text-neutral-900 border border-white/80"
               }`}
             >
-              Browser Extensions (2)
+              Browser Extensions (1)
             </button>
             <button
               onClick={() => setActiveFilter("web")}
@@ -251,13 +240,20 @@ export default function WorkGallerySection() {
                     ))}
                   </div>
 
-                  <a
-                    href="/book-a-call"
-                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#0A0A0C] hover:text-neutral-600 transition-colors shrink-0 group/link"
-                  >
-                    <span>Build Similar</span>
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5" />
-                  </a>
+                  <div className="flex items-center gap-4 shrink-0">
+                    {product.liveUrl && (
+                      <a href={product.liveUrl} target="_blank" rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-neutral-700 hover:text-black transition-colors"
+                        aria-label={`Visit ${product.title} website`}>
+                        <span>Visit live site</span><ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                    <a href="/book-a-call"
+                      className="inline-flex items-center gap-1 text-xs font-semibold text-[#0A0A0C] hover:text-neutral-600 transition-colors shrink-0 group/link">
+                      <span>Build Similar</span>
+                      <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -318,6 +314,12 @@ export default function WorkGallerySection() {
               </p>
 
               <div className="flex items-center gap-3">
+                {selectedProduct.liveUrl && (
+                  <a href={selectedProduct.liveUrl} target="_blank" rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 h-10 px-4 rounded-full border border-neutral-300 text-neutral-800 text-xs sm:text-sm font-medium hover:bg-white transition-all">
+                    <span>Visit live site</span><ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
                 <a
                   href="/book-a-call"
                   className="inline-flex items-center gap-2 h-10 px-5 rounded-full bg-[#0A0A0C] text-white text-xs sm:text-sm font-medium hover:bg-neutral-800 transition-all cursor-pointer shadow-sm"
