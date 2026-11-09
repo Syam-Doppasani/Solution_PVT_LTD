@@ -1,67 +1,16 @@
-"use client";
-
-import React from "react";
-import { Footer7 } from "@/components/ui/footer-7";
-import { FaFacebook, FaInstagram, FaLinkedin, FaTwitter } from "react-icons/fa";
-
-export default function Footer() {
-  const currentYear = new Date().getFullYear();
-
-  const customSections = [
-    {
-      title: "Services",
-      links: [
-        { name: "Web Application Development", href: "/services#software-development" },
-        { name: "Mobile App Development", href: "/services#mobile-engineering" },
-        { name: "AI & Workflow Automation", href: "/services#ai-automation" },
-        { name: "Cloud Architecture & DevOps", href: "/services#cloud-devops" },
-      ],
-    },
-    {
-      title: "Company",
-      links: [
-        { name: "About WhiteSea Labs", href: "/about" },
-        { name: "Why Choose Us", href: "/why-us" },
-        { name: "Our Work & Case Studies", href: "/our-work" },
-        { name: "100% IP Ownership Guarantee", href: "/why-us" },
-      ],
-    },
-    {
-      title: "Resources & Engagement",
-      links: [
-        { name: "Book An Engineering Call", href: "/book-a-call" },
-        { name: "Engineering Services", href: "/services" },
-        { name: "Client Confidentiality & NDA", href: "/why-us" },
-        { name: "Terms & Delivery Policy", href: "/why-us" },
-      ],
-    },
-  ];
-
-  const socialLinks = [
-    { icon: <FaInstagram className="size-5" />, href: "https://www.instagram.com/whitesealabs/", label: "Instagram" },
-    { icon: <FaLinkedin className="size-5" />, href: "https://www.linkedin.com/company/whitesealabs", label: "LinkedIn" },
-    { icon: <FaTwitter className="size-5" />, href: "https://twitter.com/whitesealabs", label: "Twitter" },
-  ];
-
-  const legalLinks = [
-    { name: "Terms & Conditions", href: "/why-us" },
-    { name: "Privacy Policy", href: "/why-us" },
-    { name: "100% IP Transfer", href: "/why-us" },
-  ];
-
-  return (
-    <Footer7
-      logo={{
-        url: "/",
-        src: "/favicon.png",
-        alt: "WhiteSea Labs Logo",
-        title: "WhiteSea Labs",
-      }}
-      description="Engineered digital products, AI automation systems, and scalable cloud architectures built for fast-growing businesses. 100% IP ownership guaranteed."
-      sections={customSections}
-      socialLinks={socialLinks}
-      copyright={`© ${currentYear} WhiteSea Labs. All rights reserved.`}
-      legalLinks={legalLinks}
-    />
-  );
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowUpRight, Linkedin, Instagram, Mail, Phone } from "lucide-react";
+export default function Footer(){
+ return <footer className="bg-[#1e303c] text-white pt-16 pb-8">
+  <div className="container-shell">
+   <div className="grid md:grid-cols-[1.4fr_.7fr_.7fr_1fr] gap-12 pb-14 border-b border-white/15">
+    <div><Image src="/whitesea-logo.png" alt="WhiteSea Labs" width={150} height={44} className="w-[142px] h-auto brightness-0 invert"/><p className="text-white/60 text-sm leading-7 max-w-xs mt-6">Digital engineering for businesses. Thoughtful products, practical systems and technology built to last.</p></div>
+    <div><p className="text-xs text-[#c2cbbf] tracking-widest uppercase font-semibold mb-5">Explore</p><div className="flex flex-col gap-4">{[["Services","/services"],["Our work","/our-work"],["About us","/about"],["Why WhiteSea","/why-us"]].map(([t,h])=><Link className="footer-link" href={h} key={h}>{t}</Link>)}</div></div>
+    <div><p className="text-xs text-[#c2cbbf] tracking-widest uppercase font-semibold mb-5">Connect</p><div className="flex flex-col gap-4"><a className="footer-link" href="https://www.linkedin.com/company/whitesea-labs" target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight className="inline" size={13}/></a><a className="footer-link" href="https://www.instagram.com/whitesealabs" target="_blank" rel="noreferrer">Instagram <ArrowUpRight className="inline" size={13}/></a><a className="footer-link" href="https://github.com/Syam-Doppasani">GitHub <ArrowUpRight className="inline" size={13}/></a></div></div>
+    <div><p className="text-xs text-[#c2cbbf] tracking-widest uppercase font-semibold mb-5">Start a conversation</p><a className="footer-link flex gap-2 items-center mb-4" href="mailto:contact@whitesealabs.com"><Mail size={14}/> contact@whitesealabs.com</a><a className="footer-link flex gap-2 items-center" href="https://wa.me/919493344485"><Phone size={14}/> +91 94933 44485</a><Link className="inline-flex items-center gap-2 text-sm font-semibold text-white mt-7" href="/book-a-call">Book a discovery call <ArrowUpRight size={15}/></Link></div>
+   </div>
+   <div className="pt-7 flex flex-col sm:flex-row gap-3 justify-between text-[11px] text-white/45"><span>© {new Date().getFullYear()} WhiteSea Labs. All rights reserved.</span><span>Clear thinking. Precise engineering. Real business outcomes.</span></div>
+  </div>
+ </footer>
 }
