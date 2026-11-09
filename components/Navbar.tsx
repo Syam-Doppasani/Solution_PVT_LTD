@@ -1,18 +1,81 @@
 "use client";
-import Link from "next/link";
+
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
-import { Menu, X, ArrowUpRight } from "lucide-react";
-const links=[["Services","/services"],["Our work","/our-work"],["About","/about"],["Why WhiteSea","/why-us"]];
-export default function Navbar(){
- const [open,setOpen]=useState(false);
- return <header className="site-header">
-  <div className="container-shell h-[76px] flex items-center justify-between">
-   <Link href="/" className="flex items-center gap-3" onClick={()=>setOpen(false)}><Image src="/whitesea-logo.png" alt="WhiteSea Labs" width={142} height={42} priority className="w-[132px] h-auto object-contain"/></Link>
-   <nav className="hidden md:flex items-center gap-9">{links.map(([label,href])=><Link className="nav-link" href={href} key={href}>{label}</Link>)}</nav>
-   <div className="hidden md:block"><Link className="btn-primary !min-h-[42px] !px-5" href="/book-a-call">Start a project <ArrowUpRight size={15}/></Link></div>
-   <button aria-label={open?"Close menu":"Open menu"} onClick={()=>setOpen(!open)} className="md:hidden p-2 text-[var(--navy)]">{open?<X/>:<Menu/>}</button>
-  </div>
-  {open&&<nav className="md:hidden bg-[var(--paper)] border-t rule px-5 py-5 flex flex-col gap-5">{links.map(([label,href])=><Link className="nav-link text-base" onClick={()=>setOpen(false)} href={href} key={href}>{label}</Link>)}<Link className="btn-primary" onClick={()=>setOpen(false)} href="/book-a-call">Start a project <ArrowUpRight size={15}/></Link></nav>}
- </header>
+import { ArrowUpRight, Menu, X } from "lucide-react";
+
+const navigation = [
+  { label: "What we do", href: "/services" },
+  { label: "Selected work", href: "/our-work" },
+  { label: "The studio", href: "/about" },
+];
+
+export default function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <header className="site-header">
+      <div className="container-shell flex h-[76px] items-center justify-between">
+        <Link href="/" aria-label="WhiteSea Labs home" className="flex items-center">
+          <Image
+            src="/whitesea-logo.png"
+            alt="WhiteSea Labs"
+            width={154}
+            height={48}
+            priority
+            className="h-auto w-[138px] object-contain"
+          />
+        </Link>
+
+        <nav aria-label="Main navigation" className="hidden items-center gap-9 md:flex">
+          {navigation.map((item) => (
+            <Link className="nav-link" href={item.href} key={item.href}>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <div className="hidden md:block">
+          <Link href="/book-a-call" className="btn-primary nav-cta !min-h-[43px] !px-5">
+            Let’s talk <ArrowUpRight size={15} />
+          </Link>
+        </div>
+
+        <button
+          type="button"
+          aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((value) => !value)}
+          className="grid h-10 w-10 place-items-center rounded-full border border-[var(--line)] bg-white/70 text-[var(--ink)] md:hidden"
+        >
+          {menuOpen ? <X size={19} /> : <Menu size={19} />}
+        </button>
+      </div>
+
+      {menuOpen && (
+        <nav aria-label="Mobile navigation" className="border-t border-[var(--line)] bg-[var(--paper)] px-5 py-6 md:hidden">
+          <div className="mx-auto flex max-w-[620px] flex-col gap-5">
+            {navigation.map((item) => (
+              <Link
+                className="nav-link text-base"
+                href={item.href}
+                key={item.href}
+                onClick={() => setMenuOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              href="/book-a-call"
+              className="btn-primary mt-1 w-full"
+              onClick={() => setMenuOpen(false)}
+            >
+              Let’s talk <ArrowUpRight size={16} />
+            </Link>
+          </div>
+        </nav>
+      )}
+    </header>
+  );
 }
