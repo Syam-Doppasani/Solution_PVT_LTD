@@ -16,8 +16,8 @@
   --clay-soft: #f5ebe5;
   --gold: #b69a68;
   --shadow-soft: 0 2px 8px rgba(29, 44, 52, .035), 0 16px 42px rgba(29, 44, 52, .045);
-  --font-brand: var(--font-manrope), "Manrope", sans-serif;
-  --font-ui: var(--font-inter), "Inter", sans-serif;
+  --font-brand: "Manrope", sans-serif;
+  --font-ui: "Inter", sans-serif;
 }
 @theme inline {
   --color-background: var(--paper);
