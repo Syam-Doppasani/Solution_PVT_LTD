@@ -7,21 +7,18 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-brand",
-  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
 const inter = Inter({
   subsets: ["latin"],
   variable: "--font-ui",
-  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-editorial",
-  weight: ["400", "600", "700", "900"],
   style: ["normal", "italic"],
   display: "swap",
 });
