@@ -1,7 +1,7 @@
 "use client";
 import React, {useEffect,useMemo,useState} from "react";
 import Link from "next/link";
-import {Activity,ArrowDownToLine,ArrowUpRight,Building2,CalendarDays,Check,ChevronDown,Clock3,Filter,LayoutDashboard,LogOut,Mail,Menu,Plus,Search,Settings,ShieldCheck,Users,X,Phone,LockKeyhole,RefreshCw} from "lucide-react";
+import {Activity,ArrowDownToLine,ArrowUpRight,Building2,CalendarDays,Check,ChevronDown,Clock3,Filter,LayoutDashboard,LogOut,Mail,Menu,Plus,Search,Settings,ShieldCheck,Users,X,Phone,LockKeyhole,RefreshCw,type LucideIcon} from "lucide-react";
 import {BookCallSubmission,getSubmissions,updateSubmissionStatus,deleteSubmission,exportSubmissionsCSV,addSubmission} from "@/lib/crm-store";
 import {AdminUser,getAdminUsers,getCurrentAdmin,isAuthenticated,loginWithPassword,logoutAdmin,addAdminUser,deleteAdminUser,updateAdminUser,isBiometricSupported,getTotalRegisteredBiometrics,registerBiometricForAdmin,loginWithBiometric} from "@/lib/admin-auth";
 
@@ -13,7 +13,7 @@ export default function AdminCRMPage(){
  const refresh=()=>setRows(getSubmissions());
  useEffect(()=>{setAdmin(getCurrentAdmin());setChecked(true);setBio(isBiometricSupported());setBioCount(getTotalRegisteredBiometrics());if(isAuthenticated())setRows(getSubmissions())},[]);
  const filtered=useMemo(()=>rows.filter(r=>(status==="ALL"||r.status===status)&&[r.fullName,r.email,r.businessName,r.service,r.source].join(" ").toLowerCase().includes(query.toLowerCase())),[rows,status,query]);
- const stats=[["Total enquiries",rows.length,Users],["New enquiries",rows.filter(x=>x.status==="New").length,Activity],["Contacted",rows.filter(x=>x.status==="Contacted").length,Check],["Calls scheduled",rows.filter(x=>x.status==="Scheduled").length,CalendarDays]];
+ const stats: Array<[string, number, LucideIcon]> = [["Total enquiries",rows.length,Users],["New enquiries",rows.filter(x=>x.status==="New").length,Activity],["Contacted",rows.filter(x=>x.status==="Contacted").length,Check],["Calls scheduled",rows.filter(x=>x.status==="Scheduled").length,CalendarDays]];
  const notify=(m:string)=>{setToast(m);window.setTimeout(()=>setToast(""),3000)};
  const login=(e:React.FormEvent)=>{e.preventDefault();const result=loginWithPassword(username,password);if(result.success&&result.admin){setAdmin(result.admin);refresh();setPassword("");notify("Welcome back")}else setError(result.error||"Unable to sign in")};
  const signOut=()=>{logoutAdmin();setAdmin(null);setRows([])};
