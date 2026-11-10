@@ -499,3 +499,9 @@ main {
 
 
 
+
+
+/* Clear, consistent brand marks in the compact header */
+.mobbin-nav-right>a.mobbin-social-icon{width:20px;height:20px;display:grid;place-items:center;color:#171717;transition:opacity .2s,transform .2s}
+.mobbin-nav-right>a.mobbin-social-icon:hover{opacity:.62;transform:translateY(-1px)}
+.mobbin-nav-right>a.mobbin-social-icon svg{display:block;width:19px;height:19px}
